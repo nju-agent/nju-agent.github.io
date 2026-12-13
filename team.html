@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — LAMDA, Nanjing University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="team">
+  <header id="site-header"></header>
+
+  <main class="page-wrap">
+    <div class="container">
+      <h1 class="page-title">Team</h1>
+
+      <div class="team-groups">
+        <section>
+          <h2 class="team-group-heading">Principal Investigator</h2>
+          <div class="team-box" id="pi-box"></div>
+        </section>
+
+        <section>
+          <h2 class="team-group-heading">PhD Students</h2>
+          <div class="team-box">
+            <div class="team-grid" id="phd-grid"></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="team-group-heading">Master Students</h2>
+          <div class="team-box">
+            <div class="team-grid" id="master-grid"></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="team-group-heading">Alumni</h2>
+          <div class="team-box" style="padding: 12px 20px;">
+            <div class="alumni-table-wrap">
+              <table class="alumni-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Degree</th>
+                    <th>Period</th>
+                    <th>Destination</th>
+                  </tr>
+                </thead>
+                <tbody id="alumni-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="data/team.js"></script>
+  <script>
+    (function () {
+      var T = window.LAB_TEAM;
+      if (!T) return;
+
+      var pi = T.pi;
+      document.getElementById('pi-box').innerHTML =
+        '<div class="team-grid team-grid--pi">' +
+          '<div class="member-tile">' +
+            '<div class="member-avatar-wrap"><img class="member-avatar" src="' + window.resolveGroupAsset(pi.photo) + '" alt="' + pi.name + '"></div>' +
+            '<h3 class="member-name"><a href="https://guolz1996.github.io/" target="_blank" rel="noopener">' + pi.name + ' (' + pi.nameZh + ')</a></h3>' +
+            '<p class="member-sub">Associate Professor · LAMDA Group, Nanjing University (Suzhou Campus)</p>' +
+            '<p class="member-sub">guolz@nju.edu.cn · 南雍楼-东523</p>' +
+            '<div class="pi-links">' +
+              '<a href="https://guolz1996.github.io/" target="_blank" rel="noopener">Homepage</a>' +
+              '<a href="https://scholar.google.com/citations?user=dpunvqgAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener">Google Scholar</a>' +
+              '<a href="https://github.com/LAMDA-NeSy" target="_blank" rel="noopener">GitHub</a>' +
+              '<a href="https://xhslink.com/m/QDru3iTiqD" target="_blank" rel="noopener">Redbook</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      function renderMember(m) {
+        var nameHtml = m.url
+          ? '<a href="' + m.url + '" target="_blank" rel="noopener">' + m.name + '</a>'
+          : m.name;
+        var detailParts = [];
+        if (m.cohort) detailParts.push(m.cohort);
+        if (m.note) detailParts.push(m.note);
+        if (m.tags && m.tags.length) detailParts.push(m.tags.join(', '));
+
+        return (
+          '<div class="member-tile">' +
+            '<div class="member-avatar-wrap"><img class="member-avatar" src="' + window.resolveGroupAsset(m.img) + '" alt="' + m.name + '" loading="lazy"></div>' +
+            '<h3 class="member-name">' + nameHtml + '</h3>' +
+            '<p class="member-sub">' + detailParts.join(' · ') + '</p>' +
+          '</div>'
+        );
+      }
+
+      document.getElementById('phd-grid').innerHTML = (T.phd || []).map(renderMember).join('');
+      document.getElementById('master-grid').innerHTML = (T.master || []).map(renderMember).join('');
+
+      document.getElementById('alumni-tbody').innerHTML = (T.alumni || []).map(function (a) {
+        return (
+          '<tr>' +
+            '<td><strong>' + a.name + '</strong></td>' +
+            '<td>' + a.degree + '</td>' +
+            '<td>' + a.period + '</td>' +
+            '<td>' + a.destination + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    })();
+  </script>
+</body>
+</html>
