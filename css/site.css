@@ -300,83 +300,66 @@ button {
 }
 
 /* ==========================================================================
-   Footer (Light Slate-50, Restrained 4-Column)
+   Footer (Minimalist 2-Column: Left Tagline, Right Address & Contact)
    ========================================================================== */
 
 .site-footer {
   margin-top: 72px;
   background: var(--bg-off);
   border-top: 1px solid var(--slate-200);
-  padding: 48px 0 36px;
+  padding: 36px 0 28px;
 }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
 }
 
-.footer-brand {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--slate-800);
-  margin-bottom: 10px;
-}
-
-.footer-brand span {
-  color: var(--primary-600);
+.footer-left {
+  max-width: 440px;
 }
 
 .footer-desc {
-  margin: 0 0 10px;
-  max-width: 440px;
+  margin: 0;
   font-size: 0.92rem;
   line-height: 1.65;
   color: var(--slate-600);
 }
 
-.footer-meta {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--slate-500);
-}
-
-.footer-col h4 {
-  margin: 0 0 14px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--slate-900);
-}
-
-.footer-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.footer-links a {
-  font-size: 0.92rem;
+.footer-contact {
+  text-align: right;
+  font-size: 0.88rem;
+  line-height: 1.75;
   color: var(--slate-600);
 }
 
-.footer-links a:hover {
+.footer-contact p {
+  margin: 0;
+}
+
+.footer-contact a {
   color: var(--primary-600);
+  font-weight: 500;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
 }
 
 .footer-bottom {
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid var(--slate-100);
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--slate-200);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  font-size: 0.875rem;
-  color: var(--slate-600);
+  font-size: 0.84rem;
+  color: var(--slate-500);
 }
 
 /* ==========================================================================
@@ -1959,9 +1942,17 @@ body[data-page="join"] .site-footer {
   .join-directions-grid,
   .principles-grid,
   .req-grid,
-  .apply-tracks,
-  .footer-grid {
+  .apply-tracks {
     grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .footer-contact {
+    text-align: left;
   }
 
   .team-grid {

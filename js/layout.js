@@ -138,33 +138,18 @@
     footer.innerHTML =
       '<div class="container">' +
         '<div class="footer-grid">' +
-          '<div>' +
+          '<div class="footer-left">' +
             '<img class="footer-logo" src="' + window.resolveGroupAsset('images/nju-agent-logo.png') + '" alt="NJU-Agent" height="30">' +
             '<p class="footer-desc">Building Agent in Digital &amp; Physical World through neuro-symbolic learning.</p>' +
-            '<p class="footer-meta">LAMDA Group · School of Intelligence Science and Technology · Nanjing University Suzhou Campus (南雍楼-东523) · <a href="mailto:guolz@nju.edu.cn">guolz@nju.edu.cn</a></p>' +
           '</div>' +
-          '<div class="footer-col">' +
-            '<h4>Quick Links</h4>' +
-            '<ul class="footer-links">' +
-              '<li><a href="publications.html">Publications</a></li>' +
-              '<li><a href="projects.html">Projects</a></li>' +
-              '<li><a href="team.html">Team</a></li>' +
-              '<li><a href="gallery.html">Gallery</a></li>' +
-              '<li><a href="join.html">Now Join Us</a></li>' +
-            '</ul>' +
-          '</div>' +
-          '<div class="footer-col">' +
-            '<h4>Links</h4>' +
-            '<ul class="footer-links">' +
-              '<li><a href="https://github.com/LAMDA-NeSy" target="_blank" rel="noopener">GitHub</a></li>' +
-              '<li><a href="https://scholar.google.com/citations?user=dpunvqgAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener">Google Scholar</a></li>' +
-              '<li><a href="http://www.lamda.nju.edu.cn/" target="_blank" rel="noopener">LAMDA Group</a></li>' +
-              '<li><a href="https://github.com/LAMDA-NeSy/Research-Starter-Kit" target="_blank" rel="noopener">Research Starter Kit</a></li>' +
-            '</ul>' +
+          '<div class="footer-contact">' +
+            '<p>LAMDA Group · School of Intelligence Science and Technology</p>' +
+            '<p>Nanjing University Suzhou Campus (南雍楼-东523), Suzhou 215163, China</p>' +
+            '<p>Email: <a href="mailto:guolz@nju.edu.cn">guolz@nju.edu.cn</a></p>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
-          '<span>&copy; 2026 LAMDA Group, Nanjing University.</span>' +
+          '<span>&copy; 2026 NJU-Agent · LAMDA Group, Nanjing University.</span>' +
           '<span>Suzhou &amp; Nanjing, China</span>' +
         '</div>' +
       '</div>';
