@@ -88,7 +88,9 @@
     header.className = 'site-header';
     header.innerHTML =
       '<div class="container header-inner">' +
-        '<a class="brand-link" href="index.html" aria-label="LAMDA Group — Agent in Digital &amp; Physical World">' +
+        '<a class="brand-link" href="index.html" aria-label="NJU-Agent — Agent in Digital &amp; Physical World">' +
+          '<img class="brand-logo" src="' + window.resolveGroupAsset('images/nju-agent-logo.png') + '" alt="NJU-Agent" height="36">' +
+          '<span class="brand-divider" aria-hidden="true"></span>' +
           '<span class="brand-sub-inline">Nanjing University</span>' +
         '</a>' +
         '<nav aria-label="Primary Navigation">' +
@@ -137,6 +139,7 @@
       '<div class="container">' +
         '<div class="footer-grid">' +
           '<div>' +
+            '<img class="footer-logo" src="' + window.resolveGroupAsset('images/nju-agent-logo.png') + '" alt="NJU-Agent" height="30">' +
             '<p class="footer-desc">Building Agent in Digital &amp; Physical World through neuro-symbolic learning.</p>' +
             '<p class="footer-meta">LAMDA Group · School of Intelligence Science and Technology · Nanjing University Suzhou Campus (南雍楼-东523) · <a href="mailto:guolz@nju.edu.cn">guolz@nju.edu.cn</a></p>' +
           '</div>' +
@@ -1136,6 +1139,14 @@
       };
       PAGE_CACHE[initialRoute.key] = Promise.resolve(snapshot);
       PAGE_RESOLVED[initialRoute.key] = true;
+    }
+
+    if (!document.querySelector('link[rel="icon"]')) {
+      var iconLink = document.createElement('link');
+      iconLink.rel = 'icon';
+      iconLink.type = 'image/png';
+      iconLink.href = window.resolveGroupAsset('images/nju-agent-icon.png');
+      document.head.appendChild(iconLink);
     }
 
     renderHeader(activePage);

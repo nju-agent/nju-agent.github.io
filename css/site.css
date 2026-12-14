@@ -222,17 +222,46 @@ button {
   flex-shrink: 0;
 }
 
+.brand-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--slate-200);
+}
+
 .brand-sub-inline {
   font-family: var(--font-heading);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--slate-800);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--slate-500);
   letter-spacing: -0.01em;
   transition: color var(--transition);
 }
 
 .brand-link:hover .brand-sub-inline {
   color: var(--primary-600);
+}
+
+.footer-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 520px) {
+  .brand-logo {
+    height: 30px;
+  }
+  .brand-divider,
+  .brand-sub-inline {
+    display: none;
+  }
 }
 
 .site-nav {
