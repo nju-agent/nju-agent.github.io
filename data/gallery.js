@@ -50,7 +50,7 @@ window.LAB_GALLERY = [
     title: 'VALSE 2026',
     meta: '2026.05 · 武汉',
     images: [
-      { src: 'images/gallery/valse2026.png', alt: 'VALSE 2026 Neuro-Symbolic AI Workshop in Wuhan' }
+      { src: 'images/gallery/valse2026.jpg', alt: 'VALSE 2026 Neuro-Symbolic AI Workshop in Wuhan' }
     ]
   },
   {
@@ -70,7 +70,7 @@ window.LAB_GALLERY = [
     title: 'IJCAI 2025',
     meta: '2025.08 · 广州',
     images: [
-      { src: 'images/gallery/IJCAI25.png', alt: 'IJCAI 2025 in Guangzhou' }
+      { src: 'images/gallery/IJCAI25.jpg', alt: 'IJCAI 2025 in Guangzhou' }
     ]
   },
   {
@@ -172,7 +172,7 @@ window.LAB_GALLERY = [
     title: 'Spring Escape to Taihu Xishan',
     meta: '2025.06 · 太湖西山岛',
     images: [
-      { src: 'images/gallery/2025spring.png', alt: 'Spring 2025 Team Outing to Taihu Xishan (1)' },
+      { src: 'images/gallery/2025spring.jpg', alt: 'Spring 2025 Team Outing to Taihu Xishan (1)' },
       { src: 'images/gallery/2025sp-2.jpg', alt: 'Spring 2025 Team Outing to Taihu Xishan (2)' },
       { src: 'images/gallery/2025sp-1.jpg', alt: 'Spring 2025 Team Outing to Taihu Xishan (3)' },
       { src: 'images/gallery/2025sp-3.jpg', alt: 'Spring 2025 Team Outing to Taihu Xishan (4)' },
@@ -190,7 +190,7 @@ window.LAB_GALLERY = [
     title: 'Winter Board Game Night',
     meta: '2024.12 · 苏州',
     images: [
-      { src: 'images/gallery/2024fall.png', alt: 'Winter 2024 Board Game Night in Suzhou' }
+      { src: 'images/gallery/2024fall.jpg', alt: 'Winter 2024 Board Game Night in Suzhou' }
     ]
   },
   {
@@ -200,7 +200,7 @@ window.LAB_GALLERY = [
     title: 'LAMDA-SZ Welcome Day',
     meta: '2024.09 · LAMDA-SZ',
     images: [
-      { src: 'images/gallery/lamdasz-2024.png', alt: 'LAMDA-SZ 2024 New Student Welcome Day' }
+      { src: 'images/gallery/lamdasz-2024.jpg', alt: 'LAMDA-SZ 2024 New Student Welcome Day' }
     ]
   },
   {
@@ -210,7 +210,7 @@ window.LAB_GALLERY = [
     title: 'Spring Outing to West Hill',
     meta: '2024.06 · 太湖西山岛',
     images: [
-      { src: 'images/gallery/2024spring.png', alt: 'Spring 2024 Team Outing to West Hill Island' }
+      { src: 'images/gallery/2024spring.jpg', alt: 'Spring 2024 Team Outing to West Hill Island' }
     ]
   }
 ];

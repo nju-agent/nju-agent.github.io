@@ -247,7 +247,7 @@
     },
     {
       type: 'image',
-      src: 'paper-logo/chinatravel.png',
+      src: 'paper-logo/chinatravel.jpg',
       name: 'ChinaTravel',
       venue: 'ICLR 2026',
       href: 'https://www.lamda.nju.edu.cn/shaojj/ChinaTravel/index.html'
@@ -261,7 +261,7 @@
     },
     {
       type: 'image',
-      src: 'paper-logo/dualworld.png',
+      src: 'paper-logo/dualworld.jpg',
       name: 'DualWorldBench',
       venue: 'NeurIPS 2026',
       href: 'https://lamda-nesy.github.io/DualWorldBench/'
@@ -269,49 +269,49 @@
     {
       type: 'video',
       src: 'paper-logo/lookstep-demo.mp4',
-      poster: 'paper-logo/lookstep.png',
+      poster: 'paper-logo/lookstep.jpg',
       name: 'LookStep',
       venue: 'EMNLP 2026 · TermiTech',
       href: 'https://kunyang-yu.github.io/LookStep/'
     },
     {
       type: 'image',
-      src: 'paper-logo/re2.png',
+      src: 'paper-logo/re2.jpg',
       name: 'Re² Agent',
       venue: 'CVPR 2026 EmbodiedBench Champion',
       href: 'https://openreview.net/pdf?id=taDQJktM4Q'
     },
     {
       type: 'image',
-      src: 'paper-logo/NSI.png',
+      src: 'paper-logo/NSI.jpg',
       name: 'NSI',
       venue: 'ICML 2026',
       href: 'https://openreview.net/pdf?id=pVSYk8wO8q'
     },
     {
       type: 'image',
-      src: 'paper-logo/nesy-route.png',
+      src: 'paper-logo/nesy-route.jpg',
       name: 'NeSy-Route',
       venue: 'ECCV 2026',
       href: 'https://lamda-nesy.github.io/NeSy-Route/'
     },
     {
       type: 'image',
-      src: 'paper-logo/vt-bench.png',
+      src: 'paper-logo/vt-bench.jpg',
       name: 'VT-Bench',
       venue: 'ICML 2026',
       href: 'https://github.com/LAMDA-NeSy/VT-Bench'
     },
     {
       type: 'image',
-      src: 'paper-logo/formal.png',
+      src: 'paper-logo/formal.jpg',
       name: 'FormalML',
       venue: 'ICLR 2026',
       href: 'https://github.com/njuyxw/FormalML'
     },
     {
       type: 'image',
-      src: 'paper-logo/selfbacktrack.png',
+      src: 'paper-logo/selfbacktrack.jpg',
       name: 'Self-Backtracking',
       venue: 'AAAI 2026 Oral',
       href: 'https://njuyxw.github.io/assets/self-backtracking/index.html'

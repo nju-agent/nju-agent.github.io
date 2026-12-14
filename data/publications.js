@@ -122,7 +122,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/cocobench.png"
+      "src": "paper-logo/cocobench.jpg"
     },
     "links": [
       {
@@ -146,7 +146,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/stegnav.png"
+      "src": "paper-logo/stegnav.jpg"
     },
     "links": [
       {
@@ -172,7 +172,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/dualworld.png"
+      "src": "paper-logo/dualworld.jpg"
     },
     "links": [
       {
@@ -205,7 +205,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/cast.png"
+      "src": "paper-logo/cast.jpg"
     },
     "links": [
       {
@@ -235,7 +235,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/cort.png"
+      "src": "paper-logo/cort.jpg"
     },
     "links": [
       {
@@ -263,7 +263,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/SymboLLM-FE.png"
+      "src": "paper-logo/SymboLLM-FE.jpg"
     },
     "links": [
       {
@@ -297,7 +297,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/NSDM.png"
+      "src": "paper-logo/NSDM.jpg"
     },
     "links": [
       {
@@ -405,7 +405,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/skillbrowser.png"
+      "src": "paper-logo/skillbrowser.jpg"
     },
     "links": [
       {
@@ -429,7 +429,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/stepopd.png"
+      "src": "paper-logo/stepopd.jpg"
     },
     "links": [
       {
@@ -454,7 +454,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/SERO.png"
+      "src": "paper-logo/SERO.jpg"
     },
     "links": [
       {
@@ -488,7 +488,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/NSDM.png"
+      "src": "paper-logo/NSDM.jpg"
     },
     "links": [
       {
@@ -518,7 +518,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/nesy-route.png"
+      "src": "paper-logo/nesy-route.jpg"
     },
     "links": [
       {
@@ -553,7 +553,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/kdd_didi_2026.png"
+      "src": "paper-logo/kdd_didi_2026.jpg"
     },
     "links": [
       {
@@ -581,7 +581,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/kdd_didi_2026.png"
+      "src": "paper-logo/kdd_didi_2026.jpg"
     },
     "links": [
       {
@@ -606,7 +606,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/can-agents.png"
+      "src": "paper-logo/can-agents.jpg"
     },
     "links": [
       {
@@ -639,7 +639,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/stars.png"
+      "src": "paper-logo/stars.jpg"
     },
     "links": [
       {
@@ -670,7 +670,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/NSI.png"
+      "src": "paper-logo/NSI.jpg"
     },
     "links": [
       {
@@ -703,7 +703,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/LTTA.png"
+      "src": "paper-logo/LTTA.jpg"
     },
     "links": [
       {
@@ -728,7 +728,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/pianist.png"
+      "src": "paper-logo/pianist.jpg"
     },
     "links": [
       {
@@ -765,7 +765,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/Quant-26.png"
+      "src": "paper-logo/Quant-26.jpg"
     },
     "links": [
       {
@@ -791,7 +791,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/vt-bench.png"
+      "src": "paper-logo/vt-bench.jpg"
     },
     "links": [
       {
@@ -820,7 +820,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/prm.png"
+      "src": "paper-logo/prm.jpg"
     },
     "links": [
       {
@@ -918,7 +918,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/chinatravel.png"
+      "src": "paper-logo/chinatravel.jpg"
     },
     "links": [
       {
@@ -962,7 +962,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/formal.png"
+      "src": "paper-logo/formal.jpg"
     },
     "links": [
       {
@@ -995,7 +995,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/selection.png"
+      "src": "paper-logo/selection.jpg"
     },
     "links": [
       {
@@ -1025,7 +1025,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/selfbacktrack.png"
+      "src": "paper-logo/selfbacktrack.jpg"
     },
     "links": [
       {
@@ -1063,7 +1063,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/mind.png"
+      "src": "paper-logo/mind.jpg"
     },
     "links": [
       {
@@ -1089,7 +1089,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/rpc.png"
+      "src": "paper-logo/RPC.jpg"
     },
     "links": [
       {
@@ -1128,7 +1128,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/re2.png"
+      "src": "paper-logo/re2.jpg"
     },
     "links": [
       {
@@ -1154,7 +1154,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/Nesy-survey.png"
+      "src": "paper-logo/Nesy-survey.jpg"
     },
     "links": [
       {
@@ -1187,7 +1187,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/vcsearch.png"
+      "src": "paper-logo/vcsearch.jpg"
     },
     "links": [
       {
@@ -1224,7 +1224,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/nesygeo.png"
+      "src": "paper-logo/nesygeo.jpg"
     },
     "links": [
       {
@@ -1282,7 +1282,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/VLMS.png"
+      "src": "paper-logo/VLMS.jpg"
     },
     "links": [
       {
@@ -1371,7 +1371,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/cul-abl.png"
+      "src": "paper-logo/cul-abl.jpg"
     },
     "links": [
       {
@@ -1395,7 +1395,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/lawgpt.png"
+      "src": "paper-logo/lawgpt.jpg"
     },
     "links": [
       {
@@ -1496,7 +1496,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/decoop.png"
+      "src": "paper-logo/decoop.jpg"
     },
     "links": [
       {
@@ -1530,7 +1530,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/SRA.png"
+      "src": "paper-logo/SRA.jpg"
     },
     "links": [
       {
@@ -1563,7 +1563,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/real-ssl.png"
+      "src": "paper-logo/real-ssl.jpg"
     },
     "links": [
       {
@@ -1597,7 +1597,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/iden.png"
+      "src": "paper-logo/iden.jpg"
     },
     "links": [
       {
@@ -1712,7 +1712,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/NACH.png"
+      "src": "paper-logo/NACH.jpg"
     },
     "links": [
       {
@@ -2010,7 +2010,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/general.png"
+      "src": "paper-logo/general.jpg"
     },
     "links": [
       {
@@ -2035,7 +2035,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/lmgc.png"
+      "src": "paper-logo/lmgc.jpg"
     },
     "links": [
       {
@@ -2060,7 +2060,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/openssl.png"
+      "src": "paper-logo/openssl.jpg"
     },
     "links": [
       {
@@ -2085,7 +2085,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/IRML.png"
+      "src": "paper-logo/IRML.jpg"
     },
     "links": [
       {
@@ -2143,7 +2143,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/tri.png"
+      "src": "paper-logo/tri.jpg"
     },
     "links": [
       {
@@ -2168,7 +2168,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/openset.png"
+      "src": "paper-logo/openset.jpg"
     },
     "links": [
       {
@@ -2193,7 +2193,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/transfer.png"
+      "src": "paper-logo/transfer.jpg"
     },
     "links": [
       {
@@ -2224,7 +2224,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/safew.png"
+      "src": "paper-logo/safew.jpg"
     },
     "links": [
       {
@@ -2251,7 +2251,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/inter.png"
+      "src": "paper-logo/inter.jpg"
     },
     "links": [
       {
@@ -2276,7 +2276,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/groupssl.png"
+      "src": "paper-logo/groupssl.jpg"
     },
     "links": [
       {

@@ -74,7 +74,7 @@ window.LAB_TEAM = {
       name: '文彬',
       nameEn: 'Bin Wen',
       cohort: '2026-',
-      img: 'images/students/wenb.png',
+      img: 'images/students/wenb.jpg',
       url: 'https://wenbin08.github.io/',
       note: '上海创智学院联培',
       tags: ['Embodied Agent']
@@ -149,7 +149,7 @@ window.LAB_TEAM = {
       name: '曹家伟',
       nameEn: 'Jiawei Cao',
       cohort: '2027-',
-      img: 'images/students/caojw.png',
+      img: 'images/students/caojw-opt.jpg',
       url: '',
       tags: ['Digital Agent', 'Game Agent']
     }

@@ -3,7 +3,7 @@ window.LAB_PROJECTS = [
   {
     id: 'research-starter-kit',
     title: 'Research Starter Kit',
-    media: { type: 'image', src: 'software-logo/research-starter-kit.png' },
+    media: { type: 'image', src: 'software-logo/research-starter-kit.jpg' },
     description: 'Research Starter Kit is an open-source hands-on guide for newcomers to AI research, covering literature search and deep reading, idea generation, paper writing, rebuttal strategies, AI-assisted workflows, and conference presentation.',
     links: [
       { label: 'GitHub', href: 'https://github.com/LAMDA-NeSy/Research-Starter-Kit' }
@@ -23,7 +23,7 @@ window.LAB_PROJECTS = [
   {
     id: 'chinatravel',
     title: 'ChinaTravel',
-    media: { type: 'image', src: 'paper-logo/chinatravel.png' },
+    media: { type: 'image', src: 'paper-logo/chinatravel.jpg' },
     description: 'ChinaTravel is an open-ended real-world travel planning benchmark spanning 10 Chinese cities (6.5K+ intercity transport options, 12K+ POIs, and 1,154 human queries) with a Python-like DSL for compositional constraint verification.',
     links: [
       { label: 'Website', href: 'https://www.lamda.nju.edu.cn/shaojj/ChinaTravel/index.html' },
@@ -36,7 +36,7 @@ window.LAB_PROJECTS = [
   {
     id: 'dualworldbench',
     title: 'DualWorldBench',
-    media: { type: 'image', src: 'paper-logo/dualworld.png' },
+    media: { type: 'image', src: 'paper-logo/dualworld.jpg' },
     description: 'DualWorldBench evaluates delivery planning across both symbolic and grounded worlds, exposing failure modes where abstract symbolic plans meet physical-world constraints.',
     links: [
       { label: 'Website', href: 'https://lamda-nesy.github.io/DualWorldBench/' },
@@ -47,7 +47,7 @@ window.LAB_PROJECTS = [
   {
     id: 'vt-bench',
     title: 'VT-Bench',
-    media: { type: 'image', src: 'paper-logo/vt-bench.png' },
+    media: { type: 'image', src: 'paper-logo/vt-bench.jpg' },
     description: 'VT-Bench is the first unified benchmark standardizing visual-tabular discriminative prediction and generative reasoning tasks across diverse multimodal domains.',
     links: [
       { label: 'Code', href: 'https://github.com/LAMDA-NeSy/VT-Bench' },
@@ -57,7 +57,7 @@ window.LAB_PROJECTS = [
   {
     id: 'formalml',
     title: 'FormalML',
-    media: { type: 'image', src: 'paper-logo/formal.png' },
+    media: { type: 'image', src: 'paper-logo/formal.jpg' },
     description: 'FormalML is a Lean 4 benchmark for formal subgoal completion in machine learning theory, evaluating premise retrieval and missing proof steps inside human-written proof sketches.',
     links: [
       { label: 'Code', href: 'https://github.com/njuyxw/FormalML' },
@@ -68,7 +68,7 @@ window.LAB_PROJECTS = [
   {
     id: 'nesy-route',
     title: 'NeSy-Route',
-    media: { type: 'image', src: 'paper-logo/nesy-route.png' },
+    media: { type: 'image', src: 'paper-logo/nesy-route.jpg' },
     description: 'NeSy-Route is a neuro-symbolic benchmark for constrained route planning directly from visual remote-sensing inputs and symbolic spatial constraints.',
     links: [
       { label: 'Website', href: 'https://lamda-nesy.github.io/NeSy-Route/' },
@@ -91,7 +91,7 @@ window.LAB_PROJECTS = [
   {
     id: 'pianist-transformer',
     title: 'Pianist Transformer',
-    media: { type: 'image', src: 'software-logo/pianist.png' },
+    media: { type: 'image', src: 'software-logo/pianist.jpg' },
     description: 'Pianist Transformer transforms symbolic piano scores into natural, expressive, editable human-like MIDI performances via scalable self-supervised pre-training.',
     links: [
       { label: 'Website', href: 'https://yhj137.github.io/pianist-transformer-demo/' },
