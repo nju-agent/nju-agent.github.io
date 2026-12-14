@@ -473,7 +473,7 @@ window.PUBLICATIONS = [
     "notesHtml": []
   },
   {
-    "title": "FORMALIMG: Evaluating Structural Compositional Generalization for T2I Models",
+    "title": "FormalIMG: Evaluating Structural Compositional Generalization for T2I Models",
     "authorsHtml": "Hong-Jie You, Jie-Jing Shao, Xiao-Wen Yang, Zhi-Fan Wu, Lin-Han Jia, <b>Lan-Zhe Guo</b>, Yu-Feng Li.",
     "venueHtml": "In: Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026).",
     "year": 2026,

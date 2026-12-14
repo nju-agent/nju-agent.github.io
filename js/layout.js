@@ -11,10 +11,10 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=ab7a7102', globalKey: 'LAB_PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=ab7a7102', globalKey: 'LAB_PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=ab7a7102', globalKey: 'LAB_PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=ab7a7102', globalKey: 'LAB_PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=5a8c860a', globalKey: 'LAB_TEAM' },
@@ -265,13 +265,6 @@
     },
     {
       type: 'image',
-      src: 'paper-logo/re2.jpg',
-      name: 'Re² Agent',
-      venue: 'CVPR 2026 EmbodiedBench Champion',
-      href: 'https://openreview.net/pdf?id=taDQJktM4Q'
-    },
-    {
-      type: 'image',
       src: 'paper-logo/NSI.jpg',
       name: 'NSI',
       venue: 'ICML 2026',
@@ -298,13 +291,14 @@
       venue: 'ICLR 2026',
       href: 'https://github.com/njuyxw/FormalML'
     },
-    {
+        {
       type: 'image',
-      src: 'paper-logo/selfbacktrack.jpg',
-      name: 'Self-Backtracking',
-      venue: 'AAAI 2026 Oral',
-      href: 'https://njuyxw.github.io/assets/self-backtracking/index.html'
+      src: 'paper-logo/pianist.jpg',
+      name: 'FormalML',
+      venue: 'ICLR 2026',
+      href: 'https://yhj137.github.io/pianist-transformer-demo/'
     }
+    
   ];
 
   function initHomePage() {
