@@ -12,7 +12,7 @@ window.LAB_PROJECTS = [
   {
     id: 'harnessvln',
     title: 'HarnessVLN',
-    media: { type: 'video', src: 'paper-logo/harnessvln.mp4' },
+    media: { type: 'video', src: 'paper-logo/harnessvln.mp4', poster: 'paper-logo/harnessvln-poster.jpg' },
     description: 'HarnessVLN unifies training-free embodied vision-language navigation through a structured agent harness combining spatial memory, verifiable action constraints, and foundation-model perception.',
     links: [
       { label: 'Website', href: 'https://agibot-harnessvln.netlify.app/' },

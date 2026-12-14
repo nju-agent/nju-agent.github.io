@@ -11,16 +11,16 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js', globalKey: 'LAB_PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js', globalKey: 'LAB_PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js', globalKey: 'LAB_PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js', globalKey: 'LAB_PUBLICATIONS' },
-    'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js', globalKey: 'LAB_PROJECTS' },
-    'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js', globalKey: 'LAB_PROJECTS' },
-    'team.html': { page: 'team', file: 'team.html', data: 'data/team.js', globalKey: 'LAB_TEAM' },
-    'team': { page: 'team', file: 'team.html', data: 'data/team.js', globalKey: 'LAB_TEAM' },
-    'gallery.html': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js', globalKey: 'LAB_GALLERY' },
-    'gallery': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js', globalKey: 'LAB_GALLERY' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=9949e052', globalKey: 'LAB_PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=9949e052', globalKey: 'LAB_PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=9949e052', globalKey: 'LAB_PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=9949e052', globalKey: 'LAB_PUBLICATIONS' },
+    'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=3c61cd89', globalKey: 'LAB_PROJECTS' },
+    'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=3c61cd89', globalKey: 'LAB_PROJECTS' },
+    'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=34862f42', globalKey: 'LAB_TEAM' },
+    'team': { page: 'team', file: 'team.html', data: 'data/team.js?v=34862f42', globalKey: 'LAB_TEAM' },
+    'gallery.html': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=158d6b96', globalKey: 'LAB_GALLERY' },
+    'gallery': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=158d6b96', globalKey: 'LAB_GALLERY' },
     'join.html': { page: 'join', file: 'join.html', data: null, globalKey: null },
     'join': { page: 'join', file: 'join.html', data: null, globalKey: null }
   };
@@ -244,6 +244,7 @@
     {
       type: 'video',
       src: 'paper-logo/harnessvln.mp4',
+      poster: 'paper-logo/harnessvln-poster.jpg',
       name: 'HarnessVLN',
       venue: 'ArXiv 2026 · AGIBot',
       href: 'https://agibot-harnessvln.netlify.app/'
@@ -340,24 +341,13 @@
     if (deckEl && slidesWrap && count) {
       slidesWrap.innerHTML = HERO_SLIDES.map(function (s, idx) {
         var mediaSrc = window.resolveGroupAsset(s.src);
-        var initAbs = Math.abs(signedOffset(idx, active));
         var mediaHtml;
         if (s.type === 'video') {
           var posterAttr = s.poster ? ' poster="' + window.resolveGroupAsset(s.poster) + '"' : '';
-          // Only request tiny metadata for initially visible side video without poster;
-          // defer off-stage video completely until it becomes active to keep network clear
-          if (initAbs <= 1 && !s.poster) {
-            mediaHtml = '<video muted loop playsinline preload="metadata" src="' + mediaSrc + '" data-src="' + mediaSrc + '" aria-label="' + s.name + '"></video>';
-          } else {
-            mediaHtml = '<video muted loop playsinline preload="none"' + posterAttr + ' data-src="' + mediaSrc + '" aria-label="' + s.name + '"></video>';
-          }
+          mediaHtml = '<video muted loop playsinline preload="none"' + posterAttr + ' data-src="' + mediaSrc + '" aria-label="' + s.name + '"></video>';
         } else {
           var priorityAttr = idx === active ? ' fetchpriority="high"' : '';
-          if (initAbs <= 2) {
-            mediaHtml = '<img src="' + mediaSrc + '" alt="' + s.name + '" decoding="async"' + priorityAttr + ' draggable="false">';
-          } else {
-            mediaHtml = '<img data-src="' + mediaSrc + '" alt="' + s.name + '" decoding="async" draggable="false">';
-          }
+          mediaHtml = '<img src="' + mediaSrc + '" alt="' + s.name + '" decoding="async"' + priorityAttr + ' draggable="false">';
         }
 
         return (
@@ -585,11 +575,16 @@
       return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
     }
 
-    stack.innerHTML = projects.map(function (p) {
+    stack.innerHTML = projects.map(function (p, idx) {
       var mediaSrc = window.resolveGroupAsset(p.media.src);
-      var mediaHtml = p.media.type === 'video'
-        ? '<div class="project-thumb"><video muted loop playsinline preload="metadata" data-src="' + mediaSrc + '" aria-label="' + p.title + '"></video></div>'
-        : '<div class="project-thumb"><img src="' + mediaSrc + '" alt="' + p.title + '" loading="lazy" decoding="async"></div>';
+      var mediaHtml;
+      if (p.media.type === 'video') {
+        var posterAttr = p.media.poster ? ' poster="' + window.resolveGroupAsset(p.media.poster) + '"' : '';
+        mediaHtml = '<div class="project-thumb"><video muted loop playsinline preload="none"' + posterAttr + ' data-src="' + mediaSrc + '" aria-label="' + p.title + '"></video></div>';
+      } else {
+        var lazyAttr = idx < 4 ? '' : ' loading="lazy"';
+        mediaHtml = '<div class="project-thumb"><img src="' + mediaSrc + '" alt="' + p.title + '"' + lazyAttr + ' decoding="async"></div>';
+      }
 
       var linksHtml = (p.links || []).map(function (l, idx) {
         var cls = idx === 0 ? 'project-btn project-btn--primary' : 'project-btn';
@@ -673,7 +668,7 @@
 
       return (
         '<div class="member-tile">' +
-          '<div class="member-avatar-wrap"><img class="member-avatar" src="' + window.resolveGroupAsset(m.img) + '" alt="' + m.name + '" loading="lazy" decoding="async"></div>' +
+          '<div class="member-avatar-wrap"><img class="member-avatar" src="' + window.resolveGroupAsset(m.img) + '" alt="' + m.name + '" decoding="async"></div>' +
           '<h3 class="member-name">' + nameHtml + '</h3>' +
           '<p class="member-sub">' + detailParts.join(' · ') + '</p>' +
         '</div>'
@@ -707,15 +702,20 @@
     var sectionsEl = document.querySelector('.gallery-sections');
     if (!confGrid || !teamGrid || !sectionsEl) return null;
 
-    function renderCard(item) {
+    function renderCard(item, cardIdx) {
       var multi = item.images.length > 1;
-      // Only load slide 0 lazily; defer hidden slides (idx > 0) until user clicks carousel/lightbox
+      // Load top 6 cover photos eagerly so above-the-fold fills immediately; lazy-load cards below;
+      // defer hidden carousel slides (idx > 0) until hovered/clicked/lightboxed
       var slidesHtml = item.images.map(function (img, idx) {
         var resolved = window.resolveGroupAsset(img.src);
         var alt = img.alt.replace(/"/g, '&quot;');
-        var imgTag = idx === 0
-          ? '<img src="' + resolved + '" alt="' + alt + '" loading="lazy" decoding="async">'
-          : '<img data-src="' + resolved + '" alt="' + alt + '" decoding="async">';
+        var imgTag;
+        if (idx === 0) {
+          var lazyAttr = cardIdx < 6 ? '' : ' loading="lazy"';
+          imgTag = '<img src="' + resolved + '" alt="' + alt + '"' + lazyAttr + ' decoding="async">';
+        } else {
+          imgTag = '<img data-src="' + resolved + '" alt="' + alt + '" decoding="async">';
+        }
         return '<div class="gallery-slide" data-open-id="' + item.id + '" data-open-idx="' + idx + '">' + imgTag + '</div>';
       }).join('');
 
@@ -744,8 +744,21 @@
       );
     }
 
-    confGrid.innerHTML = ITEMS.filter(function (i) { return i.category === 'conference'; }).map(renderCard).join('');
-    teamGrid.innerHTML = ITEMS.filter(function (i) { return i.category === 'team'; }).map(renderCard).join('');
+    var confItems = ITEMS.filter(function (i) { return i.category === 'conference'; });
+    var teamItems = ITEMS.filter(function (i) { return i.category === 'team'; });
+    confGrid.innerHTML = confItems.map(function (item, idx) { return renderCard(item, idx); }).join('');
+    teamGrid.innerHTML = teamItems.map(function (item, idx) { return renderCard(item, confItems.length + idx); }).join('');
+
+    // Pre-hydrate next slide when user hovers a multi-photo carousel
+    sectionsEl.addEventListener('mouseover', function (e) {
+      var car = e.target && e.target.closest ? e.target.closest('[data-carousel]') : null;
+      if (!car || car.getAttribute('data-prehydrated')) return;
+      var count = parseInt(car.getAttribute('data-count'), 10);
+      if (count > 1) {
+        car.setAttribute('data-prehydrated', '1');
+        hydrateSlide(car.querySelectorAll('.gallery-slide'), 1);
+      }
+    }, { passive: true });
 
     function hydrateSlide(slides, index) {
       if (!slides[index]) return;
