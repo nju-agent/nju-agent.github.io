@@ -16,7 +16,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "video",
-      "src": "paper-logo/harnessvln.mp4"
+      "src": "paper-logo/harnessvln.mp4?v=54819ca1"
     },
     "links": [
       {
@@ -52,7 +52,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "video",
-      "src": "paper-logo/lookstep-demo.mp4"
+      "src": "paper-logo/lookstep-demo.mp4?v=a44dbf88"
     },
     "links": [
       {
