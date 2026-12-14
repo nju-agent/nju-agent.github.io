@@ -88,7 +88,7 @@
     header.className = 'site-header';
     header.innerHTML =
       '<div class="container header-inner">' +
-        '<a class="brand-link" href="index.html" aria-label="NJU-Agent — Agent in Digital &amp; Physical World">' +
+        '<a class="brand-link" href="index.html" aria-label="Building Agent in Digital &amp; Physical World">' +
           '<img class="brand-logo" src="' + window.resolveGroupAsset('images/nju-agent-logo.png') + '" alt="NJU-Agent" height="36">' +
           '<span class="brand-divider" aria-hidden="true"></span>' +
           '<span class="brand-sub-inline">Nanjing University</span>' +
@@ -140,17 +140,17 @@
         '<div class="footer-grid">' +
           '<div class="footer-left">' +
             '<img class="footer-logo" src="' + window.resolveGroupAsset('images/nju-agent-logo.png') + '" alt="NJU-Agent" height="30">' +
-            '<p class="footer-desc">Building Agent in Digital &amp; Physical World through neuro-symbolic learning.</p>' +
+            '<p class="footer-desc">Building Agent in Digital &amp; Physical World.</p>' +
           '</div>' +
           '<div class="footer-contact">' +
-            '<p>LAMDA Group · School of Intelligence Science and Technology</p>' +
+            '<p>School of Intelligence Science and Technology</p>' +
             '<p>Nanjing University Suzhou Campus (南雍楼-东523), Suzhou 215163, China</p>' +
             '<p>Email: <a href="mailto:guolz@nju.edu.cn">guolz@nju.edu.cn</a></p>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
-          '<span>&copy; 2026 NJU-Agent · LAMDA Group, Nanjing University.</span>' +
-          '<span>Suzhou &amp; Nanjing, China</span>' +
+          '<span>&copy; 2026 Building Agent in Digital &amp; Physical World.</span>' +
+          '<span>Nanjing University · Suzhou, China</span>' +
         '</div>' +
       '</div>';
   }
