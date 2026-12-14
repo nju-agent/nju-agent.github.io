@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gallery — LAMDA, Nanjing University</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"></noscript>
 </head>
 <body data-page="gallery">
   <header id="site-header"></header>
@@ -28,141 +27,26 @@
         </section>
       </div>
     </div>
-  </main>
 
-  <div class="lightbox" id="gallery-lightbox" hidden>
-    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photo preview">
-      <button class="lightbox-close" type="button" id="lb-close" aria-label="Close">&times;</button>
-      <div class="lightbox-stage">
-        <button class="lightbox-nav prev" type="button" id="lb-prev" aria-label="Previous">&lsaquo;</button>
-        <img class="lightbox-img" id="lb-img" src="" alt="">
-        <button class="lightbox-nav next" type="button" id="lb-next" aria-label="Next">&rsaquo;</button>
-      </div>
-      <div class="lightbox-footer">
-        <div><strong id="lb-title"></strong> <span id="lb-meta" style="margin-left:8px;color:var(--slate-500);"></span></div>
-        <span id="lb-counter"></span>
+    <div class="lightbox" id="gallery-lightbox" hidden>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photo preview">
+        <button class="lightbox-close" type="button" id="lb-close" aria-label="Close">&times;</button>
+        <div class="lightbox-stage">
+          <button class="lightbox-nav prev" type="button" id="lb-prev" aria-label="Previous">&lsaquo;</button>
+          <img class="lightbox-img" id="lb-img" src="" alt="">
+          <button class="lightbox-nav next" type="button" id="lb-next" aria-label="Next">&rsaquo;</button>
+        </div>
+        <div class="lightbox-footer">
+          <div><strong id="lb-title"></strong> <span id="lb-meta" style="margin-left:8px;color:var(--slate-500);"></span></div>
+          <span id="lb-counter"></span>
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 
   <footer id="site-footer"></footer>
 
-  <script src="js/layout.js"></script>
-  <script src="data/gallery.js"></script>
-  <script>
-    (function () {
-      var ITEMS = window.LAB_GALLERY || [];
-
-      function renderCard(item) {
-        var multi = item.images.length > 1;
-        var slidesHtml = item.images.map(function (img, idx) {
-          return '<div class="gallery-slide" data-open-id="' + item.id + '" data-open-idx="' + idx + '">' +
-            '<img src="' + window.resolveGroupAsset(img.src) + '" alt="' + img.alt.replace(/"/g, '&quot;') + '" loading="lazy"></div>';
-        }).join('');
-
-        var dotsHtml = multi
-          ? '<div class="gallery-dots">' + item.images.map(function (_, idx) {
-              return '<button class="gallery-dot' + (idx === 0 ? ' is-active' : '') + '" type="button" data-dot="' + idx + '" aria-label="Photo ' + (idx + 1) + '"></button>';
-            }).join('') + '</div>'
-          : '';
-
-        var counterHtml = multi ? '<div class="gallery-counter">1 / ' + item.images.length + '</div>' : '';
-
-        return (
-          '<article class="gallery-card">' +
-            '<div class="gallery-carousel" data-carousel data-count="' + item.images.length + '" data-index="0">' +
-              '<button class="gallery-nav prev" type="button" data-dir="-1" aria-label="Previous"' + (multi ? '' : ' hidden') + '>&lsaquo;</button>' +
-              '<div class="gallery-track">' + slidesHtml + '</div>' +
-              '<button class="gallery-nav next" type="button" data-dir="1" aria-label="Next"' + (multi ? '' : ' hidden') + '>&rsaquo;</button>' +
-              counterHtml +
-              dotsHtml +
-            '</div>' +
-            '<div class="gallery-caption">' +
-              '<h3>' + item.title + '</h3>' +
-              '<p>' + item.meta + '</p>' +
-            '</div>' +
-          '</article>'
-        );
-      }
-
-      document.getElementById('conf-grid').innerHTML = ITEMS.filter(function (i) { return i.category === 'conference'; }).map(renderCard).join('');
-      document.getElementById('team-grid').innerHTML = ITEMS.filter(function (i) { return i.category === 'team'; }).map(renderCard).join('');
-
-      function moveCarousel(car, nextIdx) {
-        var count = parseInt(car.getAttribute('data-count'), 10);
-        if (count <= 1) return;
-        var idx = (nextIdx + count) % count;
-        car.setAttribute('data-index', String(idx));
-        car.querySelector('.gallery-track').style.transform = 'translateX(-' + (idx * 100) + '%)';
-        var counter = car.querySelector('.gallery-counter');
-        if (counter) counter.textContent = (idx + 1) + ' / ' + count;
-        car.querySelectorAll('.gallery-dot').forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
-      }
-
-      var lb = document.getElementById('gallery-lightbox');
-      var lbImg = document.getElementById('lb-img');
-      var lbTitle = document.getElementById('lb-title');
-      var lbMeta = document.getElementById('lb-meta');
-      var lbCounter = document.getElementById('lb-counter');
-      var lbPrev = document.getElementById('lb-prev');
-      var lbNext = document.getElementById('lb-next');
-      var activeEvent = null;
-      var activeIdx = 0;
-
-      function updateLightbox() {
-        if (!activeEvent) return;
-        var imgs = activeEvent.images;
-        activeIdx = (activeIdx + imgs.length) % imgs.length;
-        lbImg.src = window.resolveGroupAsset(imgs[activeIdx].src);
-        lbImg.alt = imgs[activeIdx].alt;
-        lbTitle.textContent = activeEvent.title;
-        lbMeta.textContent = activeEvent.meta;
-        lbCounter.textContent = (activeIdx + 1) + ' / ' + imgs.length;
-        lbPrev.hidden = imgs.length <= 1;
-        lbNext.hidden = imgs.length <= 1;
-      }
-
-      function closeLightbox() {
-        lb.hidden = true;
-        activeEvent = null;
-      }
-
-      document.querySelector('.gallery-sections').addEventListener('click', function (e) {
-        var navBtn = e.target.closest('[data-dir]');
-        if (navBtn) {
-          e.stopPropagation();
-          var car = navBtn.closest('[data-carousel]');
-          moveCarousel(car, parseInt(car.getAttribute('data-index'), 10) + parseInt(navBtn.getAttribute('data-dir'), 10));
-          return;
-        }
-        var dotBtn = e.target.closest('[data-dot]');
-        if (dotBtn) {
-          e.stopPropagation();
-          moveCarousel(dotBtn.closest('[data-carousel]'), parseInt(dotBtn.getAttribute('data-dot'), 10));
-          return;
-        }
-        var slide = e.target.closest('[data-open-id]');
-        if (slide) {
-          activeEvent = ITEMS.find(function (i) { return i.id === slide.getAttribute('data-open-id'); });
-          if (activeEvent) {
-            activeIdx = parseInt(slide.getAttribute('data-open-idx'), 10);
-            updateLightbox();
-            lb.hidden = false;
-          }
-        }
-      });
-
-      document.getElementById('lb-close').addEventListener('click', closeLightbox);
-      lbPrev.addEventListener('click', function () { activeIdx--; updateLightbox(); });
-      lbNext.addEventListener('click', function () { activeIdx++; updateLightbox(); });
-      lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
-      document.addEventListener('keydown', function (e) {
-        if (lb.hidden) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') { activeIdx--; updateLightbox(); }
-        if (e.key === 'ArrowRight') { activeIdx++; updateLightbox(); }
-      });
-    })();
-  </script>
+  <script src="data/gallery.js" defer></script>
+  <script src="js/layout.js" defer></script>
 </body>
 </html>
