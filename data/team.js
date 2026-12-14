@@ -34,7 +34,7 @@ window.LAB_TEAM = {
       name: '陈旸',
       nameEn: 'Yang Chen',
       cohort: '2025-',
-      img: 'images/students/cheny.jpg',
+      img: 'images/students/cheny.jpg?v=4a6c9954',
       url: 'https://chenyang126.github.io/yangchen/',
       tags: ['Embodied Agent']
     },
@@ -42,7 +42,7 @@ window.LAB_TEAM = {
       name: '尚子桥',
       nameEn: 'Ziqiao Shang',
       cohort: '2025-',
-      img: 'images/students/shangzq.jpg',
+      img: 'images/students/shangzq.jpg?v=42435bf8',
       url: '',
       tags: ['Tabular Foundation Model', 'Multi-Modal Reasoning']
     },
@@ -50,7 +50,7 @@ window.LAB_TEAM = {
       name: '程人民',
       nameEn: 'Renmin Cheng',
       cohort: '2026-',
-      img: 'images/students/chengrm.jpg',
+      img: 'images/students/chengrm.jpg?v=a6ce6aec',
       url: 'https://labixiaoq.github.io/',
       tags: ['Game Agent']
     },
@@ -58,7 +58,7 @@ window.LAB_TEAM = {
       name: '张博闻',
       nameEn: 'Bowen Zhang',
       cohort: '2026-',
-      img: 'images/students/zhangbw.jpg',
+      img: 'images/students/zhangbw.jpg?v=bdee028e',
       url: 'https://cbphcr.github.io/ ',
       tags: ['Digital Agent', 'Agentic RL']
     },
@@ -66,7 +66,7 @@ window.LAB_TEAM = {
       name: '陈煜暘',
       nameEn: 'Yuyang Chen',
       cohort: '2026-',
-      img: 'images/students/chenyy.jpg',
+      img: 'images/students/chenyy.jpg?v=109d33fa',
       url: 'https://www.lamda.nju.edu.cn/chenyy/',
       tags: ['World Model']
     },
@@ -74,7 +74,7 @@ window.LAB_TEAM = {
       name: '文彬',
       nameEn: 'Bin Wen',
       cohort: '2026-',
-      img: 'images/students/wenb.jpg',
+      img: 'images/students/wenb.jpg?v=6c408961',
       url: 'https://wenbin08.github.io/',
       note: '上海创智学院联培',
       tags: ['Embodied Agent']
@@ -85,7 +85,7 @@ window.LAB_TEAM = {
       name: '吕松霖',
       nameEn: 'Songlin Lv',
       cohort: '2024-',
-      img: 'images/students/lvsl.jpg',
+      img: 'images/students/lvsl.jpg?v=b66fa8a4',
       url: '',
       tags: ['Digital Agent', 'Multi-Modal Reasoning']
     },
@@ -93,7 +93,7 @@ window.LAB_TEAM = {
       name: '成子健',
       nameEn: 'Zijian Cheng',
       cohort: '2024-',
-      img: 'images/students/chengzj.jpg',
+      img: 'images/students/chengzj.jpg?v=63dba008',
       url: '',
       tags: ['Tabular Foundation Model']
     },
@@ -101,7 +101,7 @@ window.LAB_TEAM = {
       name: '马天驰',
       nameEn: 'Tianchi Ma',
       cohort: '2024-',
-      img: 'images/students/matc.jpg',
+      img: 'images/students/matc.jpg?v=207e783a',
       url: '',
       tags: ['Large Language Models']
     },
@@ -109,7 +109,7 @@ window.LAB_TEAM = {
       name: '罗烨',
       nameEn: 'Ye Luo',
       cohort: '2024-',
-      img: 'images/students/luoy.jpg',
+      img: 'images/students/luoy.jpg?v=0583ccf6',
       url: '',
       tags: ['Multi-Modal Reasoning']
     },
@@ -117,7 +117,7 @@ window.LAB_TEAM = {
       name: '葛凌岳',
       nameEn: 'Lingyue Ge',
       cohort: '2025-',
-      img: 'images/students/gely.jpeg',
+      img: 'images/students/gely.jpeg?v=2437ee58',
       url: '',
       tags: ['Digital Agent']
     },
@@ -125,7 +125,7 @@ window.LAB_TEAM = {
       name: '王家炫',
       nameEn: 'Jiaxuan Wang',
       cohort: '2025-',
-      img: 'images/students/wangjx.jpg',
+      img: 'images/students/wangjx.jpg?v=9af2c04e',
       url: '',
       tags: ['Digital Agent', 'Agentic RL']
     },
@@ -133,7 +133,7 @@ window.LAB_TEAM = {
       name: '贾子怡',
       nameEn: 'Ziyi Jia',
       cohort: '2026-',
-      img: 'images/students/jiazy.jpg',
+      img: 'images/students/jiazy.jpg?v=7d353609',
       url: '',
       tags: ['Tabular Foundation Model']
     },
@@ -141,7 +141,7 @@ window.LAB_TEAM = {
       name: '花鹏宇',
       nameEn: 'Pengyu Hua',
       cohort: '2026-',
-      img: 'images/students/huapy.jpg',
+      img: 'images/students/huapy.jpg?v=7c5adbb2',
       url: '',
       tags: ['Game Agent', 'World Model']
     },
@@ -149,7 +149,7 @@ window.LAB_TEAM = {
       name: '曹家伟',
       nameEn: 'Jiawei Cao',
       cohort: '2027-',
-      img: 'images/students/caojw-opt.jpg',
+      img: 'images/students/caojw-opt.jpg?v=8c743b72',
       url: '',
       tags: ['Digital Agent', 'Game Agent']
     }

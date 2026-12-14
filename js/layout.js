@@ -17,10 +17,10 @@
     'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=ab7a7102', globalKey: 'LAB_PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
-    'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=34862f42', globalKey: 'LAB_TEAM' },
-    'team': { page: 'team', file: 'team.html', data: 'data/team.js?v=34862f42', globalKey: 'LAB_TEAM' },
-    'gallery.html': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=158d6b96', globalKey: 'LAB_GALLERY' },
-    'gallery': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=158d6b96', globalKey: 'LAB_GALLERY' },
+    'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=5a8c860a', globalKey: 'LAB_TEAM' },
+    'team': { page: 'team', file: 'team.html', data: 'data/team.js?v=5a8c860a', globalKey: 'LAB_TEAM' },
+    'gallery.html': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=7f72a14a', globalKey: 'LAB_GALLERY' },
+    'gallery': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=7f72a14a', globalKey: 'LAB_GALLERY' },
     'join.html': { page: 'join', file: 'join.html', data: null, globalKey: null },
     'join': { page: 'join', file: 'join.html', data: null, globalKey: null }
   };
