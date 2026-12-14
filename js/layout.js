@@ -144,7 +144,7 @@
           '</div>' +
           '<div class="footer-contact">' +
             '<p>School of Intelligence Science and Technology</p>' +
-            '<p>Nanjing University Suzhou Campus (南雍楼-东523), Suzhou 215163, China</p>' +
+            '<p>Nanjing University Suzhou Campus (南雍楼-东523)</p>' +
             '<p>Email: <a href="mailto:guolz@nju.edu.cn">guolz@nju.edu.cn</a></p>' +
           '</div>' +
         '</div>' +
