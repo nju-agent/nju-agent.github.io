@@ -173,7 +173,7 @@
         '<div class="footer-grid">' +
           '<div class="footer-left">' +
             '<img class="footer-logo" src="' + window.resolveGroupAsset('images/nju-agent-logo.png') + '" alt="NJU-Agent" height="30">' +
-            '<p class="footer-desc">Building Agent in Digital &amp; Physical World, including Robot, Game, Science, Industry, Medicine, Finance, etc.</p>' +
+            '<p class="footer-desc">Building Agent in Digital &amp; Physical World, including Robotics, Game, Science, Industry, Medicine, Finance, etc.</p>' +
           '</div>' +
           '<div class="footer-contact">' +
             '<p>School of Intelligence Science and Technology</p>' +
