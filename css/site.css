@@ -1953,13 +1953,21 @@ body[data-page="join"] .site-footer {
 }
 
 /* Blog */
+.blog-heading, .blog-list { max-width: 830px; margin-inline: auto }
+.blog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+.blog-heading .page-title { margin: 0 }
+.blog-heading img { width: clamp(132px, 23vw, 218px); height: auto }
 .blog-empty {
   text-align: center;
   padding: clamp(12px, 4vh, 52px) 0 16px;
 }
-.blog-empty img { width: min(82%, 288px); height: auto; margin: 0 auto 22px }
 .blog-empty p { color: var(--slate-600); margin: 0 auto 14px; text-wrap: balance }
-.blog-list { max-width: 830px; margin-inline: auto }
 .blog-item { padding: 30px 0; border-top: 1px solid var(--slate-200); overflow-wrap: anywhere }
 .blog-item:last-child { border-bottom: 1px solid var(--slate-200) }
 .blog-meta {
@@ -2002,34 +2010,12 @@ body[data-page="join"] .site-footer {
 .blog-article > footer { padding-top: 1.25em }
 @media (max-width: 600px) {
   body[data-page="blog"] .page-wrap { padding-block: 36px 16px }
-  body[data-page="blog"] .page-title { margin-bottom: 32px }
   .blog-empty { padding-top: 10px }
-  .blog-empty img { width: min(76%, 228px) }
   .blog-item { padding-block: 22px }
   .blog-article header { margin: 22px 0; padding-bottom: 18px }
 }
 
-/* Latest post on the group home page */
-.home-blog-row {
-  display: flex;
-  align-items: center;
-  gap: clamp(24px, 3.2vw, 48px);
-  padding: 36px 0;
-  border-bottom: 1px solid var(--slate-200);
-}
-.home-blog-row img { width: clamp(140px, 15vw, 184px); height: auto; flex: none }
-.home-blog-row .blog-meta { align-items: center; gap: 0 }
-.home-blog-row .blog-meta a { font-weight: 650 }
-.home-blog-row .blog-meta a:hover { text-decoration: underline; text-underline-offset: 3px }
-.home-blog-row .blog-meta time { color: var(--slate-500); font-weight: 450; font-size: .875rem }
-.home-blog-row .blog-meta time::before { content: "·"; padding-inline: 10px }
-.home-blog h2 { font-size: clamp(1.28rem, 2vw, 1.65rem); line-height: 1.45; margin: 5px 0 8px; color: var(--slate-900); overflow-wrap: anywhere; text-wrap: pretty }
-.home-blog h2 a { color: inherit }
-.home-blog h2 a:hover, .home-blog h2 span { color: var(--primary-600) }
-.home-blog h2 span { font-weight: 500; white-space: nowrap }
-.home-blog + .news-block { padding-top: 40px }
-.home-blog .blog-summary { font-size: .975rem }
-.blog-article h1:lang(zh), .blog-item h2:lang(zh), .home-blog h2:lang(zh) { letter-spacing: 0; text-autospace: normal; text-wrap: balance }
+.blog-article h1:lang(zh), .blog-item h2:lang(zh) { letter-spacing: 0; text-autospace: normal; text-wrap: balance }
 .blog-article h1:lang(zh) { font-size: clamp(1.75rem, 3.3vw, 2.18rem); line-height: 1.4 }
 .blog-prose:lang(zh) { font-size: clamp(1rem, 1.3vw, 1.075rem); line-height: 1.95; line-break: strict }
 .blog-prose:lang(zh) h2 { font-size: clamp(1.32rem, 2.25vw, 1.58rem); line-height: 1.52; letter-spacing: 0; text-wrap: balance; color: var(--slate-900) }
@@ -2044,9 +2030,5 @@ body[data-page="join"] .site-footer {
 .article-index a { display: inline-block; color: var(--slate-700); padding: 4px 0 }
 .article-index a:hover { color: var(--primary-700); text-decoration: underline; text-underline-offset: 3px }
 @media (max-width: 660px) {
-  .home-blog-row { padding: 26px 0; display: block }
-  .home-blog-row img { display: none }
-  .home-blog .blog-summary { font-size: .94rem }
-  .home-blog + .news-block { padding-top: 30px }
   .article-index { margin-bottom: 23px }
 }
