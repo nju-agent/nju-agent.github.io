@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="936" height="480" viewBox="0 0 936 480" role="img" aria-labelledby="title desc">
+  <title id="title">HarnessVLN</title>
+  <desc id="desc">A robot in a sunlit lobby points the way to a vending machine. A dotted route leads to the destination.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#ffefd3"/><stop offset="1" stop-color="#f5ccaa"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#bbbce3"/><stop offset=".62" stop-color="#f6d4bd"/><stop offset="1" stop-color="#ffebb8"/>
+    </linearGradient>
+    <linearGradient id="floor" x2=".15" y2="1">
+      <stop stop-color="#9a9dc8"/><stop offset="1" stop-color="#d3c8d6"/>
+    </linearGradient>
+    <linearGradient id="tin" x2=".23" y2="1">
+      <stop stop-color="#fffef3"/><stop offset=".65" stop-color="#fff4db"/><stop offset="1" stop-color="#dad0c8"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".48" y2="1">
+      <stop stop-color="#545882"/><stop offset="1" stop-color="#222a49"/>
+    </linearGradient>
+    <linearGradient id="carton" x2=".12" y2="1">
+      <stop stop-color="#ffc96f"/><stop offset="1" stop-color="#ed8749"/>
+    </linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="sprout">
+      <path fill="#606797" d="M0 0Q-28-7-43-50Q-11-43-2-17Q-22-60-6-84Q11-61 5-15Q10-55 38-66Q39-26 0 0Z"/>
+      <path fill="#8889b3" d="M4 0Q-10-15-29-20Q-1-26 2-10Q12-28 40-30Q23-6 4 0Z"/>
+      <path fill="#d8784b" d="M-25-5H25L19 25Q18 30 12 30H-12Q-18 30-19 25Z"/>
+      <path fill="#ffb461" d="M-27-10h54v10h-54zM-25 1h26v29h-14q-5 0-6-5Z"/>
+    </g>
+    <g id="wheel" stroke="#30334f" stroke-width="4">
+      <rect x="-34" y="-33" width="80" height="66" rx="32" fill="#20263f"/>
+      <circle r="33" fill="#46496f"/>
+      <circle r="22" fill="#aaa9ca"/>
+      <circle r="12" fill="#fff0d3"/>
+      <path d="m-18-19 6-4m-13 12-2 6" stroke="#898cbd" stroke-width="3" fill="none"/>
+    </g>
+    <g id="robot" stroke="#333652" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- A raised arm pointing towards the destination -->
+      <path d="M45 250l73-25 38-53" stroke-width="35" fill="none"/>
+      <path d="M45 250l73-25 38-53" stroke-width="25" stroke="#8186b2" fill="none"/>
+      <circle cx="118" cy="225" r="18" fill="#64699a"/>
+      <circle cx="118" cy="225" r="8" fill="#fff5dc" stroke="none"/>
+      <g transform="translate(130 208) rotate(-51)">
+        <rect y="-21" width="50" height="42" rx="13" fill="url(#tin)"/>
+        <path d="M33-18v36" stroke="#ef8a45" stroke-width="7"/>
+        <path d="M49-14h13l12-11q9-6 13 3t-6 15l-6 5 24-2q10 0 10 8t-11 9l-23 2q-9 11-26 1Z" fill="#696f9d"/>
+      </g>
+      <!-- Undercarriage and two driving wheels -->
+      <path d="M-75 326H73v51H-75Z" fill="#303454"/>
+      <use xlink:href="#wheel" x="42" y="366"/>
+      <rect x="-40" y="177" width="80" height="70" rx="20" fill="#64699a"/>
+      <path d="M-70 268q0-44 30-49l69-5q34-2 41 26l14 64q5 33-23 39l-110 7q-30 1-28-32Z" fill="url(#tin)"/>
+      <path d="M-68 267q3-40 28-44l34-3q-27 12-24 45l-2 79h-20q-25-1-21-30Z" fill="#b0b1ce" stroke="none"/>
+      <path d="M-66 315q78 7 144-5" stroke="#7177a6" stroke-width="8" fill="none"/>
+      <path d="m-85 319 161-6q14 0 14 16l-1 10q0 16-17 16l-150 4q-17-1-17-17v-6q-1-12 10-17Z" fill="url(#tin)"/>
+      <path d="m-12 340 64-2" stroke="currentColor" stroke-width="8"/>
+      <use xlink:href="#wheel" x="-57" y="369"/>
+      <path d="m32 237 22-2" stroke="currentColor" stroke-width="7"/>
+      <!-- Head, radio antenna and side hinge -->
+      <g transform="translate(1 145) rotate(-5)">
+        <path d="M-38-49-48-96" fill="none" stroke-width="7"/>
+        <circle cx="-49" cy="-100" r="13" fill="currentColor" stroke-width="4"/>
+        <circle cx="-53" cy="-104" r="4" fill="#fff7df" stroke="none"/>
+        <path d="M-98-14Q-97-66-53-69l77-1q70 0 77 48l2 38q1 44-42 52L-25 72q-63 0-71-42Z" fill="url(#tin)"/>
+        <path d="M-94-13Q-88-57-42-64q-38 15-33 52l7 43q5 26 35 38-54-3-60-44Z" fill="#b6b6cf" stroke="none"/>
+        <path d="M-41-5q0-35 33-39l63-4q35-1 37 33l1 31q0 29-34 32l-66 4q-33-1-34-35Z" fill="url(#glass)" stroke-width="4"/>
+        <path d="m-29 6-1-13q0-22 26-25l36-2" fill="none" stroke="#8186ad" stroke-width="4"/>
+        <ellipse cx="-77" cy="4" rx="25" ry="32" fill="currentColor"/>
+        <ellipse cx="-81" cy="4" rx="12" ry="18" fill="#fff2d8" stroke-width="4"/>
+        <path d="M8-7v15m53-18V5" stroke="#fff8dc" stroke-width="13"/>
+        <path d="M25 20q11 12 22-2" fill="none" stroke="#ffda94" stroke-width="5"/>
+        <path d="m-10 22 9-1m72-5 8-1" fill="none" stroke="#f5986a" stroke-width="5"/>
+      </g>
+    </g>
+    <g id="arm" stroke="#343754" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m-44 267 51 54 95 6" stroke-width="33" fill="none"/>
+      <path d="m-49 267 56 54 95 6" stroke-width="22" stroke="#777da8" fill="none"/>
+      <circle cx="-46" cy="265" r="32" fill="url(#tin)" stroke-width="5"/>
+      <circle cx="-46" cy="265" r="17" fill="currentColor" stroke-width="4"/>
+      <path d="M-33 248q12-6 22 6l40 44-36 34-43-48q-11-16 1-24Z" fill="url(#tin)" stroke-width="5"/>
+      <circle cx="10" cy="319" r="24" fill="#6f75a2" stroke-width="5"/>
+      <circle cx="10" cy="319" r="12" fill="#fff1d4" stroke-width="4"/>
+      <rect x="25" y="297" width="56" height="41" rx="14" fill="url(#tin)"/>
+      <path d="M65 299v37" stroke="currentColor" stroke-width="7"/>
+      <path d="M82 306q13-5 22 1t3 20q-9 11-24 3Z" fill="#6d739e"/>
+    </g>
+    <g id="can">
+      <rect x="0" width="24" height="42" rx="5" fill="currentColor" stroke="#373858" stroke-width="2"/>
+      <path d="M4 2h16M4 40h16" stroke="#fff0d4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M6 7v11" stroke="#fff8db" stroke-width="3" stroke-linecap="round"/>
+      <path d="M1 28q10 0 22-13" stroke="#fff8d9" stroke-width="6" fill="none"/>
+    </g>
+    <g id="drink">
+      <path d="M6 10V2h12v8l6 9v28H0V19Z" fill="currentColor" stroke="#373858" stroke-width="2"/>
+      <path d="M5 2h14" stroke="#fff5df" stroke-width="5" stroke-linecap="round"/>
+      <path d="M1 31h22" stroke="#fff0cb" stroke-width="13"/>
+      <circle cx="12" cy="31" r="5" fill="currentColor"/>
+    </g>
+    <g id="route"><path d="M385 413C484 413 546 390 472 373S498 340 553 340"/></g>
+  </defs>
+  <!-- Glass-fronted lobby and the receding tiled floor -->
+  <path d="M0 0h936v480H0Z" fill="url(#wall)"/>
+  <path d="M0 0h522v309H0Z" fill="#bb8c83"/>
+  <path d="M0 0h508v295H0Z" fill="url(#sky)"/>
+  <circle cx="390" cy="105" r="62" fill="#fff4bb"/>
+  <path d="M0 81q23-23 57-10 12-24 42-9 17-42 63-5 51-18 72 24Zm273 51q24-29 44-16 42-35 67 1 33-13 53 15Z" fill="#fff3d4"/>
+  <path d="M0 163q56-51 127-28 79 51 143 29t132-8q74 10 106-14v150H0Z" fill="#aba8c9"/>
+  <path d="M0 165h58v29h33v-50h39v5h22v44h41v-30h28v36h70v-20h32v17h21v-44h64v41h27v-63h30v55h43v116H0Z" fill="#7777a1"/>
+  <path d="M8 180h27m68-18h13m241 8h20m6 0h9m-35 12h20m6 0h9m49-36h15m-15 12h15" stroke="#ffd891" stroke-width="6"/>
+  <path d="M0 247q34-52 85-28 49-42 107 9 76-17 124 15 62-50 104-6 17-29 45-28 22 2 43 17v73H0Z" fill="#676692"/>
+  <path d="M54 0v304M292 0v305M500 0v305M0 31h500M0 272h500" stroke="#fff6d9" stroke-width="14"/>
+  <path d="M0 278h512v38H0Zm514 8h422v30H514Z" fill="#bd8d82"/>
+  <path d="M0 279h518m6 7h412" stroke="#ffeac7" stroke-width="11"/>
+  <path d="M851 0h85v338l-85-25Z" fill="#efba92"/>
+  <path d="M853 289l83 21v29l-83-24Z" fill="#b4786d"/>
+  <path d="M0 311h852l84 20v149H0Z" fill="url(#floor)"/>
+  <path d="M0 312h502l267 168H135Z" fill="#ffedc3" opacity=".65"/>
+  <path d="M0 351h936M0 402h936M394 311l-98 169M625 311l133 169M247 311 6 480M768 311l232 142M505 311v169" opacity=".37" stroke="#77729a" stroke-width="2"/>
+  <ellipse cx="741" cy="344" rx="163" ry="19" fill="#524569" opacity=".4"/>
+  <!-- Destination machine with two shelves, coin slot and pick-up tray -->
+  <g stroke-linejoin="round" stroke="#423951" stroke-width="5">
+    <path d="M619 333v15h37v-15m132 0v15h37v-15" fill="#333450"/>
+    <path d="M634 61h219q11 0 11 12v237l-29 26-208-20Z" fill="#b14c3c"/>
+    <path d="M602 78l30-18h219q11 0 12 9l-31 19Z" fill="#ffca75"/>
+    <rect x="598" y="77" width="240" height="263" rx="14" fill="#ec7842"/>
+    <rect x="612" y="92" width="171" height="161" rx="10" fill="#595987"/>
+    <path d="M615 116h165m-165 66h165" stroke="#3f4165" stroke-width="16"/>
+    <path d="M622 100h150" stroke="#fff1af" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g>
+    <use xlink:href="#can" x="628" y="120" color="#fcad4a"/>
+    <use xlink:href="#can" x="666" y="120" color="#e97356"/>
+    <use xlink:href="#can" x="704" y="120" color="#8299d4"/>
+    <use xlink:href="#can" x="742" y="120" color="#f89c4c"/>
+    <use xlink:href="#drink" x="628" y="183" color="#76afb0"/>
+    <use xlink:href="#drink" x="666" y="183" color="#fcad4a"/>
+    <use xlink:href="#drink" x="704" y="183" color="#ec704d"/>
+    <use xlink:href="#drink" x="742" y="183" color="#76afb0"/>
+    <path d="M615 167h166m-166 68h166" stroke="#bfbad1" stroke-width="8"/>
+    <path d="M634 177h10m28 0h10m28 0h10m28 0h10m-124 67h10m28 0h10m28 0h10m28 0h10" stroke="#ffe79b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M710 96 615 220v-35l64-89Zm32 0-115 153h-12V242L724 96Z" fill="#fff" opacity=".16"/>
+    <rect x="792" y="144" width="35" height="73" fill="#ffe8bd" rx="6"/>
+    <path d="M798 151h23v23h-23Zm1 43h21v9h-21Z" fill="#46456c"/>
+    <circle cx="811" cy="236" r="10" fill="#ffe18b" stroke="#a44b3d" stroke-width="3"/>
+    <rect x="628" y="273" width="155" height="48" rx="7" stroke="#ffbc73" stroke-width="5" fill="#292d4d"/>
+    <path d="M633 277h145v15H633Z" fill="#636391"/>
+  </g>
+  <use xlink:href="#sprout" transform="translate(897 312) scale(.98)"/>
+  <use xlink:href="#sprout" transform="translate(40 298) scale(1.44)"/>
+  <ellipse cx="226" cy="415" rx="164" ry="28" fill="#524569" opacity=".45"/>
+  <g fill="none" stroke-linecap="round" stroke-dasharray="19 23">
+    <use xlink:href="#route" stroke-width="17" stroke="#fff5d9"/>
+    <use xlink:href="#route" stroke-width="9" stroke="#e97336"/>
+  </g>
+  <!-- The navigation marker at the end of the path -->
+  <ellipse cx="553" cy="340" rx="40" ry="10" stroke="#fff1cd" stroke-width="5" fill="#e77a42"/>
+  <g stroke-linejoin="round">
+    <path d="M553 333Q499 275 499 249a54 54 0 1 1 108 0q0 26-54 84Z" fill="#e96a37" stroke="#fff4d8" stroke-width="8"/>
+    <circle cx="553" cy="247" r="23" fill="#fff4d8"/>
+  </g>
+  <path d="m525 172-7-19m39 15 2-23m24 29 11-18" stroke="#494c7c" fill="none" stroke-linecap="round" stroke-width="7"/>
+
+  <g transform="translate(223 11) scale(1.025)" color="#ee8546">
+    <use xlink:href="#robot"/>
+    <use xlink:href="#arm" transform="rotate(17 -46 265)"/>
+  </g>
+  <path fill="#61526e" opacity=".12" filter="url(#paper)" style="mix-blend-mode:multiply" d="M0 0h936v480H0Z"/>
+</svg>

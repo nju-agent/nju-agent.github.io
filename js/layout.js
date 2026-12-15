@@ -1,37 +1,44 @@
 // Minimalist Shared Header, Footer, Page Initializers & Lightweight ClientRouter
-// for LAMDA Group (Agent in Digital & Physical World)
+// for NJU-Agent, Nanjing University
 (function () {
   var NAV_ITEMS = [
     { id: 'home', label: 'Home', href: 'index.html' },
+    { id: 'profile', label: 'Lan-Zhe Guo', href: 'https://guolz1996.github.io/', external: true },
     { id: 'publications', label: 'Publications', href: 'publications.html' },
     { id: 'projects', label: 'Projects', href: 'projects.html' },
     { id: 'team', label: 'Team', href: 'team.html' },
     { id: 'gallery', label: 'Gallery', href: 'gallery.html' },
-    { id: 'join', label: 'Now Join Us', href: 'join.html' }
+    { id: 'blog', label: 'Blog', href: 'blog.html' },
+    { id: 'join', label: 'Join Us', href: 'join.html' }
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=7c97f04c', globalKey: 'LAB_PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=5a8c860a', globalKey: 'LAB_TEAM' },
     'team': { page: 'team', file: 'team.html', data: 'data/team.js?v=5a8c860a', globalKey: 'LAB_TEAM' },
-    'gallery.html': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=7f72a14a', globalKey: 'LAB_GALLERY' },
-    'gallery': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=7f72a14a', globalKey: 'LAB_GALLERY' },
+    'gallery.html': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=3ec6cc35', globalKey: 'LAB_GALLERY' },
+    'gallery': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=3ec6cc35', globalKey: 'LAB_GALLERY' },
+    'blog.html': { page: 'blog', file: 'blog.html', data: null, globalKey: null },
+    'blog': { page: 'blog', file: 'blog.html', data: null, globalKey: null },
     'join.html': { page: 'join', file: 'join.html', data: null, globalKey: null },
     'join': { page: 'join', file: 'join.html', data: null, globalKey: null }
   };
 
   // Auto-detect local /group-site/ subfolder preview vs root-domain deployment (https://nju-agent.github.io/)
   var IS_GROUP_SUBFOLDER = /\/group-site(\/|$)/i.test(window.location.pathname);
-  var GROUP_ASSET_PREFIX = IS_GROUP_SUBFOLDER ? '../' : '';
+  // Articles live one level below the main pages and use ordinary document links.
+  var IS_POST = document.body.hasAttribute('data-blog-post');
+  var PAGE_PREFIX = IS_POST ? '../' : '';
+  var GROUP_ASSET_PREFIX = PAGE_PREFIX + (IS_GROUP_SUBFOLDER ? '../' : '');
 
   // Base directory pathname for same-site ClientRouter matching
   var BASE_DIR_PATH = window.location.pathname.replace(/[^/]*$/, '');
-  var CAN_ROUTER = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+  var CAN_ROUTER = !IS_POST && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
 
   window.resolveGroupAsset = function (p) {
     if (!p) return p;
@@ -79,40 +86,66 @@
     var header = document.getElementById('site-header');
     if (!header) return;
 
+    var joinLink;
     var linksHtml = NAV_ITEMS.map(function (item) {
       var cls = item.id === activePage ? 'nav-link is-active' : 'nav-link';
       var aria = item.id === activePage ? ' aria-current="page"' : '';
-      return '<li><a class="' + cls + '" data-nav-id="' + item.id + '" href="' + item.href + '"' + aria + '>' + item.label + '</a></li>';
+      var href = item.external ? item.href : PAGE_PREFIX + item.href;
+      var link = '<a class="' + cls + '" data-nav-id="' + item.id + '" href="' + href + '"' + aria + '>' + item.label + '</a>';
+      if (item.id === 'join') {
+        joinLink = link;
+        return '';
+      }
+      return '<li>' + link + '</li>';
     }).join('');
 
     header.className = 'site-header';
     header.innerHTML =
       '<div class="container header-inner">' +
-        '<a class="brand-link" href="index.html" aria-label="Building Agent in Digital &amp; Physical World">' +
+        '<a class="brand-link" href="' + PAGE_PREFIX + 'index.html" aria-label="NJU-Agent home">' +
           '<img class="brand-logo" src="' + window.resolveGroupAsset('images/nju-agent-logo.png') + '" alt="NJU-Agent" height="36">' +
           '<span class="brand-divider" aria-hidden="true"></span>' +
           '<span class="brand-sub-inline">Nanjing University</span>' +
         '</a>' +
-        '<nav aria-label="Primary Navigation">' +
+        '<nav class="header-nav" aria-label="Primary">' +
           '<ul class="site-nav" id="primary-nav">' + linksHtml + '</ul>' +
+          joinLink +
+          '<button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-nav" aria-expanded="false">' +
+            '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
+          '</button>' +
         '</nav>' +
-        '<button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">' +
-          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
-        '</button>' +
       '</div>';
 
     var toggle = document.getElementById('nav-toggle');
     var nav = document.getElementById('primary-nav');
-    if (toggle && nav) {
-      toggle.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', String(open));
-      });
+    function setOpen(open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
     }
+    toggle.addEventListener('click', function (e) {
+      var open = !nav.classList.contains('is-open');
+      setOpen(open);
+      if (open && e.detail === 0) nav.querySelector('a').focus();
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('is-open') && !toggle.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('focusin', function (e) {
+      if (nav.classList.contains('is-open') && !header.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (nav.classList.contains('is-open') && !toggle.offsetWidth) setOpen(false);
+    });
   }
 
   function setActiveNav(activePage) {
-    var links = document.querySelectorAll('#primary-nav .nav-link');
+    var links = document.querySelectorAll('#site-header .nav-link');
     links.forEach(function (a) {
       var isCurrent = a.getAttribute('data-nav-id') === activePage;
       a.classList.toggle('is-active', isCurrent);
@@ -145,11 +178,11 @@
           '<div class="footer-contact">' +
             '<p>School of Intelligence Science and Technology</p>' +
             '<p>Nanjing University Suzhou Campus (南雍楼-东523)</p>' +
-            '<p>Email: <a href="mailto:guolz@nju.edu.cn">guolz@nju.edu.cn</a></p>' +
+            '<p><a href="mailto:guolz@nju.edu.cn">guolz@nju.edu.cn</a></p>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
-          '<span>&copy; 2026 Building Agent in Digital &amp; Physical World.</span>' +
+          '<span>&copy; 2026 NJU-Agent</span>' +
           '<span>Nanjing University · Suzhou, China</span>' +
         '</div>' +
       '</div>';
@@ -178,6 +211,46 @@
     });
   }
 
+  function getLinkIcon(label) {
+    var key = (label || '').trim().toLowerCase();
+    if (key === 'website' || key === 'project page' || key === 'tutorial') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+    }
+    if (key === 'code' || key === 'github') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+    }
+    if (key === 'paper') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+    }
+    if (key === 'data' || key === 'dataset' || key === 'hugging face') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>';
+    }
+    if (key === 'leaderboard') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
+    }
+    return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  }
+
+  // Publication previews are lightweight, silent copies. Keep the originals in the shared catalog.
+  function publicationThumbnail(pub) {
+    var media = pub.media || {};
+    var src = media.src;
+    if (media.type === 'video' && src) {
+      var preview = media.preview || window.resolveGroupAsset(src);
+      var poster = media.previewPoster || window.resolveGroupAsset(media.poster);
+      return '<button class="pub-thumb pub-preview" type="button">' +
+        '<video muted loop playsinline preload="none" aria-hidden="true"' +
+        (poster ? ' poster="' + poster + '"' : '') + ' src="' + preview + '"></video>' +
+        '<span aria-hidden="true"></span></button>';
+    }
+    if (src) {
+      return '<img class="pub-thumb" src="' + window.resolveGroupAsset(src) + '" loading="lazy" decoding="async" alt="">';
+    }
+    var label = pub.title.split(':')[0];
+    if (label.length > 24) label = pub.year;
+    return '<span class="pub-thumb pub-monogram" aria-hidden="true">' + label + '</span>';
+  }
+
   window.renderLabPubCard = function (pub) {
     var sortedLinks = sortPubLinks(pub.links);
     var primaryHref = (sortedLinks[0] && sortedLinks[0].href) ? window.resolveGroupAsset(sortedLinks[0].href) : '#';
@@ -204,20 +277,22 @@
       return '<p class="pub-note">' + clean + '</p>';
     }).join('');
 
-    var authorsPlain = (pub.authorsHtml || '').replace(/<\/?b>/gi, '');
-
     var linksHtml = sortedLinks.map(function (l) {
-      return '<a class="pill-link" href="' + window.resolveGroupAsset(l.href) + '" target="_blank" rel="noopener">' + l.label + '</a>';
+      return '<a class="pub-resource" href="' + window.resolveGroupAsset(l.href) + '" target="_blank" rel="noopener">' +
+        getLinkIcon(l.label) + l.label + '</a>';
     }).join('');
 
     return (
       '<li class="pub-card">' +
+        publicationThumbnail(pub) +
         '<a class="pub-title-link" href="' + primaryHref + '" target="_blank" rel="noopener">' + pub.title + '</a>' +
-        '<p class="pub-authors">' + authorsPlain + '</p>' +
-        '<p class="pub-venue">' + venueLabel + '</p>' +
-        awardsHtml +
-        notesHtml +
-        '<div class="pub-links">' + linksHtml + '</div>' +
+        '<div class="pub-info">' +
+          '<p class="pub-authors">' + (pub.authorsHtml || '') + '</p>' +
+          '<p class="pub-venue">' + venueLabel.replace(/^arxiv/i, 'arXiv') + '</p>' +
+          awardsHtml +
+          notesHtml +
+          '<div class="pub-links">' + linksHtml + '</div>' +
+        '</div>' +
       '</li>'
     );
   };
@@ -225,277 +300,210 @@
   // ---------------------------------------------------------------------------
   // Page-Specific Initializers (each returns an optional cleanup function)
   // ---------------------------------------------------------------------------
+  function initPublicationVideos(root) {
+    var videos = root.querySelectorAll('.pub-preview video');
+    if (!videos.length) return null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (!entry.isIntersecting) v.pause();
+        else if (v.dataset.paused !== 'true' && !reduced.matches) play(v);
+      });
+    }) : null;
+
+    function play(video) {
+      video.muted = true;
+      // A browser can block autoplay. The preview stays a working play button.
+      video.play().catch(function () {});
+    }
+    videos.forEach(function (v) {
+      var button = v.parentElement;
+      var name = button.closest('.pub-card').querySelector('.pub-title-link').textContent.split(':')[0];
+      function update() {
+        button.classList.toggle('is-playing', !v.paused);
+        button.setAttribute('aria-label', (v.paused ? 'Play ' : 'Pause ') + name + ' demo');
+      }
+      v.addEventListener('play', update);
+      v.addEventListener('pause', update);
+      button.addEventListener('click', function () {
+        v.dataset.paused = String(!v.paused);
+        if (v.paused) play(v);
+        else v.pause();
+      });
+      update();
+      if (observer) observer.observe(v);
+      else if (!reduced.matches) play(v);
+    });
+    return function () { if (observer) observer.disconnect(); };
+  }
+
+  function initNewsScroll() {
+    var list = document.getElementById('news-list');
+    var track = document.querySelector('.news-track');
+    if (!list || !track) return null;
+    var thumb = track.firstElementChild;
+    var range, travel, grabOffset;
+    function moveThumb() {
+      if (!range) return;
+      var y = Math.max(0, Math.min(1, list.scrollTop / range)) * travel;
+      thumb.style.transform = 'translateY(' + y + 'px)';
+    }
+    function measure() {
+      range = list.scrollHeight - list.clientHeight;
+      track.hidden = range <= 0;
+      if (track.hidden) return;
+      var height = Math.max(36, track.clientHeight * list.clientHeight / list.scrollHeight);
+      thumb.style.height = height + 'px';
+      travel = track.clientHeight - height;
+      moveThumb();
+    }
+    function drag(e) {
+      if (!track.hasPointerCapture(e.pointerId) || travel <= 0) return;
+      list.scrollTop = (e.clientY - track.getBoundingClientRect().top - grabOffset) * range / travel;
+    }
+    track.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var rect = thumb.getBoundingClientRect();
+      grabOffset = e.clientY >= rect.top && e.clientY <= rect.bottom ? e.clientY - rect.top : rect.height / 2;
+      track.setPointerCapture(e.pointerId);
+      drag(e);
+      e.preventDefault();
+    });
+    track.addEventListener('pointermove', drag);
+    list.addEventListener('keydown', function (e) {
+      if (e.target !== list || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        list.scrollTop = e.key === 'Home' ? 0 : range;
+      }
+    });
+    list.addEventListener('scroll', moveThumb, { passive: true });
+    list.classList.add('has-track');
+    measure();
+    window.addEventListener('resize', measure);
+    return function () { window.removeEventListener('resize', measure); };
+  }
+
+  // The featured projects use static illustrations at every screen size.
   var HERO_SLIDES = [
     {
-      type: 'video',
-      src: 'paper-logo/harnessvln.mp4?v=54819ca1',
-      poster: 'paper-logo/harnessvln-poster.jpg',
-      name: 'HarnessVLN',
-      venue: 'ArXiv 2026 · AGIBot',
-      href: 'https://agibot-harnessvln.netlify.app/'
-    },
-    {
-      type: 'image',
-      src: 'paper-logo/chinatravel.jpg',
-      name: 'ChinaTravel',
-      venue: 'ICLR 2026',
+      world: 'digital', name: 'ChinaTravel', venue: 'ICLR 2026',
+      cover: 'chinatravel',
+      question: 'Can an agent plan a trip that fits a traveler’s schedule and budget?',
       href: 'https://www.lamda.nju.edu.cn/shaojj/ChinaTravel/index.html'
     },
     {
-      type: 'image',
-      src: 'paper-logo/KDASO.jpg',
-      name: 'KDASO',
-      venue: 'NeurIPS 2026 · DiDi',
-      href: 'https://lamda-nesy.github.io/KDASO/'
-    },
-    {
-      type: 'image',
-      src: 'paper-logo/dualworld.jpg',
-      name: 'DualWorldBench',
-      venue: 'NeurIPS 2026',
-      href: 'https://lamda-nesy.github.io/DualWorldBench/'
-    },
-    {
-      type: 'video',
-      src: 'paper-logo/lookstep-demo.mp4?v=a44dbf88',
-      poster: 'paper-logo/lookstep.jpg',
-      name: 'LookStep',
-      venue: 'EMNLP 2026 · TermiTech',
-      href: 'https://kunyang-yu.github.io/LookStep/'
-    },
-    {
-      type: 'image',
-      src: 'paper-logo/NSI.jpg',
-      name: 'NSI',
-      venue: 'ICML 2026',
-      href: 'https://openreview.net/pdf?id=pVSYk8wO8q'
-    },
-    {
-      type: 'image',
-      src: 'paper-logo/nesy-route.jpg',
-      name: 'NeSy-Route',
-      venue: 'ECCV 2026',
-      href: 'https://lamda-nesy.github.io/NeSy-Route/'
-    },
-    {
-      type: 'image',
-      src: 'paper-logo/vt-bench.jpg',
-      name: 'VT-Bench',
-      venue: 'ICML 2026',
+      world: 'digital', name: 'VT-Bench', venue: 'ICML 2026',
+      cover: 'table',
+      question: 'Can models reason across images and tables to answer a single question?',
       href: 'https://github.com/LAMDA-NeSy/VT-Bench'
     },
     {
-      type: 'image',
-      src: 'paper-logo/formal.jpg',
-      name: 'FormalML',
-      venue: 'ICLR 2026',
+      world: 'digital', name: 'FormalML', venue: 'ICLR 2026',
+      cover: 'formal',
+      question: 'Can a model fill in the missing steps of a machine learning proof in Lean 4?',
       href: 'https://github.com/njuyxw/FormalML'
     },
-        {
-      type: 'image',
-      src: 'paper-logo/pianist.jpg',
-      name: 'FormalML',
-      venue: 'ICLR 2026',
+    {
+      world: 'digital', name: 'Pianist Transformer', venue: 'ICML 2026',
+      cover: 'piano',
+      question: 'How can a model turn notes on a page into an expressive piano performance?',
       href: 'https://yhj137.github.io/pianist-transformer-demo/'
+    },
+    {
+      world: 'digital', name: 'SymboLLM-FE', venue: 'EMNLP 2026',
+      cover: 'symbol-fe',
+      question: 'Can a language model discover useful features by combining columns in a table?',
+      href: 'https://lamda-nesy.github.io/SymboLLM-FE/index.html'
+    },
+    {
+      world: 'embodied', name: 'HarnessVLN', venue: 'arXiv 2026 · AGIBot',
+      cover: 'harnessvln',
+      question: 'Can a robot guide someone to a vending machine in an unfamiliar building?',
+      href: 'https://agibot-harnessvln.netlify.app/'
+    },
+    {
+      world: 'embodied', name: 'LookStep', venue: 'EMNLP 2026 · TermiTech',
+      cover: 'lookstep',
+      question: 'How can a robot use remembered events and verbal directions to find its way?',
+      href: 'https://kunyang-yu.github.io/LookStep/'
+    },
+    {
+      world: 'embodied', name: 'STEGNav', venue: 'arXiv 2026',
+      cover: 'stegnav',
+      question: 'Can a robot use memories of past events to find an object that has moved?',
+      href: 'https://arxiv.org/pdf/2608.28279'
+    },
+    {
+      world: 'embodied', name: 'DualWorldBench', venue: 'NeurIPS 2026',
+      cover: 'dual',
+      question: 'Will a delivery plan that works on a map still work on the street?',
+      href: 'https://dualworld.netlify.app/'
+    },
+    {
+      world: 'embodied', name: 'CoCoBench', venue: 'arXiv 2026',
+      cover: 'cocobench',
+      question: 'How can robots coordinate their actions to complete a task together?',
+      href: 'https://arxiv.org/pdf/2608.28266'
     }
-    
   ];
 
   function initHomePage() {
     var cleanups = [];
-    var deckEl = document.getElementById('hero-deck');
-    var slidesWrap = document.getElementById('deck-slides');
-    var count = HERO_SLIDES.length;
-    var active = 1; // Start on ChinaTravel so HarnessVLN & KDASO peek cleanly on left & right
-    var prevDiffs = [];
-    var autoTimer = null;
+    var deck = document.getElementById('hero-deck');
+    if (deck) {
+      var slides = document.getElementById('deck-slides');
+      var tabs = deck.querySelectorAll('[data-world]');
+      var world = 'digital';
+      var current = {digital: 0, embodied: 0};
 
-    function signedOffset(idx, center) {
-      var diff = (idx - center) % count;
-      if (diff > count / 2) diff -= count;
-      if (diff < -count / 2) diff += count;
-      return diff;
-    }
-
-    if (deckEl && slidesWrap && count) {
-      slidesWrap.innerHTML = HERO_SLIDES.map(function (s, idx) {
-        var mediaSrc = window.resolveGroupAsset(s.src);
-        var mediaHtml;
-        if (s.type === 'video') {
-          var posterAttr = s.poster ? ' poster="' + window.resolveGroupAsset(s.poster) + '"' : '';
-          mediaHtml = '<video autoplay muted loop playsinline preload="auto"' + posterAttr + ' src="' + mediaSrc + '" aria-label="' + s.name + '"></video>';
-        } else {
-          var priorityAttr = idx === active ? ' fetchpriority="high"' : '';
-          mediaHtml = '<img src="' + mediaSrc + '" alt="' + s.name + '" decoding="async"' + priorityAttr + ' draggable="false">';
-        }
-
-        return (
-          '<div class="deck-slide" data-idx="' + idx + '">' +
-            '<a class="deck-card" href="' + s.href + '" target="_blank" rel="noopener" draggable="false">' +
-              '<div class="deck-card-inner">' + mediaHtml + '</div>' +
-            '</a>' +
-            '<div class="deck-caption">' +
-              '<a href="' + s.href + '" target="_blank" rel="noopener">' + s.name + '</a>' +
-              '<span class="deck-caption-sub">' + s.venue + '</span>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
-
-      var slideEls = Array.from(slidesWrap.querySelectorAll('.deck-slide'));
-
-      function tryPlayVideo(vid) {
-        vid.muted = true;
-        var playPromise = vid.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(function () {});
-        }
+      function showProject(offset) {
+        var choices = HERO_SLIDES.filter(function (s) { return s.world === world; });
+        current[world] = (current[world] + offset + choices.length) % choices.length;
+        var project = choices[current[world]];
+        tabs.forEach(function (tab) {
+          tab.setAttribute('aria-pressed', String(tab.dataset.world === world));
+        });
+        deck.querySelector('.deck-count').textContent = (current[world] + 1) + ' / ' + choices.length;
+        var src = 'covers/' + project.cover + '.svg';
+        var open = '<a target="_blank" rel="noopener" href="' + project.href + '">';
+        var media = open + '<img alt="' + project.name + '" src="' + src + '" fetchpriority="high"></a>';
+        slides.innerHTML = '<div class="scene">' + media + '</div>' +
+          '<div class="scene-caption"><h2>' + open + project.name +
+            ' <span aria-hidden="true">↗</span></a></h2><span>' + project.venue + '</span></div>' +
+          '<p>' + project.question + '</p>';
       }
 
-      // Ensure videos begin moving as soon as enough frames buffer
-      slideEls.forEach(function (el) {
-        var vid = el.querySelector('video');
-        if (!vid) return;
-        vid.addEventListener('canplay', function () {
-          if (el.getAttribute('data-visible') === '1' && vid.paused) {
-            tryPlayVideo(vid);
-          }
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          if (world === tab.dataset.world) return;
+          world = tab.dataset.world;
+          showProject(0);
         });
       });
-
-      function syncSlideMedia(el, abs, sideVisible) {
-        var isVisible = abs <= sideVisible;
-        el.setAttribute('data-visible', isVisible ? '1' : '0');
-        var vid = el.querySelector('video');
-        if (vid) {
-          if (isVisible) {
-            tryPlayVideo(vid);
-          } else if (!vid.paused) {
-            vid.pause();
-          }
-        }
-      }
-
-      function layoutDeck(immediate) {
-        var sideVisible = window.innerWidth >= 768 ? 2 : 1;
-
-        slideEls.forEach(function (el, idx) {
-          var diff = signedOffset(idx, active);
-          var abs = Math.abs(diff);
-          var prev = prevDiffs[idx];
-
-          var isSeamWrap = prev !== undefined && Math.abs(diff - prev) > 2;
-          if (immediate || isSeamWrap) {
-            el.classList.add('no-transition');
-          } else {
-            el.classList.remove('no-transition');
-          }
-
-          var shiftPct = 0;
-          if (abs === 1) shiftPct = diff * 52;
-          else if (abs === 2) shiftPct = diff * 44;
-          else if (abs >= 3) shiftPct = (diff > 0 ? 1 : -1) * 115;
-
-          var innerOpacity = Math.max(0, 1 - abs * 0.4);
-          var outerOpacity = abs <= sideVisible ? 1 : 0;
-          var zIndex = 12 - abs * 2;
-
-          el.style.transform = 'translateX(calc(-50% + ' + shiftPct + '%))';
-          el.style.zIndex = String(zIndex);
-          el.style.opacity = String(outerOpacity);
-          el.style.pointerEvents = abs <= sideVisible ? 'auto' : 'none';
-          el.querySelector('.deck-card-inner').style.opacity = String(innerOpacity);
-
-          el.classList.toggle('is-active', abs === 0);
-          el.classList.toggle('is-side', abs > 0 && abs <= sideVisible);
-
-          if (isSeamWrap) {
-            void el.offsetWidth;
-            el.classList.remove('no-transition');
-          }
-
-          syncSlideMedia(el, abs, sideVisible);
-          prevDiffs[idx] = diff;
-        });
-      }
-
-      function go(nextIdx) {
-        active = (nextIdx + count) % count;
-        layoutDeck(false);
-      }
-
-      function stopAuto() {
-        if (autoTimer) {
-          clearInterval(autoTimer);
-          autoTimer = null;
-        }
-      }
-
-      function startAuto() {
-        stopAuto();
-        autoTimer = setInterval(function () { go(active + 1); }, 4000);
-      }
-
-      slidesWrap.addEventListener('click', function (e) {
-        var slide = e.target.closest('.deck-slide');
-        if (!slide) return;
-        var idx = parseInt(slide.getAttribute('data-idx'), 10);
-        if (idx !== active) {
-          e.preventDefault();
-          go(idx);
-          startAuto();
-        }
-      });
-
-      var dragStartX = null;
-      deckEl.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('.deck-arrow')) return;
-        dragStartX = e.clientX;
-      });
-      deckEl.addEventListener('pointerup', function (e) {
-        if (dragStartX === null) return;
-        var dx = e.clientX - dragStartX;
-        dragStartX = null;
-        if (Math.abs(dx) > 45) {
-          go(dx < 0 ? active + 1 : active - 1);
-          startAuto();
-        }
-      });
-      deckEl.addEventListener('pointercancel', function () { dragStartX = null; });
-
-      var prevBtn = document.getElementById('deck-prev');
-      var nextBtn = document.getElementById('deck-next');
-      if (prevBtn) prevBtn.addEventListener('click', function () { go(active - 1); startAuto(); });
-      if (nextBtn) nextBtn.addEventListener('click', function () { go(active + 1); startAuto(); });
-      deckEl.addEventListener('mouseenter', stopAuto);
-      deckEl.addEventListener('mouseleave', startAuto);
-
-      var onResize = function () { layoutDeck(true); };
-      var onVisibility = function () {
-        if (document.hidden) {
-          stopAuto();
-          slideEls.forEach(function (el) {
-            var v = el.querySelector('video');
-            if (v && !v.paused) v.pause();
-          });
-        } else {
-          startAuto();
-          layoutDeck(true);
-        }
-      };
-      window.addEventListener('resize', onResize);
-      document.addEventListener('visibilitychange', onVisibility);
-
-      layoutDeck(true);
-      startAuto();
-
-      cleanups.push(function () {
-        stopAuto();
-        window.removeEventListener('resize', onResize);
-        document.removeEventListener('visibilitychange', onVisibility);
-        releaseVideos(deckEl);
-      });
+      document.getElementById('deck-prev').addEventListener('click', function () { showProject(-1); });
+      document.getElementById('deck-next').addEventListener('click', function () { showProject(1); });
+      var start;
+      slides.addEventListener('touchstart', function (e) {
+        start = e.touches[0];
+      }, {passive:true});
+      slides.addEventListener('touchend', function (e) {
+        if (!start) return;
+        var dx = e.changedTouches[0].clientX - start.clientX;
+        var dy = e.changedTouches[0].clientY - start.clientY;
+        if (Math.abs(dx) > Math.max(48, Math.abs(dy))) showProject(dx > 0 ? -1 : 1);
+        start = null;
+      }, {passive:true});
+      showProject(0);
     }
+
+    var stopNews = initNewsScroll();
+    if (stopNews) cleanups.push(stopNews);
+
+    document.querySelectorAll('img[data-photo]').forEach(function (img) {
+      img.src = window.resolveGroupAsset(img.dataset.photo);
+    });
 
     var pubsEl = document.getElementById('home-selected-pubs');
     var pubs = (window.LAB_PUBLICATIONS || []).filter(function (p) { return p.selected; }).slice(0, 12);
@@ -510,6 +518,8 @@
           '</div>'
         );
       }).join('');
+      var stopVideos = initPublicationVideos(pubsEl);
+      if (stopVideos) cleanups.push(stopVideos);
     }
 
     return function () {
@@ -535,33 +545,13 @@
         '</section>'
       );
     }).join('');
-    return null;
+    return initPublicationVideos(container);
   }
 
   function initProjectsPage() {
     var stack = document.getElementById('projects-stack');
     var projects = window.LAB_PROJECTS || [];
     if (!stack) return null;
-
-    function getLinkIcon(label) {
-      var key = (label || '').trim().toLowerCase();
-      if (key === 'website' || key === 'project page' || key === 'tutorial') {
-        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
-      }
-      if (key === 'code' || key === 'github') {
-        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
-      }
-      if (key === 'paper') {
-        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
-      }
-      if (key === 'data' || key === 'dataset' || key === 'hugging face') {
-        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>';
-      }
-      if (key === 'leaderboard') {
-        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
-      }
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
-    }
 
     stack.innerHTML = projects.map(function (p, idx) {
       var mediaSrc = window.resolveGroupAsset(p.media.src);
@@ -636,15 +626,17 @@
     if (!T || !piBox) return null;
 
     var pi = T.pi;
+    var personalHome = IS_GROUP_SUBFOLDER && (location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname))
+      ? '../index.html' : 'https://guolz1996.github.io/';
     piBox.innerHTML =
       '<div class="team-grid team-grid--pi">' +
         '<div class="member-tile">' +
           '<div class="member-avatar-wrap"><img class="member-avatar" src="' + window.resolveGroupAsset(pi.photo) + '" alt="' + pi.name + '" decoding="async"></div>' +
-          '<h3 class="member-name"><a href="https://guolz1996.github.io/" target="_blank" rel="noopener">' + pi.name + ' (' + pi.nameZh + ')</a></h3>' +
+          '<h3 class="member-name"><a href="' + personalHome + '" target="_blank" rel="noopener">' + pi.name + ' (' + pi.nameZh + ')</a></h3>' +
           '<p class="member-sub">Associate Professor · LAMDA Group, Nanjing University (Suzhou Campus)</p>' +
           '<p class="member-sub">guolz@nju.edu.cn · 南雍楼-东523</p>' +
           '<div class="pi-links">' +
-            '<a href="https://guolz1996.github.io/" target="_blank" rel="noopener">Homepage</a>' +
+            '<a href="' + personalHome + '" target="_blank" rel="noopener">Homepage</a>' +
             '<a href="https://scholar.google.com/citations?user=dpunvqgAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener">Google Scholar</a>' +
             '<a href="https://github.com/LAMDA-NeSy" target="_blank" rel="noopener">GitHub</a>' +
             '<a href="https://xhslink.com/m/QDru3iTiqD" target="_blank" rel="noopener">Redbook</a>' +
@@ -723,7 +715,7 @@
       var counterHtml = multi ? '<div class="gallery-counter">1 / ' + item.images.length + '</div>' : '';
 
       return (
-        '<article class="gallery-card">' +
+        '<article class="gallery-card" id="' + item.id + '">' +
           '<div class="gallery-carousel" data-carousel data-count="' + item.images.length + '" data-index="0">' +
             '<button class="gallery-nav prev" type="button" data-dir="-1" aria-label="Previous"' + (multi ? '' : ' hidden') + '>&lsaquo;</button>' +
             '<div class="gallery-track">' + slidesHtml + '</div>' +
@@ -1073,7 +1065,7 @@
     var runPrefetch = function () {
       var currentPage = document.body.getAttribute('data-page') || 'home';
       NAV_ITEMS.forEach(function (item) {
-        if (item.id !== currentPage) {
+        if (!item.external && item.id !== currentPage) {
           prefetchRoute(item.href);
         }
       });

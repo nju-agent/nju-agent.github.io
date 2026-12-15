@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="936" height="480" viewBox="0 0 936 480" role="img" aria-labelledby="title desc">
+  <title id="title">LookStep</title>
+  <desc id="desc">A robot imagines the instruction to take the doorway left of the staircase, then follows the path through an arch.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#f6d3b5"/><stop offset=".83" stop-color="#fff0d0"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".2" y2=".9">
+      <stop stop-color="#968fbf"/><stop offset=".62" stop-color="#f8b291"/><stop offset="1" stop-color="#fff1bd"/>
+    </linearGradient>
+    <linearGradient id="tin" x2=".18" y2="1">
+      <stop stop-color="#fffef1"/><stop offset="1" stop-color="#ede1d2"/>
+    </linearGradient>
+    <linearGradient id="visor" x2=".3" y2="1">
+      <stop stop-color="#525585"/><stop offset="1" stop-color="#222b4b"/>
+    </linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="wheel">
+      <path d="M0-29H16A22 29 0 1 1 16 29H0" fill="#1f2640"/>
+      <ellipse rx="23" ry="29" fill="#353856" stroke="#242843" stroke-width="3"/>
+      <ellipse rx="17" ry="22" fill="#8e8caf"/>
+      <ellipse rx="11" ry="15.5" fill="#35395e"/>
+      <ellipse rx="7.5" ry="10" fill="#fff0d4"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q-39-10-51-75-6-54 0 0" fill="#496e6f"/>
+      <path d="M0 0Q-39-10-51-75-31-26 0 0" fill="#345460"/>
+    </g>
+    <g id="spark"><path d="M0-23q0 20-17 23 17 2 17 23Q1 2 17 0 1-3 0-23Z"/></g>
+    <g id="stair">
+      <path d="M0 0h150v28H0Z" fill="#9a6564"/>
+      <path d="M0 0h162v20H0Z" fill="#d9966a"/>
+      <path d="M0 0h165" stroke="#ffdfaa" stroke-width="8"/>
+    </g>
+    <path id="route" d="M583 405C470 394 362 401 266 385Q188 373 202 300"/>
+    <clipPath id="arch"><path d="M110 308V159a92 92 0 1 1 184 0v149Z"/></clipPath>
+  </defs>
+  <!-- The archway to the left of the staircase -->
+  <path d="M0 0h936v480H0Z" fill="url(#wall)"/>
+  <path d="M0 293h936v187H0Z" fill="#f5ba84"/>
+  <path d="M0 290h936" stroke="#955f5d" stroke-width="19"/>
+  <path d="M0 275h936" stroke="#c58160" stroke-width="9"/>
+  <path d="M0 317h936M0 351h936M0 396h936M0 458h936M137 299 0 384m276-85L52 480m338-181-76 181m191-181 33 181m97-181 129 181m-6-181 178 134" stroke="#bd7054" stroke-width="2" opacity=".5"/>
+  <path d="M106 300h197l385 180H190Z" fill="#fff2b8" opacity=".83"/>
+  <path d="M85 302V157a117 117 0 1 1 234 0v145Z" fill="#9b645d"/>
+  <path d="M95 302V158a107 107 0 1 1 214 0v144Z" fill="#e29264"/>
+  <path d="M101 302V159a101 101 0 1 1 202 0v143" stroke="#ffde9b" fill="none" stroke-width="6"/>
+  <g clip-path="url(#arch)">
+    <path d="M104 50h222v250H104Z" fill="#ffdf9f"/>
+    <path d="M133 64h160v155H133Z" fill="url(#sky)"/>
+    <circle cx="204" cy="143" r="40" fill="#ffefb3"/>
+    <path d="M132 161q60-33 108-6t78-17v93H133Z" fill="#a697b7"/>
+    <path d="M132 164q33 28 71 9t98-16v67H131Z" fill="#746f98"/>
+    <path d="M139 86v125m104-145v154m-109-18h168" fill="none" stroke="#fff1cb" stroke-width="12"/>
+    <path d="M110 74 155 93V239L107 306Z" fill="#b97762"/>
+    <path d="M120 89 151 99V235L120 275Z" fill="#de976b"/>
+    <path d="M294 74 269 87V243L296 304Z" fill="#ac7060"/>
+    <path d="M153 240h119l22 61H106Z" fill="#ffe3a2"/>
+    <path d="M162 220h78v22h-78Z" fill="#66648e"/>
+    <rect x="154" y="198" width="94" height="26" rx="10" fill="#8280ab"/>
+    <path d="M154 212h97v15h-97Z" fill="#9592b9"/>
+    <path d="M169 205l20-4 5 12h-23Z" fill="#ffe8b5"/>
+    <path d="M233 165h23l8 22h-40Z" fill="#ffba64"/>
+    <path d="M244 187v52" stroke="#634e6f" stroke-width="5"/>
+    <path d="M241 241h10" stroke="#634e6f" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M110 306h184" stroke="#ffeaae" stroke-width="15"/>
+  <path d="M85 288h25v20H85Zm209 0h25v20h-25Z" fill="#a1695d"/>
+  <!-- A staircase in perspective -->
+  <path d="M356 0h295v308H356Z" fill="#c28779"/>
+  <path d="M368 0h247v290H368Z" fill="#8d7d9a"/>
+  <path d="M386 0h173v152H386Z" fill="#73719b"/>
+  <path d="M390 0v179m54-179v143m53-143v139" stroke="#edb384" stroke-width="10"/>
+  <path d="M385 102h170V0h168v310H385Z" fill="#ae715e"/>
+  <g>
+    <use xlink:href="#stair" transform="translate(552 96) scale(0.970 1)"/>
+    <use xlink:href="#stair" transform="translate(529 119) scale(1.036 1)"/>
+    <use xlink:href="#stair" transform="translate(506 142) scale(1.102 1)"/>
+    <use xlink:href="#stair" transform="translate(483 165) scale(1.168 1)"/>
+    <use xlink:href="#stair" transform="translate(460 188) scale(1.234 1)"/>
+    <use xlink:href="#stair" transform="translate(437 211) scale(1.300 1)"/>
+    <use xlink:href="#stair" transform="translate(414 234) scale(1.366 1)"/>
+    <use xlink:href="#stair" transform="translate(391 257) scale(1.432 1)"/>
+    <use xlink:href="#stair" transform="translate(368 280) scale(1.498 1)"/>
+    <use xlink:href="#stair" transform="translate(345 303) scale(1.564 1)"/> 
+  </g>
+  <path d="M689 0h247v295H601Z" fill="#eda77b"/>
+  <path d="M369 115l115-108m-118 175 195-182" stroke="#ffebbb" stroke-width="10" opacity=".15"/>
+  <path d="M360 180V328m55-205v140m57-197v137m55-188v133" stroke="#834e58" stroke-width="12"/>
+  <path d="M334 202 548-9" stroke="#6f4758" stroke-width="19" stroke-linecap="round"/>
+  <path d="M334 197 548-14" stroke="#d9865f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M340 201v121" stroke="#85515d" stroke-width="22"/>
+  <path d="M336 201v121" stroke="#bc7261" stroke-width="8"/>
+  <circle cx="340" cy="194" r="17" fill="#ffc170" stroke="#844f51" stroke-width="5"/>
+  <circle cx="335" cy="189" r="6" fill="#ffecc2"/>
+  <path d="M323 327h275" stroke="#9d6456" stroke-width="8"/>
+  <path d="M860 0h76v312l-76-29Z" fill="#d79471"/>
+  <!-- Route through the arch -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#route" stroke="#fff1cf" stroke-width="21" stroke-dasharray="20 26"/>
+    <use xlink:href="#route" stroke="#696897" stroke-width="11" stroke-dasharray="20 26"/>
+    <path d="m175 309 28-36 26 36" stroke="#fff2cf" stroke-width="23"/>
+    <path d="m175 309 28-36 26 36" stroke="#696897" stroke-width="12"/>
+  </g>
+  <g fill="#fff6c7">
+    <use xlink:href="#spark" transform="translate(71 99) scale(.75)"/>
+    <use xlink:href="#spark" transform="translate(300 63) scale(.85)"/>
+    <use xlink:href="#spark" transform="translate(327 104) scale(.52)"/>
+  </g>
+  <!-- The instruction is illustrated as a turn left beside the staircase. -->
+  <path d="M573 24h279q45 0 45 43v54q0 46-45 46h-53l-34 33 4-33H573q-43 0-43-46V67q0-43 43-43Z" fill="#fff5df" stroke="#53517e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M561 138V94a38 38 0 1 1 76 0v44Z" fill="#8785b1" stroke="#585880" stroke-width="5"/>
+  <path d="M568 134V94q0-31 30-31v59Z" fill="#ffc975"/>
+  <circle cx="588" cy="99" r="4" fill="#85515d"/>
+  <path d="M726 135V99q0-18-18-18h-44m19-18-20 18 20 18" stroke="#e6793d" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M766 134v-19h24V94h24V73h24V52h26v82Z" fill="#8483ac" stroke="#55547f" stroke-width="5" stroke-linejoin="round"/>
+  <!-- The mobile agent -->
+  <g transform="translate(716 359) scale(-1 1)" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse rx="156" ry="26" cy="70" cx="-12" fill="#454263" opacity=".48"/>
+    <path d="M-111 6h198v31l-47 30-152-4Z" fill="#202742"/>
+    <use xlink:href="#wheel" transform="translate(71 45) rotate(5)"/>
+    <path d="M-98-39q-9 6-9 19v42q0 22 14 27l83 28q14 7 30-1l71-36q17-8 17-29V-9q0-17-13-23L8-70a30 30 0 0 0-25 1Z" fill="url(#tin)" stroke="#343854" stroke-width="5"/>
+    <path d="M-103-19q1 6 16 13L-1 24q4 3 11 3v51q-8 2-19-2l-84-28q-11-5-11-26Z" fill="#b3b3cd"/>
+    <path d="M-100-4v17L6 55l97-49V-9L6 38Z" fill="#585e91"/>
+    <path d="m-79 6 17 7" stroke="#fff2cd" stroke-width="6"/>
+    <use xlink:href="#wheel" transform="translate(-96 37) rotate(5)"/>
+    <use xlink:href="#wheel" transform="translate(-27 61) rotate(5)"/>
+    <path d="m-20-21 38 12 18-14-7-41h-51Z" fill="#686b93" stroke="#353954" stroke-width="4"/>
+    <path d="M58-107l50-50" stroke="#353954" stroke-width="6"/>
+    <circle cx="110" cy="-162" r="10" fill="#f28a3d" stroke="#353954" stroke-width="4"/>
+    <g transform="translate(17 -98) rotate(6) scale(1.28 1.1)">
+      <path d="M-67-7q0-21 13-29l71-24q19-5 37 9 12 9 12 29v32q0 27-19 33l-60 21q-19 7-34-5-20-10-20-31Z" fill="url(#tin)" stroke="#343854" stroke-width="5"/>
+      <path d="M-31-2q0-15 14-20l58-20q16-5 16 15v38q0 15-13 20l-57 21q-18 7-18-10Z" fill="url(#visor)" stroke="#343854" stroke-width="3"/>
+      <ellipse cx="-51" cy="18" rx="13" ry="19" fill="#8085b2" stroke="#343854" stroke-width="4"/>
+      <ellipse cx="-52" cy="18" rx="6" ry="10" fill="#ffe5b1"/>
+      <path d="M1 7v14m39-31V4" stroke="#fff8d6" stroke-width="10"/>
+      <path d="M10 25q12 9 18-7" fill="none" stroke="#ffe1a7" stroke-width="4"/>
+    </g>
+    <path d="m113-118 13-19m-8 33 19-9m-16 27 15 1" fill="none" stroke="#dc7239" stroke-width="6"/>
+  </g>
+  <g transform="translate(41 281) scale(.87)">
+    <use xlink:href="#sprig" transform="rotate(-17) scale(1.76)"/>
+    <use xlink:href="#sprig" transform="rotate(20) scale(1.53)"/>
+    <use xlink:href="#sprig" transform="rotate(57) scale(1.26)"/>
+    <use xlink:href="#sprig" transform="rotate(84) scale(1.14)"/>
+    <use xlink:href="#sprig" transform="rotate(-39) scale(1.12)"/>
+    <ellipse cy="79" rx="78" ry="11" fill="#945d60" opacity=".42"/>
+    <path d="M-50 0h100L35 78h-70Z" fill="#b96348"/>
+    <path d="M-15 0h65L35 78H-4Z" fill="#dc8657"/>
+    <rect x="-56" y="-9" width="112" height="23" rx="5" fill="#f7a15f"/>
+  </g>
+  <use xlink:href="#sprig" transform="translate(930 493) rotate(-7) scale(1.7)"/>
+  <use xlink:href="#sprig" transform="translate(948 445) rotate(29) scale(3.4)"/>
+  <use xlink:href="#sprig" transform="translate(930 502) rotate(-30) scale(1.36)"/>
+
+  <path fill="#61526e" opacity=".12" filter="url(#paper)" style="mix-blend-mode:multiply" d="M0 0h936v480H0Z"/>
+</svg>

@@ -1,6 +1,16 @@
 // Photo Gallery Data — LAMDA Group, Nanjing University (Conference Moments & Team Building)
 window.LAB_GALLERY = [
-  // Conference Moments (11)
+  // Conference Moments (12)
+  {
+    id: 'neurips-2026',
+    category: 'conference',
+    kicker: 'Conference',
+    title: 'NeurIPS 2026',
+    meta: '2026.12 · Sydney, Australia',
+    images: [
+      { src: 'images/gallery/neurips-2026.jpg?v=0a0b28a3', alt: 'Four group members at NeurIPS 2026 in Sydney, Australia' }
+    ]
+  },
   {
     id: 'cncc-2026',
     category: 'conference',

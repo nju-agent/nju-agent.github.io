@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">NJU-Agent notebook</title>
+  <desc id="desc">A little robot with an orange pencil writes in an open notebook at a desk beside a stack of books and a potted plant.</desc>
+  <defs>
+    <linearGradient id="shell" x2=".2" y2="1">
+      <stop stop-color="#fffef5"/><stop offset=".68" stop-color="#fff4df"/><stop offset="1" stop-color="#e8dbd2"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1">
+      <stop stop-color="#555985"/><stop offset="1" stop-color="#222b4b"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fffef5"/><stop offset="1" stop-color="#ffeac1"/>
+    </linearGradient>
+    <linearGradient id="clay">
+      <stop stop-color="#ffc075"/><stop offset="1" stop-color="#ed8847"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch" result="texture"/>
+      <feComposite in="texture" in2="SourceGraphic" operator="in" result="mask"/>
+      <feColorMatrix in="mask" type="saturate" values="0" result="noise"/>
+      <feComponentTransfer in="noise"><feFuncA type="linear" slope=".145"/></feComponentTransfer>
+      <feBlend in2="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+  <g filter="url(#grain)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A narrow desktop and the shadows of the objects on it -->
+    <ellipse cx="334" cy="344" rx="312" ry="30" fill="#efeffb"/>
+    <ellipse cx="348" cy="362" rx="199" ry="21" fill="#d6d5ec"/>
+    <path d="M43 316H636" stroke="#6c7099" stroke-width="5"/>
+    <g stroke="#343854" stroke-width="6">
+      <!-- Books -->
+      <path d="M76 284h110v32H67q-12 0-12-16t21-16Z" fill="#8384bd"/>
+      <path d="M170 291H94q-10 7 0 18h76" fill="#fff2cf" stroke-width="3"/>
+      <path d="M157 251H56q-10 12 0 32h103q12 0 12-15t-14-17Z" fill="#ffa757"/>
+      <path d="M52 257h83q12 9 0 19H52" stroke-width="3" fill="#ffefcf"/>
+      <path d="M101 260v26l10-7 10 7v-26" fill="#62679e" stroke="none"/>
+      <!-- Potted plant -->
+      <g fill="#668b80" stroke-width="4.5">
+        <path d="M577 263q-51-18-53-76 51 14 53 76Z"/>
+        <path d="M573 265q-40-70 6-114 36 51-6 114Z" fill="#84a791"/>
+        <path d="M577 265q4-56 57-75-2 54-57 75Z"/>
+        <path d="M577 258q-5-28-2-68m1 71-31-41m32 41 35-40" fill="none" stroke="#3f6263"/>
+      </g>
+      <path d="M536 254h79l-9 53q-1 9-12 9h-38q-12 0-13-10Z" fill="url(#clay)"/>
+      <path d="M540 264h70l-11 8h-56Z" stroke="none" fill="#dc6d41"/>
+      <path d="M553 279l3 19" fill="none" stroke="#ffda97"/>
+      <rect x="531" y="245" width="89" height="19" rx="7" fill="#ffbd75"/>
+      <!-- Torso and shoulders -->
+      <path d="M251 308q-34-88 46-91h91q63 0 56 91Z" fill="#797eac"/>
+      <path d="M266 304q-7-81 51-81h64q41 4 39 81Z" fill="url(#shell)"/>
+      <path d="M286 232q50 62 123 5l-27-29Z" fill="#9c9fc1" stroke="none"/>
+      <path d="M357 267h23" stroke="#f28b45" stroke-width="8"/>
+      <path d="M261 258q-22-21-42-3l-45 38 30 37 54-33q24-19 3-39Z" fill="#fff1d8"/>
+      <path d="M416 241q25-20 52 0l34 37-46 35-36-32q-20-22-4-40Z" fill="url(#shell)"/>
+      <circle cx="484" cy="296" r="32" fill="#7b80aa"/>
+      <circle cx="485" cy="295" r="16" fill="#ffba69" stroke-width="5"/>
+      <!-- Head, ear hinge, and antenna -->
+      <g transform="translate(338 153) rotate(-9)">
+        <path d="M52-63 73-109" fill="none" stroke-width="8"/>
+        <circle cx="75" cy="-114" r="17" fill="#fc904a"/>
+        <circle cx="70" cy="-119" r="5" fill="#fff4d4" stroke="none"/>
+        <path d="M-127-18q3-60 63-66l119-2q68 0 75 58l-3 57q-4 51-68 56l-123 1q-57-1-62-53Z" fill="url(#shell)" stroke-width="7"/>
+        <path d="M62-82q69 4 64 68l-5 49q-3 39-59 46 38-15 37-56l2-47q-6-46-39-60Z" fill="#b9b8d4" stroke="none"/>
+        <path d="M-111-14q0-39 36-41l95-1q43 0 44 42l-1 35q-1 37-43 40l-92 1q-39-1-39-43Z" fill="url(#glass)" stroke-width="5"/>
+        <path d="M-98-7q0-34 28-35h40" fill="none" stroke="#8187b2" stroke-width="5"/>
+        <ellipse cx="113" cy="5" rx="28" ry="37" fill="#ff9d50"/>
+        <ellipse cx="116" cy="5" rx="13" ry="20" fill="#fff4db" stroke-width="5"/>
+        <path d="M-63 1v18M12 0v18" stroke="#fff7d6" stroke-width="16"/>
+        <path d="M-38 28q11 14 25 0" stroke="#ffe2a5" fill="none" stroke-width="6"/>
+        <path d="M-85 29h10m99-1h10" stroke="#f99a6c" stroke-width="7"/>
+      </g>
+      <!-- Notebook -->
+      <path d="M183 300h315l32 56q5 11-7 11H361q-5 14-23 14t-23-14H154q-12 0-6-11Z" fill="#66689e"/>
+      <path d="M157 345v14q126-9 178 12 42-19 183-12v-14l-181-36Z" fill="#f3c891" stroke-width="4"/>
+      <path d="M158 345l32-65q78-27 147 8 65-34 146-7l35 66q-116-23-181 17-83-40-179-19Z" fill="url(#paper)" stroke-width="5"/>
+      <path d="M338 288v73" stroke="#a67159" stroke-width="4"/>
+      <path d="M346 291q39-17 110-13-76 7-110 29Z" stroke="none" fill="#ffe3b2"/>
+      <path d="M369 313q35-17 98-5m-98 23q35-18 104-8" fill="none" stroke="#bbb4bd" stroke-width="4"/>
+      <path d="M213 298q56-7 99 8m-101 22q29-6 60-2" fill="none" stroke="#777ba6" stroke-width="5"/>
+      <path d="m395 350 8 27 11-9 15 4-10-28Z" fill="#f48847" stroke-width="3.5"/>
+      <!-- Resting hand -->
+      <g transform="translate(445 294) rotate(12)">
+        <rect x="-13" y="-19" width="47" height="37" rx="13" fill="url(#shell)"/>
+        <path d="M-38 23q-21-1-16-25l5-8q6-11 16-11h17q19 1 21 20L4 8q-3 15-17 15Z" fill="#767ca8" stroke-width="5"/>
+        <path d="M-35 8v13m17-13v13" fill="none" stroke-width="4"/>
+      </g>
+      <!-- Pencil and writing hand -->
+      <g transform="translate(277 325) rotate(-39)">
+        <rect x="-15" y="-212" width="30" height="183" rx="6" fill="#ff9950" stroke-width="5"/>
+        <path d="M-6-174V-35" stroke="#ffdb82" stroke-width="8"/>
+        <rect x="-17" y="-192" width="34" height="16" rx="3" fill="#c3c3dd" stroke-width="4"/>
+        <path d="M-15-30H15L0 1Z" fill="#ffdd9a" stroke-width="5"/>
+        <path d="M-5-9H5L0 0Z" fill="#343854" stroke-width="3"/>
+      </g>
+      <path d="M170 273q-21 38 12 54 12 5 31-7l16-11-29-47Z" fill="url(#shell)"/>
+      <path d="M196 270q-11 9-2 19l15 17q11 9 24-1l13-11q8-7 1-17l-12-14q-11-11-22-5Z" fill="#767ca8" stroke-width="5"/>
+      <path d="m211 277 18-14m-8 26 18-14" stroke-width="4.5"/>
+    </g>
+    <path d="m96 140 24 11m-2-43 18 21m19-36 4 26" stroke="#ef8745" stroke-width="7"/>
+    <path d="M530 52q0 36-31 39 31 1 31 38 0-37 31-38-31-3-31-39Z" fill="#ffac49"/>
+    <path d="M500 109q0 20-17 22 17 1 17 22 0-21 17-22-17-2-17-22Z" fill="#8584c1"/>
+    <path d="M242 48q0 20-17 22 17 1 17 22 0-21 17-22-17-2-17-22Z" fill="#ffd384"/>
+  </g>
+</svg>

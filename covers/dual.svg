@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 936 480" width="936" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">DualWorldBench</title>
+  <desc id="desc">A route leads from a symbolic floor plan on the left to a delivery robot carrying a parcel toward a real doorstep on the right.</desc>
+  <defs>
+    <linearGradient id="floor" x1="0" y1=".2" x2=".6" y2=".7">
+      <stop stop-color="#e5e5f7"/><stop offset="1" stop-color="#aeb0dd"/>
+    </linearGradient>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop stop-color="#ffedcf"/><stop offset="1" stop-color="#f6ce9f"/>
+    </linearGradient>
+    <linearGradient id="tin" x2=".18" y2="1">
+      <stop stop-color="#fffef1"/><stop offset="1" stop-color="#ede1d2"/>
+    </linearGradient>
+    <linearGradient id="visor" x2=".3" y2="1">
+      <stop stop-color="#525585"/><stop offset="1" stop-color="#222b4b"/>
+    </linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="100" height="54">
+      <path d="m0 0 100 54m-100 0L100 0" fill="none" stroke="#6a70a6" stroke-width="1.45" opacity=".48"/>
+      <circle r="2.6" cx="50" cy="27" fill="#7078a9"/>
+    </pattern>
+    <pattern id="paving" patternUnits="userSpaceOnUse" width="174" height="94">
+      <path d="m0 0 174 94m-174 0L174 0" fill="none" stroke="#c38269" stroke-width="1.5"/>
+    </pattern>
+    <path id="divide" d="M540-4 457 480h479V-4Z"/>
+    <g id="tile" stroke="#6064a0" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M-62-41 0-74l62 33v41L0 34l-62-34Z" fill="#c5cbe9"/>
+      <path d="M0 34v-42l62-33V0Z" fill="#969bcb"/>
+      <path d="M-62-41 0-74l62 33L0-8Z" fill="#eaecfa"/>
+      <path d="M-62 0 0-35l62 35M0-74v39" fill="none" stroke-width="1.7" stroke-dasharray="4 6"/>
+    </g>
+    <g id="point">
+      <ellipse rx="17" ry="10" fill="#343963" stroke="#fffbdf" stroke-width="4"/>
+    </g>
+    <g id="tree">
+      <ellipse cy="1" rx="46" ry="15" fill="#785b70" opacity=".3"/>
+      <path fill="#555985" d="M-9-21c-31-6-32-38-22-71 5-19 11-61 31-62 17-2 27 43 32 62 10 34 11 65-23 71Z"/>
+      <path fill="#7679aa" d="M-10-29q-25-18-17-61 14-60 27-64L4-37Z"/>
+      <path fill="none" stroke="#343858" stroke-width="5.4" stroke-linecap="round" d="M2 0 0-112m0 34 14-14M0-52l-16-18"/>
+    </g>
+    <g id="shrub">
+      <path d="M0 0Q-29-13-32-58Q-12-47 0-18Q-5-78 13-89Q24-65 8-17Q24-50 43-46Q41-17 0 0Z"/>
+    </g>
+    <g id="wheel">
+      <path d="M0-29H16A22 29 0 1 1 16 29H0" fill="#1f2640"/>
+      <ellipse rx="23" ry="29" fill="#353856" stroke="#242843" stroke-width="3"/>
+      <ellipse rx="17" ry="22" fill="#8e8caf"/>
+      <ellipse rx="11" ry="15.5" fill="#35395e"/>
+      <ellipse rx="7.5" ry="10" fill="#fff0d4"/>
+    </g>
+    <path id="route" d="m142 208-54 29a10 10 0 0 0 0 18l195 105q17 9 34 0l136-73q11-6 0-12l-182-98q-9-5 0-10l112-60q18-10 35 0l186 101a9 9 0 0 1 0 16l-143 76q-9 6 0 10l79 43q14 8 30 0l217-117"/>
+  </defs>
+  <path d="M0 0h936v480H0Z" fill="url(#floor)"/>
+  <path d="M0 0h936v480H0Z" fill="url(#grid)"/>
+  <use xlink:href="#divide" fill="url(#ground)"/>
+  <use xlink:href="#divide" fill="url(#paving)" opacity=".35"/>
+  <!-- The symbolic half -->
+  <g opacity=".58">
+    <use xlink:href="#tile" x="4" y="92"/>
+    <use xlink:href="#tile" x="69" y="57"/>
+    <use xlink:href="#tile" x="134" y="22"/>
+    <use xlink:href="#tile" x="464" y="26"/>
+    <use xlink:href="#tile" x="68" y="448"/>
+    <use xlink:href="#tile" x="133" y="483"/>
+    <use xlink:href="#tile" x="437" y="495"/>
+  </g>
+  <g fill="none" stroke="#686ea8" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4 7">
+    <path d="m0 200 333-179 161 87M91 401l92 50 61-33M34 287l-42 23M349 420l87-47"/>
+  </g>
+  <use xlink:href="#tile" x="185" y="112"/>
+  <use xlink:href="#tile" x="250" y="77"/>
+  <use xlink:href="#tile" x="145" y="367"/>
+  <use xlink:href="#tile" x="80" y="332"/>
+  <use xlink:href="#tile" x="15" y="297"/>
+  <use xlink:href="#tile" x="407" y="188"/>
+  <use xlink:href="#tile" x="472" y="223"/>
+  <path fill="none" d="M540 0 457 480" stroke="#fffbef" stroke-width="3" stroke-dasharray="5 8"/>
+  <!-- The path runs through both worlds -->
+  <use xlink:href="#route" fill="none" stroke="#fff5d8" stroke-width="21" stroke-linejoin="round"/>
+  <use xlink:href="#route" fill="none" stroke="#f57730" stroke-width="12" stroke-linejoin="round"/>
+  <use xlink:href="#point" x="142" y="208"/>
+  <use xlink:href="#point" x="299" y="364"/>
+  <use xlink:href="#point" x="400" y="102"/>
+  <use xlink:href="#point" x="266" y="173"/>
+  <use xlink:href="#tile" x="292" y="268"/>
+  <use xlink:href="#tile" x="227" y="233"/>
+  <g transform="translate(142 150)" stroke="#3c4279" stroke-width="3" stroke-linejoin="round">
+    <path d="m-36-13 36-19 36 19v40L0 47l-36-20Z" fill="#efeefe"/>
+    <path d="M0 47 0 7 36-13v40Z" fill="#949ad3"/>
+    <path d="M-36-13 0-32l36 19L0 7Z" fill="#c3c7f2"/>
+    <path d="M-36 27 0 7 36 27M0-32V7" fill="none" stroke-width="1.8" stroke-dasharray="3 5"/>
+  </g>
+
+  <!-- The physical half, with a doorway and a garden -->
+  <path fill="#c8a296" d="M551 47 753 158l183 10V0H586Z" opacity=".5"/>
+  <path d="M584 0v81l121 64 231-126V0Z" fill="#f7b569"/>
+  <path d="M707 0v145l229-126V0Z" fill="#ed975a"/>
+  <path d="M612 0v52l75 41V0Z" fill="#434972"/>
+  <path d="M618 0v46l63 35V0Z" fill="#8691b7"/>
+  <path d="M649 0v67m-36-45 72 40" fill="none" stroke="#fff3d9" stroke-width="5"/>
+  <path d="M684 0v97l100 54 152-82V0Z" fill="#e5ad78"/>
+  <path d="M782 151v-151h154v70Z" fill="#fff2d5"/>
+  <path fill="#494367" d="M796 143V0h98v90Z"/>
+  <path fill="#353453" d="M817 132V0h77v90Z"/>
+  <path d="M763 161 893 90l43 21-130 71v15l-43-23Z" fill="#c17d62"/>
+  <path d="M764 160 893 90l43 21-130 71Z" fill="#ffeece"/>
+  <path d="m744 182 133 72 59-33V107l-130 72-43-18Z" fill="#e2a67c"/>
+  <path d="M740 185 872 113l41 22-132 72Z" fill="#fff4d9"/>
+  <path d="m781 207 132-72v14l-132 72Z" fill="#c18168"/>
+  <path d="m710 195 69-37 55 30-69 37Z" fill="#7a729b"/>
+  <use xlink:href="#tree" transform="translate(678 151) scale(.86)"/>
+  <use xlink:href="#tree" transform="translate(625 120) scale(.62)"/>
+  <path d="M837 0v75" stroke="#ffdfae" stroke-width="4"/>
+  <path d="M837 73c-24-32-32-41-32-56a32 32 0 0 1 64 0c0 15-8 24-32 56Z" fill="#e96832" stroke="#fff0ce" stroke-width="5" transform="translate(-97 73)"/>
+  <circle cx="740" cy="90" r="12" fill="#fff0d3"/>
+  <use xlink:href="#tree" transform="translate(886 294) scale(1.1)"/>
+  <use xlink:href="#tree" transform="translate(813 319) scale(.66)"/>
+  <path d="M936 258q-28-25-52 11-55-17-70 27-47-13-59 29l181 95Z" fill="#7779a2"/>
+  <path d="m765 314 171 92v74h-53l-118-64Z" fill="#e49156"/>
+  <path d="m747 322 26-14 163 88v28Z" fill="#fff0d8"/>
+  <use xlink:href="#shrub" fill="#50547f" transform="translate(838 362) rotate(-18) scale(.85)"/>
+  <use xlink:href="#shrub" fill="#3f456e" transform="translate(903 390) rotate(-6) scale(1.5)"/>
+  <use xlink:href="#shrub" fill="#fbac4e" transform="translate(875 384) rotate(-20) scale(.85)"/>
+
+  <!-- A delivery robot carries the corresponding real parcel -->
+  <g transform="translate(575 292)" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse rx="157" ry="31" cy="91" cx="-21" fill="#755a77" opacity=".32"/>
+    <path d="m-111 64-26 18m-4-29-38 22m42-44-58 31" stroke="#fff7db" stroke-width="6" fill="none"/>
+    <path d="M-102 24h199v31l-47 30-152-4Z" fill="#202742"/>
+    <use xlink:href="#wheel" transform="translate(65 56) rotate(8)"/>
+    <use xlink:href="#wheel" transform="translate(-19 49) rotate(8)"/>
+    <path d="M-98-33q-9 6-9 19v48q0 22 14 27l83 38q14 7 30-1l71-36q17-8 17-29V-8q0-17-13-23L8-77a30 30 0 0 0-25 1Z" fill="url(#tin)" stroke="#343854" stroke-width="5"/>
+    <path d="M-103-12q1 6 16 13L-1 44q4 3 11 3v51q-8 2-19-2l-84-38q-11-5-11-26Z" fill="#b3b3cd"/>
+    <path d="M-100 4v17l106 53 97-49V6L6 57Z" fill="#585e91"/>
+    <use xlink:href="#wheel" transform="translate(-96 45) rotate(5)"/>
+    <use xlink:href="#wheel" transform="translate(-32 79) rotate(5)"/>
+    <path d="M-17-105v44" fill="none" stroke="#343854" stroke-width="6"/>
+    <circle cx="-17" cy="-111" r="8" fill="#e06b39" stroke="#343854" stroke-width="3"/>
+    <g stroke="#373854" stroke-width="4">
+      <path d="m-89-66 59-31 55 29v69l-57 32-57-30Z" fill="#ffbd58"/>
+      <path d="m-89-66 59-31 55 29-57 31Z" fill="#ffe3a1"/>
+      <path d="m-89-66 57 29v68L-89 1Z" fill="#f99943"/>
+      <path d="m-66-54 56-31 15 7-56 31v25l-15-8Z" fill="#fff0bf" stroke="none"/>
+    </g>
+    <path d="m-79-15 17 9v11l-17-9Z" fill="#ffe5b0"/>
+    <g transform="translate(61 -74) rotate(-7)">
+      <path d="M-53-7v68" fill="none" stroke="#343853" stroke-width="8"/>
+      <path d="M-67-7q0-21 13-29l71-24q19-5 37 9 12 9 12 29v32q0 27-19 33l-60 21q-19 7-34-5-20-10-20-31Z" fill="url(#tin)" stroke="#343854" stroke-width="5"/>
+      <path d="M-31-2q0-15 14-20l58-20q16-5 16 15v38q0 15-13 20l-57 21q-18 7-18-10Z" fill="url(#visor)" stroke="#343854" stroke-width="3"/>
+      <ellipse cx="-51" cy="18" rx="13" ry="19" fill="#8085b2" stroke="#343854" stroke-width="4"/>
+      <ellipse cx="-52" cy="18" rx="6" ry="10" fill="#ffe5b1"/>
+      <path d="M-4 7v15m39-31V6" stroke="#fff8d6" stroke-width="10"/>
+      <path d="M6 25q12 9 18-7" fill="none" stroke="#ffe1a7" stroke-width="4"/>
+    </g>
+    <path d="m97-151 4-21m11 28 17-18m-5 31 21-5" fill="none" stroke="#585984" stroke-width="5"/>
+  </g>
+  <path fill="#61526e" opacity=".12" filter="url(#paper)" style="mix-blend-mode:multiply" d="M0 0h936v480H0z"/>
+</svg>

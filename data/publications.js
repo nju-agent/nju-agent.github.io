@@ -16,7 +16,9 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "video",
-      "src": "paper-logo/harnessvln.mp4?v=54819ca1"
+      "src": "paper-logo/harnessvln.mp4?v=54819ca1",
+      "preview": "media/harnessvln.mp4",
+      "previewPoster": "media/harnessvln.jpg"
     },
     "links": [
       {
@@ -52,7 +54,9 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "video",
-      "src": "paper-logo/lookstep-demo.mp4?v=a44dbf88"
+      "src": "paper-logo/lookstep-demo.mp4?v=a44dbf88",
+      "preview": "media/lookstep-demo.mp4",
+      "previewPoster": "media/lookstep-demo.jpg"
     },
     "links": [
       {
@@ -889,11 +893,14 @@ window.PUBLICATIONS = [
       "IJCAI 2026",
       "CCF-B"
     ],
-    "media": null,
+    "media": {
+      "type": "image",
+      "src": "paper-logo/bi-cog.svg"
+    },
     "links": [
       {
         "label": "Paper",
-        "href": "https://arxiv.org/pdf/2505.19563"
+        "href": "https://arxiv.org/pdf/2510.20477"
       },
       {
         "label": "Code",

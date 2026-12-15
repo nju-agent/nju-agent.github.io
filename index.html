@@ -4,93 +4,157 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Building Agent in Digital &amp; Physical World</title>
-  <meta name="description" content="Building Agent in Digital & Physical World — School of Intelligence Science and Technology, Nanjing University (Suzhou Campus).">
-  <link rel="stylesheet" href="css/site.css?v=31ef933e">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"></noscript>
+  <meta name="description" content="Building Agent in Digital &amp; Physical World — School of Intelligence Science and Technology, Nanjing University (Suzhou Campus).">
+  <link rel="stylesheet" href="css/site.css?v=a6fbc8c4">
 </head>
 <body data-page="home">
   <header id="site-header"></header>
-
   <main>
-    <!-- Hero -->
-    <section class="home-hero">
+    <section class="container home-lead" aria-labelledby="vision">
+      <div class="mission">
+        <h1 id="vision">Building <span class="accent">Agent</span> in Digital &amp; <span class="keep-together">Physical World</span></h1>
+        <p>The long-term research goal of our team is to <strong>build AI Agents in both Digital and Physical worlds</strong>, with applications such as <strong>Robotics, Games, Science, Industry, Medicine, Finance, etc</strong>.</p>
+        <a class="home-link" href="team.html">Meet the team <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div id="hero-deck" role="region" aria-label="Featured research">
+        <div class="deck-bar">
+          <div role="group" aria-label="Agent category" class="deck-settings">
+            <button type="button" data-world="digital" aria-pressed="true">Digital Agent</button>
+            <button type="button" data-world="embodied" aria-pressed="false">Embodied Agent</button>
+          </div>
+          <div class="deck-controls">
+            <span class="deck-count" aria-hidden="true"></span>
+            <button type="button" id="deck-prev" aria-label="Previous project">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <button type="button" id="deck-next" aria-label="Next project">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="deck-slides" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </section>
+
+    <section id="research" class="lab-band">
       <div class="container">
-        <h1 class="home-hero-title">
-          Building <span class="accent">Agent</span> <br> in Digital &amp; Physical World
-        </h1>
-
-        <p class="home-hero-desc">
-          The long-term research goal of our team is to build AI Agents in both Digital and Physical worlds, with applications such as Robot-Use Agents (RUA), Computer-Use Agents (CUA), and agents for Science, Industry, Medicine, Finance, etc.
-        </p>
-        <!-- Full-Bleed Overlapping Paper Visual Deck (MLL Lab Style) -->
-        <div class="hero-deck-bleed">
-          <div class="hero-showcase-glow" aria-hidden="true"></div>
-          <div class="hero-deck" id="hero-deck" aria-label="Featured papers carousel">
-            <button class="deck-arrow prev" type="button" id="deck-prev" aria-label="Previous slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <div id="deck-slides"></div>
-            <button class="deck-arrow next" type="button" id="deck-next" aria-label="Next slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+        <h2 class="lab-heading">Research Areas</h2>
+        <div class="area-grid">
+          <div class="area">
+            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4H8"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/><path d="M1 13h2M21 13h2"/></svg></div>
+            <h3>AI Agents</h3>
+            <p>Building agents that reason, plan, and act in digital and physical worlds, focusing on <span class="accent-text">Robotics</span> and <span class="accent-text">Games</span>.</p>
+          </div>
+          <div class="area">
+            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+            <h3>World Model</h3>
+            <p>Building world models that help agents <span class="accent-text">understand and predict how the world changes</span> for better planning.</p>
+          </div>
+          <div class="area">
+            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg></div>
+            <h3>Tabular Foundation Model</h3>
+            <p>Building foundation models for <span class="accent-text">structured data</span> (Tabular, Time Series), paired with LLMs to construct agents.</p>
+          </div>
+          <div class="area">
+            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54Z"/></svg></div>
+            <h3>Neuro-Symbolic Learning</h3>
+            <p>Building <span class="accent-text">executable and verifiable formal systems</span> for the physical world to improve agent reliability.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Latest News -->
-    <section class="home-band home-band--alt" id="news">
-      <div class="container container--5xl">
-        <h2 class="home-section-heading">Latest News</h2>
-        <div class="news-card">
-          <div class="news-scroll" tabindex="0" aria-label="Latest News">
-            <ul class="news-timeline">
-              <li class="news-entry"><span class="news-date">December 2026</span><p class="news-text">We presented a <a href="https://nesy-tutorial.github.io/" target="_blank" rel="noopener">tutorial on Neuro-Symbolic Learning</a> at NeurIPS 2026 in Sydney.</p></li>
-              <li class="news-entry"><span class="news-date">December 2026</span><p class="news-text">We organized the <a href="https://nesy-ml.github.io/workshop/acml-2026/" target="_blank" rel="noopener">ACML 2026 Workshop on Neuro-Symbolic Learning</a> in Melbourne.</p></li>
-              <li class="news-entry"><span class="news-date">December 2026</span><p class="news-text">One paper was accepted to AAAI 2026.</p></li>
-              <li class="news-entry"><span class="news-date">October 2026</span><p class="news-text">We presented a tutorial on Neuro-Symbolic Learning at CNCC 2026 in Chengdu.</p></li>
-              <li class="news-entry"><span class="news-date">September 2026</span><p class="news-text">Two of our papers (<a href="https://lamda-nesy.github.io/KDASO/" target="_blank" rel="noopener">KDASO</a> and <a href="https://dualworld.netlify.app/" target="_blank" rel="noopener">DualWorldBench</a>) were accepted to NeurIPS 2026.</p></li>
-              <li class="news-entry"><span class="news-date">August 2026</span><p class="news-text">Five of our papers were accepted to EMNLP 2026.</p></li>
-              <li class="news-entry"><span class="news-date">June 2026</span><p class="news-text">Our paper <a href="https://mingyang1010.github.io/NeSy-Route/" target="_blank" rel="noopener">NeSy-Route</a> was accepted to ECCV 2026.</p></li>
-              <li class="news-entry"><span class="news-date">May 2026</span><p class="news-text">We won 1st Place in the <a href="https://embodiedbench.github.io/challenge.html" target="_blank" rel="noopener">CVPR 2026 EmbodiedBench Challenge</a>!</p></li>
-              <li class="news-entry"><span class="news-date">May 2026</span><p class="news-text">Seven of our papers were accepted to ICML 2026, two Oral papers were accepted to KDD 2026, and one paper was accepted to IJCAI 2026.</p></li>
-              <li class="news-entry"><span class="news-date">April 2026</span><p class="news-text">Two of our papers were accepted to ACL 2026.</p></li>
-              <li class="news-entry"><span class="news-date">January 2026</span><p class="news-text">Three of our papers were accepted to ICLR 2026, one paper was accepted to WWW 2026, and our work received the Best Student Paper Award at the AAAI 2026 TrustAgent Workshop!</p></li>
-              <li class="news-entry"><span class="news-date">November 2025</span><p class="news-text">Our <a href="https://njuyxw.github.io/assets/self-backtracking/index.html" target="_blank" rel="noopener">Self-Backtracking</a> paper was accepted to AAAI 2026 as an Oral presentation, and one paper was accepted to the AAAI 2026 TrustAgent Workshop.</p></li>
-              <li class="news-entry"><span class="news-date">October 2025</span><p class="news-text">Hao-Zhe Tan, Zi-Jian Cheng, and Song-Lin Lv received the National Scholarship.</p></li>
-              <li class="news-entry"><span class="news-date">September 2025</span><p class="news-text">Our RPC paper was accepted to NeurIPS 2025 and featured as Hugging Face #1 Paper of the Day.</p></li>
-              <li class="news-entry"><span class="news-date">August 2025</span><p class="news-text">One of our papers was accepted to EMNLP 2025.</p></li>
-              <li class="news-entry"><span class="news-date">May 2025</span><p class="news-text">We released <a href="https://clementcheng0217.github.io/Tab-index/" target="_blank" rel="noopener">TabFSBench</a>, and three of our papers were accepted to ICML 2025.</p></li>
-              <li class="news-entry"><span class="news-date">April 2025</span><p class="news-text">Our Neuro-Symbolic AI survey was accepted to the IJCAI 2025 Survey Track and highlighted in a <a href="https://www.nature.com/articles/d41586-025-03856-1" target="_blank" rel="noopener">Nature News Feature</a>.</p></li>
-              <li class="news-entry"><span class="news-date">January 2025</span><p class="news-text">One of our papers was accepted to ICLR 2025.</p></li>
-              <li class="news-entry"><span class="news-date">December 2024</span><p class="news-text">We released the <a href="https://www.lamda.nju.edu.cn/shaojj/ChinaTravel/index.html" target="_blank" rel="noopener">ChinaTravel</a> benchmark, and one of our papers was accepted to AAAI 2025 as an Oral presentation.</p></li>
-              <li class="news-entry"><span class="news-date">October 2024</span><p class="news-text">We released <a href="https://github.com/LAMDASZ-ML/Awesome-LLM-Reasoning-with-NeSy" target="_blank" rel="noopener">Awesome Neuro-Symbolic Learning</a>.</p></li>
-              <li class="news-entry"><span class="news-date">May 2024</span><p class="news-text">Our papers were accepted to FCS, KDD 2024, ICML 2024, and ICLR 2024.</p></li>
-              <li class="news-entry"><span class="news-date">December 2023</span><p class="news-text">We organized the PAKDD 2024 <a href="https://robustmlworkshop.github.io/" target="_blank" rel="noopener">Robust ML in Open Environments</a> Workshop, and our papers were accepted to IEEE TVCG and SCIS.</p></li>
-              <li class="news-entry"><span class="news-date">May 2023</span><p class="news-text">We open-sourced <a href="https://github.com/pengxiao-song/LaWGPT" target="_blank" rel="noopener">LaWGPT</a>, a Chinese legal knowledge-enhanced LLM.</p></li>
-              <li class="news-entry"><span class="news-date">July 2022</span><p class="news-text">We open-sourced <a href="https://ygzwqzd.github.io/LAMDA-SSL/#/" target="_blank" rel="noopener">LAMDA-SSL</a>, a comprehensive semi-supervised learning toolkit.</p></li>
-            </ul>
-          </div>
+    <!-- latest-blog:start -->
+    <section id="latest-blog" class="container home-blog" aria-labelledby="latest-blog-title">
+      <div class="home-blog-row">
+        <img src="covers/blog.svg" width="680" height="400" alt="" loading="lazy">
+        <div>
+          <div class="blog-meta"><a href="blog.html">Blog</a><time datetime="2026-12-14">December 14, 2026</time></div>
+          <h2 id="latest-blog-title" lang="zh-CN"><a href="blog/verifiable-systems-rsi-agi.html">可验证的形式化系统是通往RSI、AGI的关键<span aria-hidden="true"> →</span></a></h2>
+          <p class="blog-summary" lang="zh-CN">当 AI 用自己生成的代码和数据训练下一代模型，谁来判断它是否真的进步了？</p>
+        </div>
+      </div>
+    </section>
+    <!-- latest-blog:end -->
+
+    <section id="news" class="container news-block">
+      <div class="lab-section-title">
+        <h2 class="lab-heading" id="news-heading">News</h2>
+      </div>
+      <div class="news-window">
+        <ul class="news-timeline" id="news-list" tabindex="0" aria-labelledby="news-heading">
+          <li class="news-entry"><time class="news-date" datetime="2026-12">December 2026</time><p class="news-text">We gave a <a href="https://nesy-tutorial.github.io/" target="_blank" rel="noopener">Tutorial on Neuro-Symbolic Learning at NeurIPS 2026</a> in Sydney.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-12">December 2026</time><p class="news-text">We organized the <a href="https://nesy-ml.github.io/workshop/acml-2026/" target="_blank" rel="noopener">ACML 2026 Workshop on Neuro-Symbolic Learning</a> in Melbourne.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-12">December 2026</time><p class="news-text">One paper was accepted to AAAI 2026.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-10">October 2026</time><p class="news-text">We gave a tutorial on Neuro-Symbolic Learning at CNCC 2026 in Chengdu.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-09">September 2026</time><p class="news-text">Two of our papers, <a href="https://lamda-nesy.github.io/KDASO/" target="_blank" rel="noopener">KDASO</a> and <a href="https://dualworld.netlify.app/" target="_blank" rel="noopener">DualWorldBench</a>, were accepted to NeurIPS 2026.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-08">August 2026</time><p class="news-text">Five of our papers were accepted to EMNLP 2026.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-06">June 2026</time><p class="news-text">Our paper <a href="https://mingyang1010.github.io/NeSy-Route/" target="_blank" rel="noopener">NeSy-Route</a> was accepted to ECCV 2026.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-05">May 2026</time><p class="news-text">We won <strong>first place</strong> in the <a href="https://embodiedbench.github.io/challenge.html" target="_blank" rel="noopener">CVPR 2026 EmbodiedBench Challenge</a>!</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-05">May 2026</time><p class="news-text">Two papers were accepted to KDD 2026 for oral presentation, seven to ICML 2026, and one to IJCAI 2026.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-04">April 2026</time><p class="news-text">Two of our papers were accepted to ACL 2026.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2026-01">January 2026</time><p class="news-text">Three papers were accepted to ICLR 2026 and one to WWW 2026. We received the <strong>Best Student Paper Award</strong> at the AAAI 2026 TrustAgent Workshop.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2025-11">November 2025</time><p class="news-text">Our <a href="https://njuyxw.github.io/assets/self-backtracking/index.html" target="_blank" rel="noopener">Self-Backtracking</a> paper was accepted to AAAI 2026 as an Oral presentation, and one paper was accepted to the AAAI 2026 TrustAgent Workshop.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2025-10">October 2025</time><p class="news-text">Congratulations to Hao-Zhe Tan, Zi-Jian Cheng, and Song-Lin Lv on receiving the National Scholarship!</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2025-09">September 2025</time><p class="news-text">Our RPC paper was accepted to NeurIPS 2025 and featured as Hugging Face #1 Paper of the Day.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2025-08">August 2025</time><p class="news-text">One of our papers was accepted to EMNLP 2025.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2025-05">May 2025</time><p class="news-text">We released <a href="https://clementcheng0217.github.io/Tab-index/" target="_blank" rel="noopener">TabFSBench</a>, and three of our papers were accepted to ICML 2025.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2025-04">April 2025</time><p class="news-text">Our Neuro-Symbolic AI survey was accepted to the IJCAI 2025 Survey Track and highlighted in a <a href="https://www.nature.com/articles/d41586-025-03856-1" target="_blank" rel="noopener">Nature News Feature</a>.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2025-01">January 2025</time><p class="news-text">One of our papers was accepted to ICLR 2025.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2024-12">December 2024</time><p class="news-text">We released the <a href="https://www.lamda.nju.edu.cn/shaojj/ChinaTravel/index.html" target="_blank" rel="noopener">ChinaTravel</a> benchmark, and one of our papers was accepted to AAAI 2025 as an Oral presentation.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2024-10">October 2024</time><p class="news-text">We released <a href="https://github.com/LAMDASZ-ML/Awesome-LLM-Reasoning-with-NeSy" target="_blank" rel="noopener">Awesome Neuro-Symbolic Learning in the Era of Foundation Models</a>.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2024-05">May 2024</time><p class="news-text">Our papers were accepted to FCS, KDD 2024, ICML 2024, and ICLR 2024.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2023-12">December 2023</time><p class="news-text">We organized the PAKDD 2024 <a href="https://robustmlworkshop.github.io/" target="_blank" rel="noopener">Robust Machine Learning in Open Environments</a> workshop. Our papers were accepted to IEEE TVCG and Science China Information Sciences.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2023-05">May 2023</time><p class="news-text">We open-sourced <a href="https://github.com/pengxiao-song/LaWGPT" target="_blank" rel="noopener">LaWGPT</a>, a Chinese legal knowledge-enhanced LLM.</p></li>
+          <li class="news-entry"><time class="news-date" datetime="2022-07">July 2022</time><p class="news-text">We open-sourced <a href="https://ygzwqzd.github.io/LAMDA-SSL/#/" target="_blank" rel="noopener">LAMDA-SSL</a>, a comprehensive semi-supervised learning toolkit.</p></li>
+        </ul>
+        <div class="news-track" aria-hidden="true" hidden><span></span></div>
+      </div>
+    </section>
+
+    <section id="publications" class="container lab-papers">
+      <div class="lab-section-title">
+        <h2 class="lab-heading">Selected Publications</h2>
+        <a class="home-link" href="publications.html">All publications <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pub-year-sections" id="home-selected-pubs"></div>
+      <a class="home-link" href="publications.html">View all publications <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="lab-band" id="life">
+      <div class="container">
+        <div class="lab-section-title">
+          <h2 class="lab-heading">Life in Our Group</h2>
+          <a class="home-link" href="gallery.html">Gallery <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="moments">
+          <a href="gallery.html#jiuzhaigou-2026">
+            <img loading="lazy" data-photo="images/gallery/jiuzhai.jpeg" alt="Our group in front of snowcapped mountains in Jiuzhaigou">
+            <span>Jiuzhaigou</span>
+          </a>
+          <a href="gallery.html#dayang-2026">
+            <img loading="lazy" data-photo="images/gallery/2026sp-dy-1.jpg" alt="Our group at the viewpoint on Dayang Mountain">
+            <span>Dayang Mountain</span>
+          </a>
+          <a href="gallery.html#taihu-2025">
+            <img loading="lazy" data-photo="images/gallery/2025spring.jpg" alt="Collage of our group gathering and outdoor performances on Xishan Island, Lake Tai">
+            <span>Xishan Island, Lake Tai</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Selected Publications -->
-    <section class="home-band" id="publications">
-      <div class="container container--5xl">
-        <h2 class="home-section-heading">Selected Publications</h2>
-        <div class="pub-year-sections" id="home-selected-pubs"></div>
-        <div class="view-all-row">
-          <a class="view-all-link" href="publications.html">View All Publications &rsaquo;</a>
-        </div>
+    <section class="container lab-join">
+      <div>
+        <h2 class="lab-heading">Join us</h2>
+        <p>We welcome prospective Ph.D. and master’s students and undergraduate research interns at Nanjing University Suzhou Campus.</p>
       </div>
+      <a href="join.html" lang="zh">招生说明 <span aria-hidden="true">→</span></a>
     </section>
   </main>
-
   <footer id="site-footer"></footer>
-
-  <script src="data/publications.js?v=7c97f04c" defer></script>
-  <script src="js/layout.js?v=8001039f" defer></script>
+  <script src="data/publications.js?v=e0710461" defer></script>
+  <script src="js/layout.js?v=0ef8ca49" defer></script>
 </body>
 </html>

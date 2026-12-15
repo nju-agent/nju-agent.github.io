@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="936" height="480" viewBox="0 0 936 480" role="img" aria-labelledby="title desc">
+  <title id="title">Lifting Traces to Logic</title>
+  <desc id="desc">A robot learns a reusable stacking routine. Its gripper moves an orange block along a traced path while a program takes shape on a nearby monitor.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ffd697"/><stop offset=".56" stop-color="#fff0cc"/><stop offset="1" stop-color="#e2b9ac"/>
+    </linearGradient>
+    <linearGradient id="bench" x2=".24" y2="1">
+      <stop stop-color="#b3a9ba"/><stop offset="1" stop-color="#716b99"/>
+    </linearGradient>
+    <linearGradient id="arm" x2=".32" y2="1">
+      <stop stop-color="#fffbe7"/><stop offset=".53" stop-color="#fff0cd"/><stop offset="1" stop-color="#d9a17c"/>
+    </linearGradient>
+    <linearGradient id="joint" x1=".15" x2=".8" y1=".15" y2="1">
+      <stop stop-color="#9890b2"/><stop offset=".65" stop-color="#575783"/><stop offset="1" stop-color="#3e4069"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#d38b73"/><stop offset=".23" stop-color="#fff0c8"/><stop offset=".52" stop-color="#ffeace"/><stop offset=".9" stop-color="#d7a07b"/>
+    </linearGradient>
+    <linearGradient id="display" x2=".2" y2="1">
+      <stop stop-color="#35385c"/><stop offset="1" stop-color="#242949"/>
+    </linearGradient>
+    <pattern id="dots" width="38" height="31" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)">
+      <ellipse rx="2.2" ry="1.6" cx="9" cy="7" fill="#d8d1d4"/>
+    </pattern>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="hinge" stroke="#303458" stroke-linejoin="round">
+      <circle r="58" fill="url(#joint)" stroke-width="5"/>
+      <path d="M-50 0Q-38-58 14-47" fill="none" stroke="#beb3be" stroke-width="5" stroke-linecap="round"/>
+      <circle r="40" fill="#eee0bd" stroke-width="3.7"/>
+      <circle r="26" fill="#393e68" stroke-width="3"/>
+      <circle r="14" fill="#ffad4d" stroke-width="3"/>
+      <g fill="#353755" stroke="none">
+        <circle cy="-33" r="3.5"/><circle cx="-33" r="3.5"/><circle cx="33" r="3.5"/><circle cy="33" r="3.5"/>
+      </g>
+    </g>
+    <g id="block" stroke="#303458" stroke-linejoin="round" stroke-width="4">
+      <path d="M-47 0 0-19 47 0 0 21Z" fill="currentColor"/>
+      <path d="M-47 0 0-19 47 0 0 21Z" fill="#fff4ce" opacity=".57" stroke="none"/>
+      <path fill="currentColor" d="M-47 0 0 21v54l-47-22Z"/>
+      <path fill="currentColor" d="M47 0 0 21v54l47-22Z"/>
+      <path fill="#352a54" opacity=".27" stroke="none" d="M45 3 2 22v50l43-21Z"/>
+      <path fill="none" stroke="#fff3cb" opacity=".65" stroke-linecap="round" d="m-39 14 1 32m9-29 19 9"/>
+    </g>
+    <g id="unit">
+      <path fill="#78769b" d="M0 8h69v92H0z"/>
+      <path fill="#56567b" d="M5 17h58v33H5zM5 56h58v36H5z"/>
+      <path stroke="#e9bc98" stroke-width="4" d="M10 28h16m-16 9h31m-31 28h34m-34 11h19"/>
+    </g>
+  </defs>
+  <!-- Light from the workshop windows -->
+  <path d="M0 0h936v480H0z" fill="url(#sky)"/>
+  <circle fill="#fff4cf" cx="359" cy="160" r="140"/>
+  <path fill="#fff5d7" d="M0 108h208q-19-19-54-15-8-30-54-13-43-47-77 2-14-5-23 2ZM437 81h294q-3-10-31-12-24-37-67-13-38-67-91-9-44-22-62 16-33-4-43 18Z"/>
+  <path fill="#e0b9ad" d="M0 210q64-60 130-25 65-36 156 21 71-46 113-11 61-78 129-41 68-53 123-24l33 11v146H0Z"/>
+  <path fill="#b7a3b0" d="M0 252V156h40v43h19v-22h39v53h40v-77h33v40h21v-20h23v68h101v-45h46v42h42v-60h42v45h27v-26h35v33h77v-93h39v57h66v80H0Z"/>
+  <path fill="#f3d3ad" d="M15 167h10v27H15zM144 161h6v40h-6zM314 206h39v5h-39zM415 188h17v6h-17zm0 12h17v6h-17zm0 12h17v6h-17z"/>
+  <path fill="#e9b489" d="M0 0h37v258H0zM164 0h23v261h-23zM435 0h24v261h-24zM613 0h323v268H613zM0 233h634v61H0z"/>
+  <path fill="#9b7890" d="M25 0h10v244H25zm151 0h10v244h-10zm274 0h9v244h-9zm169 0h13v239h-13zM0 238h637v10H0z"/>
+  <path fill="#fff2ca" opacity=".33" d="M179 0h142L76 237H0v-68ZM514 0h50L327 237h-52Z"/>
+  <path fill="#9289a6" d="M0 258h936v81H0z"/>
+  <g>
+    <use xlink:href="#unit" transform="translate(-19 190)"/>
+    <use xlink:href="#unit" transform="translate(55 213) scale(.89)"/>
+    <use xlink:href="#unit" transform="translate(341 220) scale(.74)"/>
+    <use xlink:href="#unit" transform="translate(398 235) scale(.69)"/>
+  </g>
+  <!-- Workbench -->
+  <path fill="url(#bench)" d="M0 294h936v186H0z"/>
+  <path fill="url(#dots)" opacity=".68" d="M0 298h936v145H0z"/>
+  <path fill="#37395c" d="M0 290h936v7H0zM0 441h936v39H0z"/>
+  <path d="M0 446h936" stroke="#a89fb8" stroke-width="6"/>
+  <path d="M0 466h936" stroke="#555786" stroke-width="7" stroke-dasharray="104 16"/>
+  <!-- A program represented by nested braces and colored instructions -->
+  <ellipse cx="791" cy="319" rx="132" ry="13" fill="#454468" opacity=".55"/>
+  <g stroke="#303356" stroke-width="4" stroke-linejoin="round">
+    <path d="m764 236-8 63-56 11v10h164v-10l-62-11-9-63Z" fill="#77759a"/>
+    <path d="m764 266-9 32h48l-7-32Z" fill="#555779" stroke="none"/>
+    <rect x="653" y="62" width="255" height="204" rx="14" fill="#64608b"/>
+    <rect x="644" y="60" width="255" height="204" rx="14" fill="url(#arm)"/>
+    <rect x="657" y="74" width="228" height="167" rx="7" fill="url(#display)"/>
+    <circle cx="772" cy="252" r="4" stroke="none" fill="#3b4065"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M700 102q-15 0-15 19v18q0 16-12 17 12 0 12 16v18q0 19 15 19M843 102q15 0 15 19v18q0 16 12 17-12 0-12 16v18q0 19-15 19" stroke="#dad3df" stroke-width="7"/>
+    <path d="M718 115h50m-32 28h38m-14 27h36m-78 28h40" stroke="#ffb250" stroke-width="10"/>
+    <path d="M787 115h28m-21 28h28m-11 27h12m-48 28h30" stroke="#a4a4d1" stroke-width="9"/>
+  </g>
+  <!-- Traced route from the empty placement to the stack -->
+  <path d="M601 401 799 401 874 369 812 340H650" fill="none" stroke="#fff1cd" stroke-opacity=".55" stroke-width="3" stroke-dasharray="14 7"/>
+  <path d="M680 372 724 353 768 372 724 392Z" stroke="#ffe8b4" stroke-width="4" stroke-dasharray="11 6" fill="#ffb65d" fill-opacity=".3"/>
+  <path d="M725 366c-2-88-80-73-110-113-19-26 14-61-10-77-24-17-47 13-55 54" fill="none" stroke="#fff1c7" stroke-width="10" opacity=".63"/>
+  <path d="M725 366c-2-88-80-73-110-113-19-26 14-61-10-77-24-17-47 13-55 54" fill="none" stroke="#e26631" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 11"/>
+  <g fill="#f89e43" stroke="#fff1c7" stroke-width="4">
+    <circle cx="724" cy="372" r="10"/><circle cx="687" cy="296" r="8"/><circle cx="610" cy="235" r="8"/>
+  </g>
+  <!-- Block stack -->
+  <ellipse cx="505" cy="409" rx="134" ry="17" fill="#37395e" opacity=".58"/>
+  <use xlink:href="#block" transform="translate(552 310)" color="#e38656"/>
+  <use xlink:href="#block" transform="translate(500 335)" color="#8b89bd"/>
+  <use xlink:href="#block" transform="translate(500 244)" color="#ffab3e"/>
+  <g fill="none" stroke="#fff4cc" stroke-width="4.5" stroke-linecap="round">
+    <path d="m427 284-14 4m18 14-12 11m23-1-5 16m126-41 14 6m-19 9 10 10"/>
+  </g>
+  <use xlink:href="#block" transform="translate(851 363) scale(.83)" color="#d5c1bc"/>
+  <use xlink:href="#block" transform="translate(354 358) scale(.8)" color="#777bad"/>
+  <!-- Power cable and rotating base -->
+  <path d="M150 352C66 412 3 288-22 361m176-100C93 190 171 53 277 70" fill="none" stroke="#303457" stroke-width="16"/>
+  <path d="M150 350C66 410 3 286-22 359m176-100C93 188 171 51 277 68" fill="none" stroke="#716d94" stroke-width="5"/>
+  <ellipse cx="173" cy="391" rx="146" ry="26" fill="#39395f" opacity=".57"/>
+  <g stroke="#303356" stroke-linejoin="round" stroke-width="5">
+    <path d="M67 349q107-30 216 0v28c0 31-216 31-216 0Z" fill="url(#joint)"/>
+    <ellipse cx="175" cy="349" rx="108" ry="24" fill="#948fa9"/>
+    <path d="M89 353l30-80h115l27 80c-10 23-162 24-172 0Z" fill="url(#metal)"/>
+    <path d="M106 308q64 19 137 0l5 17q-78 20-147 0Z" fill="#f99a40"/>
+    <path d="M126 349h46m28 0h17" fill="none" stroke="#5b516c" stroke-width="6" stroke-linecap="round"/>
+    <!-- Shoulder, upper arm and forearm -->
+    <path d="m130 242 112-173q34-36 75-7 42 21 24 67L231 301q-83 24-101-59Z" fill="url(#arm)"/>
+    <path d="m152 237 93-140" stroke="#fff6d4" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M221 216 269 143q13-15 30 4l-54 88Z" fill="url(#joint)" stroke-width="4"/>
+    <path d="m185 173 27 17 11-18-25-18Z" fill="#f6a146" stroke="none"/>
+    <path d="M296 57Q314 49 335 57l175 77q35 26 12 54-10 24-50 12l-182-45Z" fill="url(#arm)"/>
+    <path d="M338 72 483 136" stroke="#fffcdd" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M365 138 449 163" stroke="#48486f" stroke-width="15" stroke-linecap="round"/>
+    <path d="m376 111 6-16 16 7-5 15Zm27 10 6-15 16 8-6 14Z" fill="#fa9c43" stroke="none"/>
+    <!-- Wrist, carriage and two jaws straddling the orange cube -->
+    <path d="M481 178h38v41h-38Z" fill="#77769b"/>
+    <path d="m471 206-34 25v40l14 7v-37l31-19h36l31 19v37l14-7v-40l-34-25Z" fill="url(#arm)"/>
+    <path d="M432 252h21v27l-21-3Zm115 0h21v24l-21 3Z" fill="#43456b"/>
+    <rect x="463" y="196" width="74" height="27" rx="7" fill="#ffa747"/>
+    <path d="M480 208h40" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <use xlink:href="#hinge" transform="translate(178 264) scale(1.02)"/>
+  <use xlink:href="#hinge" transform="translate(292 102)"/>
+  <use xlink:href="#hinge" transform="translate(500 164) scale(.66)"/>
+  <path fill="#61526e" opacity=".115" filter="url(#paper)" style="mix-blend-mode:multiply" d="M0 0h936v480H0z"/>
+</svg>

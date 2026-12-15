@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="name desc">
+  <title id="name">Bi-CoG</title>
+  <desc id="desc">An image and a text bubble share a pair of check marks, illustrating consistency in vision-language models.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".9"><stop stop-color="#f6f7ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#effaf9"/></linearGradient>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#7777db"/><stop offset="1" stop-color="#474593"/></linearGradient>
+    <linearGradient id="teal" x1=".2" x2=".7" y2="1"><stop stop-color="#2baea7"/><stop offset="1" stop-color="#097774"/></linearGradient>
+    <pattern id="net" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#4f4c99" opacity=".1"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <path d="M0 0h187L0 265Zm640 360H456l184-270z" fill="url(#net)"/>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 11">
+    <path d="M97 184h107M423 107h96" stroke="#9898cf"/>
+    <path d="M141 82h102m215 106h99" stroke="#7fc9c4"/>
+  </g>
+  <g fill="#6a69ba"><circle cx="96" cy="184" r="6"/><circle cx="518" cy="107" r="6"/></g>
+  <g fill="#27a49f"><circle cx="141" cy="82" r="6"/><circle cx="554" cy="188" r="6"/></g>
+  <g transform="rotate(-9 257 130)">
+    <rect x="167" y="55" width="187" height="143" rx="25" fill="url(#sky)"/>
+    <circle cx="217" cy="96" r="17" fill="#ffe4a4"/>
+    <path d="M186 163l36-37 25 22 42-51 46 58v16q0 8-10 8H195q-9 0-9-9Z" fill="#dedfff"/>
+    <path d="M209 179l48-43 46 43Z" fill="#b4b7ef"/>
+  </g>
+  <g transform="rotate(8 385 122)">
+    <path d="M336 51h100q27 0 27 26v75q0 26-27 26h-9v31l-47-31h-44q-27 0-27-26V77q0-26 27-26Z" fill="url(#teal)" stroke="#fcfdff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M340 88h88m-88 27h88m-88 27h49" stroke="#ecfffd" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <circle cx="315" cy="159" r="54" fill="#fff"/>
+  <g fill="none" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m280 156 17 18 32-38" stroke="#5e59b5"/>
+    <path d="m313 164 13 13 28-34" stroke="#11968f"/>
+  </g>
+  <text x="320" y="307" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="101" font-weight="750" letter-spacing="-4" fill="#272a54">Bi<tspan fill="#178d89">-</tspan>CoG</text>
+</svg>
