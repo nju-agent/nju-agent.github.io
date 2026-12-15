@@ -101,11 +101,11 @@ window.PUBLICATIONS = [
       },
       {
         "label": "Project Page",
-        "href": "https://lamda-nesy.github.io/KDASO/"
+        "href": "https://njuagent.github.io/KDASO/"
       },
       {
         "label": "Code",
-        "href": "https://github.com/LAMDA-NeSy/KDASO"
+        "href": "https://github.com/NJUAgent/KDASO"
       }
     ],
     "notesHtml": [
@@ -276,11 +276,11 @@ window.PUBLICATIONS = [
       },
       {
         "label": "Project Page",
-        "href": "https://lamda-nesy.github.io/SymboLLM-FE/index.html"
+        "href": "https://njuagent.github.io/SymboLLM-FE/index.html"
       },
       {
         "label": "Code",
-        "href": "https://github.com/LAMDA-NeSy/SymboLLM-FE"
+        "href": "https://github.com/NJUAgent/SymboLLM-FE"
       }
     ],
     "notesHtml": []
@@ -314,7 +314,7 @@ window.PUBLICATIONS = [
       },
       {
         "label": "Code",
-        "href": "https://github.com/LAMDA-NeSy/DualMemory"
+        "href": "https://github.com/NJUAgent/DualMemory"
       }
     ],
     "notesHtml": []
@@ -623,7 +623,7 @@ window.PUBLICATIONS = [
       },
       {
         "label": "Code",
-        "href": "https://github.com/LAMDA-NeSy/OpenAgent"
+        "href": "https://github.com/NJUAgent/OpenAgent"
       }
     ],
     "notesHtml": []
@@ -804,7 +804,7 @@ window.PUBLICATIONS = [
       },
       {
         "label": "Code",
-        "href": "https://github.com/LAMDA-NeSy/VT-Bench"
+        "href": "https://github.com/NJUAgent/VT-Bench"
       }
     ],
     "notesHtml": []
@@ -938,7 +938,7 @@ window.PUBLICATIONS = [
       },
       {
         "label": "Code",
-        "href": "https://github.com/LAMDA-NeSy/ChinaTravel"
+        "href": "https://github.com/NJUAgent/ChinaTravel"
       },
       {
         "label": "Hugging Face",
@@ -1411,11 +1411,11 @@ window.PUBLICATIONS = [
       },
       {
         "label": "Project Page",
-        "href": "https://lamda-nesy.github.io/Knowledge-Guide-Data-Generation/"
+        "href": "https://njuagent.github.io/Knowledge-Guide-Data-Generation/"
       },
       {
         "label": "Code",
-        "href": "https://github.com/LAMDA-NeSy/Knowledge-Guide-Data-Generation"
+        "href": "https://github.com/NJUAgent/Knowledge-Guide-Data-Generation"
       },
       {
         "label": "Model",

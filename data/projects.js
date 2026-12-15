@@ -6,7 +6,7 @@ window.LAB_PROJECTS = [
     media: { type: 'image', src: 'software-logo/research-starter-kit.jpg' },
     description: 'Research Starter Kit is an open-source hands-on guide for newcomers to AI research, covering literature search and deep reading, idea generation, paper writing, rebuttal strategies, AI-assisted workflows, and conference presentation.',
     links: [
-      { label: 'GitHub', href: 'https://github.com/LAMDA-NeSy/Research-Starter-Kit' }
+      { label: 'GitHub', href: 'https://github.com/NJUAgent/Research-Starter-Kit' }
     ]
   },
   {
@@ -27,7 +27,7 @@ window.LAB_PROJECTS = [
     description: 'ChinaTravel is an open-ended real-world travel planning benchmark spanning 10 Chinese cities (6.5K+ intercity transport options, 12K+ POIs, and 1,154 human queries) with a Python-like DSL for compositional constraint verification.',
     links: [
       { label: 'Website', href: 'https://www.lamda.nju.edu.cn/shaojj/ChinaTravel/index.html' },
-      { label: 'Code', href: 'https://github.com/LAMDA-NeSy/ChinaTravel' },
+      { label: 'Code', href: 'https://github.com/NJUAgent/ChinaTravel' },
       { label: 'Data', href: 'https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel' },
       { label: 'Leaderboard', href: 'https://huggingface.co/spaces/LAMDA-NeSy/ChinaTravel' },
       { label: 'Paper', href: 'https://openreview.net/forum?id=0YRVlxY9BH' }
@@ -39,8 +39,8 @@ window.LAB_PROJECTS = [
     media: { type: 'image', src: 'paper-logo/dualworld.jpg' },
     description: 'DualWorldBench evaluates delivery planning across both symbolic and grounded worlds, exposing failure modes where abstract symbolic plans meet physical-world constraints.',
     links: [
-      { label: 'Website', href: 'https://lamda-nesy.github.io/DualWorldBench/' },
-      { label: 'Code', href: 'https://github.com/LAMDA-NeSy/DualWorldBench' },
+      { label: 'Website', href: 'https://dualworld.netlify.app/' },
+      { label: 'Code', href: 'https://github.com/chenyang126/dualworldbench' },
       { label: 'Paper', href: 'https://arxiv.org/pdf/2607.17534' }
     ]
   },
@@ -50,7 +50,7 @@ window.LAB_PROJECTS = [
     media: { type: 'image', src: 'paper-logo/vt-bench.jpg' },
     description: 'VT-Bench is the first unified benchmark standardizing visual-tabular discriminative prediction and generative reasoning tasks across diverse multimodal domains.',
     links: [
-      { label: 'Code', href: 'https://github.com/LAMDA-NeSy/VT-Bench' },
+      { label: 'Code', href: 'https://github.com/NJUAgent/VT-Bench' },
       { label: 'Paper', href: 'https://arxiv.org/pdf/2605.08146' }
     ]
   },
@@ -71,8 +71,8 @@ window.LAB_PROJECTS = [
     media: { type: 'image', src: 'paper-logo/nesy-route.jpg' },
     description: 'NeSy-Route is a neuro-symbolic benchmark for constrained route planning directly from visual remote-sensing inputs and symbolic spatial constraints.',
     links: [
-      { label: 'Website', href: 'https://lamda-nesy.github.io/NeSy-Route/' },
-      { label: 'Code', href: 'https://github.com/LAMDA-NeSy/NeSy-Route' },
+      { label: 'Website', href: 'https://mingyang1010.github.io/NeSy-Route/' },
+      { label: 'Code', href: 'https://github.com/MingYang1010/NeSy-Route' },
       { label: 'Paper', href: 'https://arxiv.org/pdf/2607.18566' }
     ]
   },
@@ -116,7 +116,7 @@ window.LAB_PROJECTS = [
     media: { type: 'image', src: 'software-logo/lawgpt.jpeg' },
     description: 'LaWGPT is an open-source series of Chinese legal knowledge-enhanced LLMs built with expanded legal vocabulary, domain pre-training, and knowledge-guided instruction tuning.',
     links: [
-      { label: 'Website', href: 'https://lamda-nesy.github.io/Knowledge-Guide-Data-Generation/' },
+      { label: 'Website', href: 'https://njuagent.github.io/Knowledge-Guide-Data-Generation/' },
       { label: 'Code', href: 'https://github.com/pengxiao-song/LaWGPT' },
       { label: 'Paper', href: 'https://arxiv.org/pdf/2502.06572' }
     ]

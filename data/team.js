@@ -12,7 +12,7 @@ window.LAB_TEAM = {
     links: [
       { label: 'Personal Site', href: 'https://guolz1996.github.io/', icon: 'fas fa-globe' },
       { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=dpunvqgAAAAJ&hl=zh-CN&oi=ao', icon: 'fas fa-graduation-cap' },
-      { label: 'GitHub', href: 'https://github.com/LAMDA-NeSy', icon: 'fab fa-github' },
+      { label: 'GitHub', href: 'https://github.com/NJUAgent', icon: 'fab fa-github' },
       { label: 'Email', href: 'mailto:guolz@nju.edu.cn', icon: 'fas fa-envelope' },
       { label: 'Redbook', href: 'https://xhslink.com/m/QDru3iTiqD', icon: 'fas fa-book-open' }
     ],

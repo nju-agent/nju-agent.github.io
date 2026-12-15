@@ -13,14 +13,14 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=e0710461', globalKey: 'LAB_PUBLICATIONS' },
-    'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
-    'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=5cab1f8d', globalKey: 'LAB_PROJECTS' },
-    'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=5a8c860a', globalKey: 'LAB_TEAM' },
-    'team': { page: 'team', file: 'team.html', data: 'data/team.js?v=5a8c860a', globalKey: 'LAB_TEAM' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
+    'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
+    'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
+    'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=ebbed63f', globalKey: 'LAB_TEAM' },
+    'team': { page: 'team', file: 'team.html', data: 'data/team.js?v=ebbed63f', globalKey: 'LAB_TEAM' },
     'gallery.html': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=3ec6cc35', globalKey: 'LAB_GALLERY' },
     'gallery': { page: 'gallery', file: 'gallery.html', data: 'data/gallery.js?v=3ec6cc35', globalKey: 'LAB_GALLERY' },
     'blog.html': { page: 'blog', file: 'blog.html', data: null, globalKey: null },
@@ -397,7 +397,7 @@
       world: 'digital', name: 'VT-Bench', venue: 'ICML 2026',
       cover: 'table',
       question: 'Can models reason across images and tables to answer a single question?',
-      href: 'https://github.com/LAMDA-NeSy/VT-Bench'
+      href: 'https://github.com/NJUAgent/VT-Bench'
     },
     {
       world: 'digital', name: 'FormalML', venue: 'ICLR 2026',
@@ -415,7 +415,7 @@
       world: 'digital', name: 'SymboLLM-FE', venue: 'EMNLP 2026',
       cover: 'symbol-fe',
       question: 'Can a language model discover useful features by combining columns in a table?',
-      href: 'https://lamda-nesy.github.io/SymboLLM-FE/index.html'
+      href: 'https://njuagent.github.io/SymboLLM-FE/index.html'
     },
     {
       world: 'embodied', name: 'HarnessVLN', venue: 'arXiv 2026 · AGIBot',
@@ -638,7 +638,7 @@
           '<div class="pi-links">' +
             '<a href="' + personalHome + '" target="_blank" rel="noopener">Homepage</a>' +
             '<a href="https://scholar.google.com/citations?user=dpunvqgAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener">Google Scholar</a>' +
-            '<a href="https://github.com/LAMDA-NeSy" target="_blank" rel="noopener">GitHub</a>' +
+            '<a href="https://github.com/NJUAgent" target="_blank" rel="noopener">GitHub</a>' +
             '<a href="https://xhslink.com/m/QDru3iTiqD" target="_blank" rel="noopener">Redbook</a>' +
           '</div>' +
         '</div>' +
