@@ -78,6 +78,24 @@ window.LAB_TEAM = {
       url: 'https://wenbin08.github.io/',
       note: '上海创智学院联培',
       tags: ['Embodied Agent']
+    },
+    {
+      name: '张子涵',
+      nameEn: 'Zihan Zhang',
+      cohort: '2027-',
+      img: 'images/students/zhangzh.jpg?v=f0e01571',
+      url: 'https://prozhang-gr.github.io/',
+      note: '北京中关村学院联培',
+      tags: ['Embodied Agent']
+    },
+    {
+      name: '叶晋',
+      nameEn: 'Jin Ye',
+      cohort: '2027-',
+      img: 'images/students/yej.jpg?v=ff059f01',
+      url: 'https://prozhang-gr.github.io/',
+      note: '',
+      tags: ['Embodied Agent','Tabular Foundation Model']
     }
   ],
   master: [
@@ -152,6 +170,22 @@ window.LAB_TEAM = {
       img: 'images/students/caojw-opt.jpg?v=8c743b72',
       url: '',
       tags: ['Digital Agent', 'Game Agent']
+    },
+    {
+      name: '蒋依帆',
+      nameEn: 'Yifan Jiang',
+      cohort: '2027-',
+      img: 'images/students/jiangyf.png',
+      url: '',
+      tags: ['Embodied Agent']
+    },
+    {
+      name: '张欣越',
+      nameEn: 'Xinyue Zhang',
+      cohort: '2027-',
+      img: 'images/students/zhangxy.jpg?v=cde1b91a',
+      url: '',
+      tags: ['Tabular Foundation Model']
     }
   ],
   alumni: [
