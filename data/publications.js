@@ -1,6 +1,4 @@
-// Unified publications catalog for Personal Homepage & LAMDA Group Site (2018-2026)
-// By default, every paper appears on both Personal Homepage and Group Site.
-// Add "inGroup": false to show a paper on the Personal Homepage only.
+// Both sites display this full list. Set "selected": true to feature a paper on both homepages.
 window.PUBLICATIONS = [
   {
     "title": "HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness",
@@ -895,7 +893,7 @@ window.PUBLICATIONS = [
     ],
     "media": {
       "type": "image",
-      "src": "paper-logo/bi-cog.svg"
+      "src": "paper-logo/bicog.jpg"
     },
     "links": [
       {
@@ -1430,7 +1428,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 13th International Conference on Learning Representations.",
     "year": 2025,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1493,7 +1490,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 41st International Conference on Machine Learning.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "digital-agent"
     ],
@@ -1527,7 +1523,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 30th SIGKDD Conference on Knowledge Discovery and Data Mining.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "embodied-agent"
     ],
@@ -1561,7 +1556,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 12th International Conference on Learning Representations.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1594,7 +1588,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 40th International Conference on Machine Learning.",
     "year": 2023,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1620,7 +1613,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 40th International Conference on Machine Learning.",
     "year": 2023,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1650,7 +1642,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 40th International Conference on Machine Learning.",
     "year": 2023,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1680,7 +1671,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Machine Learning and Knowledge Discovery in Databases: Research Track - European Conference.",
     "year": 2023,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1709,7 +1699,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Advances in Neural Information Processing Systems.",
     "year": 2022,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1739,7 +1728,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Advances in Neural Information Processing Systems.",
     "year": 2022,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1769,7 +1757,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Advances in Neural Information Processing Systems Datasets and Benchmarks.",
     "year": 2022,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1803,7 +1790,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 39th International Conference on Machine Learning.",
     "year": 2022,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1833,7 +1819,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Advances in Neural Information Processing Systems.",
     "year": 2021,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1867,7 +1852,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery and Data Mining.",
     "year": 2021,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1893,7 +1877,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 37th International Conference on Machine Learning.",
     "year": 2020,
     "selected": true,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1924,7 +1907,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 26th ACM SIGKDD Conference on Knowledge Discovery and Data Mining.",
     "year": 2020,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1954,7 +1936,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 34rd AAAI conference on Artificial Intelligence.",
     "year": 2020,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -1981,7 +1962,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 23rd Pacific-Asia Conference on Knowledge Discovery and Data Mining.",
     "year": 2019,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2006,7 +1986,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: Proceedings of the 32nd AAAI conference on Artificial Intelligence.",
     "year": 2018,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2033,7 +2012,6 @@ window.PUBLICATIONS = [
     "venueHtml": "In: 2018 IEEE International Conference on Data Mining Workshops.",
     "year": 2018,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2058,7 +2036,6 @@ window.PUBLICATIONS = [
     "venueHtml": "Frontiers of Computer Science, 2025.",
     "year": 2025,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2083,7 +2060,6 @@ window.PUBLICATIONS = [
     "venueHtml": "IEEE Transactions on Visualization and Computer Graphics, 30(3):1837-1852, 2024.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2108,7 +2084,6 @@ window.PUBLICATIONS = [
     "venueHtml": "<b>SCIENCE CHINA Information Sciences</b>, 67:117101, 2024.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2141,7 +2116,6 @@ window.PUBLICATIONS = [
     "venueHtml": "中国科学：信息科学, 54(3):623–637, 2024.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2166,7 +2140,6 @@ window.PUBLICATIONS = [
     "venueHtml": "Machine Learning, 113(4):1643-1659, 2024.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2191,7 +2164,6 @@ window.PUBLICATIONS = [
     "venueHtml": "Machine Learning, 113(4):1725-1742, 2024.",
     "year": 2024,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2220,7 +2192,6 @@ window.PUBLICATIONS = [
     "venueHtml": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 43(1): 334-346, 2021.",
     "year": 2021,
     "selected": true,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2249,7 +2220,6 @@ window.PUBLICATIONS = [
     "venueHtml": "IEEE Transactions on Visualization and Computer Graphics, 27(9): 3701-3716, 2021.",
     "year": 2021,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2274,7 +2244,6 @@ window.PUBLICATIONS = [
     "venueHtml": "<b>Science China Information Science</b>, 64(3): 1-13, 2021.",
     "year": 2021,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2299,7 +2268,6 @@ window.PUBLICATIONS = [
     "venueHtml": "Machine Learning, 107(4): 703-725, 2018.",
     "year": 2018,
     "selected": false,
-    "inGroup": false,
     "topics": [
       "wsl"
     ],
@@ -2319,8 +2287,3 @@ window.PUBLICATIONS = [
     "notesHtml": []
   }
 ];
-
-window.PERSONAL_PUBLICATIONS = window.PUBLICATIONS;
-window.LAB_PUBLICATIONS = window.PUBLICATIONS.filter(function (p) {
-  return p.inGroup !== false;
-});

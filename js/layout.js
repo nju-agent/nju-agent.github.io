@@ -13,10 +13,10 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=d04fbbef', globalKey: 'LAB_PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=c3b9731a', globalKey: 'PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=c3b9731a', globalKey: 'PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=c3b9731a', globalKey: 'PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=c3b9731a', globalKey: 'PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=2a1cf838', globalKey: 'LAB_TEAM' },
@@ -506,7 +506,7 @@
     });
 
     var pubsEl = document.getElementById('home-selected-pubs');
-    var pubs = (window.LAB_PUBLICATIONS || []).filter(function (p) { return p.selected; }).slice(0, 12);
+    var pubs = (window.PUBLICATIONS || []).filter(function (p) { return p.selected; });
     if (pubsEl && pubs.length) {
       var years = Array.from(new Set(pubs.map(function (p) { return p.year; }))).sort(function (a, b) { return b - a; });
       pubsEl.innerHTML = years.map(function (yr) {
@@ -528,7 +528,7 @@
   }
 
   function initPublicationsPage() {
-    var list = window.LAB_PUBLICATIONS || [];
+    var list = window.PUBLICATIONS || [];
     var container = document.getElementById('pub-sections');
     if (!container) return null;
     var years = Array.from(new Set(list.map(function (p) { return p.year; }))).sort(function (a, b) { return b - a; });
