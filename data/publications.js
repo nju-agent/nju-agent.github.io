@@ -495,7 +495,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://openreview.net/pdf?id=2arihe2d1t"
+        "href": "https://aclanthology.org/2026.findings-emnlp.1243/"
       },
       {
         "label": "Code",
@@ -1035,7 +1035,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://ojs.aaai.org/index.php/AAAI/article/view/39986"
+        "href": "https://arxiv.org/abs/2502.04404"
       },
       {
         "label": "Project Page",
@@ -1073,7 +1073,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://openreview.net/pdf?id=SXKIaWTe4N"
+        "href": "https://openreview.net/forum?id=SXKIaWTe4N"
       }
     ],
     "notesHtml": []
@@ -1259,7 +1259,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://openreview.net/forum?id=ab8yOxtKWj&noteId=p0M9jFsBXL"
+        "href": "https://arxiv.org/abs/2501.18935"
       },
       {
         "label": "Project Page",
@@ -1292,7 +1292,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://openreview.net/forum?id=bvrsrvo0Mt"
+        "href": "https://arxiv.org/abs/2501.18271"
       },
       {
         "label": "Project Page",
@@ -1325,7 +1325,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://openreview.net/forum?id=aAkq9mMviY"
+        "href": "https://arxiv.org/abs/2503.12917"
       },
       {
         "label": "Code",
@@ -1355,7 +1355,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://www.ijcai.org/proceedings/2025/0928.pdf"
+        "href": "https://arxiv.org/abs/2503.11441"
       }
     ],
     "notesHtml": []
@@ -1441,7 +1441,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "https://openreview.net/forum?id=WPsnH6875d"
+        "href": "https://arxiv.org/abs/2503.00884"
       },
       {
         "label": "Code",
@@ -1504,7 +1504,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ICML24_decoop.pdf"
+        "href": "https://proceedings.mlr.press/v235/zhou24s.html"
       },
       {
         "label": "Project Page",
@@ -1602,7 +1602,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ICML23_learnware.pdf"
+        "href": "https://proceedings.mlr.press/v202/guo23l.html"
       }
     ],
     "notesHtml": []
@@ -1627,7 +1627,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ICML23_SSL.pdf"
+        "href": "https://proceedings.mlr.press/v202/jia23a/jia23a.pdf"
       },
       {
         "label": "Code",
@@ -1656,7 +1656,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ICML23_ODS.pdf"
+        "href": "https://proceedings.mlr.press/v202/zhou23e/zhou23e.pdf"
       },
       {
         "label": "Code",
@@ -1684,7 +1684,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ECML23_dualmatch.pdf"
+        "href": "https://arxiv.org/abs/2310.16459"
       },
       {
         "label": "Code",
@@ -1713,7 +1713,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/NeurIPS2022_NACH.pdf"
+        "href": "https://proceedings.neurips.cc/paper_files/paper/2022/file/15dce910311b9bd82ca24f634148519a-Paper-Conference.pdf"
       },
       {
         "label": "Code",
@@ -1742,7 +1742,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/NeurIPS2022_LOG.pdf"
+        "href": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/4757094e8ccc17e3e25b40efaf06c746-Abstract-Conference.html"
       },
       {
         "label": "Code",
@@ -1804,7 +1804,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ICML2022_Adsh.pdf"
+        "href": "https://proceedings.mlr.press/v162/guo22e.html"
       },
       {
         "label": "Code",
@@ -1833,7 +1833,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/NeurIPS21.pdf"
+        "href": "https://proceedings.neurips.cc/paper/2021/hash/f4334c131c781e2a6f0a5e34814c8147-Abstract.html"
       },
       {
         "label": "Code",
@@ -1866,7 +1866,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/KDD2021_LIMI.pdf"
+        "href": "https://dl.acm.org/doi/10.1145/3447548.3467305"
       }
     ],
     "notesHtml": []
@@ -1892,7 +1892,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ICML20_DS3L.pdf"
+        "href": "https://proceedings.mlr.press/v119/guo20i.html"
       },
       {
         "label": "Code",
@@ -1921,7 +1921,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/KDD2020_RECORD.pdf"
+        "href": "https://dl.acm.org/doi/10.1145/3394486.3403214"
       },
       {
         "label": "Code",
@@ -1951,7 +1951,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/aaai20.pdf"
+        "href": "https://arxiv.org/abs/2001.09027"
       }
     ],
     "notesHtml": []
@@ -1975,7 +1975,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/pakdd.pdf"
+        "href": "https://link.springer.com/chapter/10.1007/978-3-030-16142-2_11"
       }
     ],
     "notesHtml": []
@@ -2001,7 +2001,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/aaai18.pdf"
+        "href": "https://aaai.org/papers/11641-a-general-formulation-for-safely-exploiting-weakly-supervised-data/"
       }
     ],
     "notesHtml": []
@@ -2025,7 +2025,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/ICDM.pdf"
+        "href": "https://ieeexplore.ieee.org/document/8637554"
       }
     ],
     "notesHtml": []
@@ -2153,7 +2153,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/MLJ2022-open.pdf"
+        "href": "https://link.springer.com/article/10.1007/s10994-022-06237-1"
       }
     ],
     "notesHtml": []
@@ -2177,7 +2177,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/MLJ2022-TRAS.pdf"
+        "href": "https://arxiv.org/abs/2205.13358"
       },
       {
         "label": "Code",
@@ -2207,7 +2207,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/TPAMI-SAFEW.pdf"
+        "href": "https://ieeexplore.ieee.org/document/8735810"
       }
     ],
     "notesHtml": [
@@ -2233,7 +2233,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/tvcg.pdf"
+        "href": "https://ieeexplore.ieee.org/document/9444198"
       }
     ],
     "notesHtml": []
@@ -2257,7 +2257,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/china_sci_2021.pdf"
+        "href": "https://link.springer.com/article/10.1007/s11432-020-3132-4"
       }
     ],
     "notesHtml": []
@@ -2281,7 +2281,7 @@ window.PUBLICATIONS = [
     "links": [
       {
         "label": "Paper",
-        "href": "paper/MLJ_2018.pdf"
+        "href": "https://link.springer.com/article/10.1007/s10994-017-5675-z"
       }
     ],
     "notesHtml": []
