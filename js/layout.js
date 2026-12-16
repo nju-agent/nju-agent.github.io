@@ -635,12 +635,6 @@
           '<h3 class="member-name"><a href="' + personalHome + '" target="_blank" rel="noopener">' + pi.name + ' (' + pi.nameZh + ')</a></h3>' +
           '<p class="member-sub">Associate Professor · LAMDA Group, Nanjing University (Suzhou Campus)</p>' +
           '<p class="member-sub">guolz@nju.edu.cn · 南雍楼-东523</p>' +
-          '<div class="pi-links">' +
-            '<a href="' + personalHome + '" target="_blank" rel="noopener">Homepage</a>' +
-            '<a href="https://scholar.google.com/citations?user=dpunvqgAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener">Google Scholar</a>' +
-            '<a href="https://github.com/NJUAgent" target="_blank" rel="noopener">GitHub</a>' +
-            '<a href="https://xhslink.com/m/QDru3iTiqD" target="_blank" rel="noopener">Redbook</a>' +
-          '</div>' +
         '</div>' +
       '</div>';
 

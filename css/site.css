@@ -1036,6 +1036,7 @@ html { scroll-padding-top:92px }
 
 .team-groups {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 48px;
 }
 
@@ -1061,7 +1062,7 @@ html { scroll-padding-top:92px }
   gap: 32px 24px;
 }
 
-.team-grid--pi {
+.team-grid.team-grid--pi {
   grid-template-columns: 1fr;
   max-width: 680px;
   margin: 0 auto;
@@ -1115,16 +1116,6 @@ html { scroll-padding-top:92px }
   font-size: 0.8rem;
   line-height: 1.48;
   color: var(--slate-600);
-}
-
-.pi-links {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  font-size: 0.86rem;
-  font-weight: 500;
 }
 
 .alumni-table-wrap {
