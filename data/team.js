@@ -93,7 +93,7 @@ window.LAB_TEAM = {
       nameEn: 'Jin Ye',
       cohort: '2027-',
       img: 'images/students/yej.jpg?v=ff059f01',
-      url: 'https://prozhang-gr.github.io/',
+      url: 'https://tenofhearts.github.io/',
       note: '',
       tags: ['Embodied Agent','Tabular Foundation Model']
     }
@@ -175,8 +175,8 @@ window.LAB_TEAM = {
       name: '蒋依帆',
       nameEn: 'Yifan Jiang',
       cohort: '2027-',
-      img: 'images/students/jiangyf.png',
-      url: '',
+      img: 'images/students/jiangyf.jpg?v=5c8f7f82',
+      url: 'https://yifan-ancy.github.io/',
       tags: ['Embodied Agent']
     },
     {
