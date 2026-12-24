@@ -75,30 +75,6 @@ window.PUBLICATIONS = [
     ]
   },
   {
-    "title": "STEPS: Selectie On-Policy Self-Distillation for Reasoning",
-    "authorsHtml": "Jiaxuan Wang, Xuan Ouyang, Zhiyu Chen, Yulan Hu, Zheng Pan, Xin Li, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
-    "venueHtml": "In: Proceedings of the 14th International Conference on Learning Representations.",
-    "year": 2027,
-    "selected": true,
-    "topics": [
-      "digital-agent"
-    ],
-    "badges": [
-      "ICLR 2027"
-    ],
-    "media": {
-      "type": "image",
-      "src": "paper-logo/stepopd.jpg"
-    },
-    "links": [
-      {
-        "label": "Paper",
-        "href": "https://arxiv.org/pdf/2605.10194"
-      }
-    ],
-    "notesHtml": ["Collobrated with Alibaba, University of Wisconsin–Madison, Tsinghua University."]
-  },
-  {
     "title": "From Bars to Trades: Unleashing the Potential of LLMs in Tick-Level Alpha Mining",
     "authorsHtml": "Kun-Yang Yu, Pengxiao Song, Xiaoxi Jiang, Shi-Yu Tian, Ming Yang, Xiao-Wen Yang, Zi-Jian Cheng, <b>Lan-Zhe Guo</b>, Zhi Zhou, Yu-Feng Li, Xiang Li.",
     "venueHtml": "In: Proceedings of the 14th International Conference on Learning Representations.",
