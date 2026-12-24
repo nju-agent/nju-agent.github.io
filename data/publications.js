@@ -75,6 +75,54 @@ window.PUBLICATIONS = [
     ]
   },
   {
+    "title": "STEPS: Selectie On-Policy Self-Distillation for Reasoning",
+    "authorsHtml": "Jiaxuan Wang, Xuan Ouyang, Zhiyu Chen, Yulan Hu, Zheng Pan, Xin Li, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
+    "venueHtml": "In: Proceedings of the 14th International Conference on Learning Representations.",
+    "year": 2027,
+    "selected": true,
+    "topics": [
+      "digital-agent"
+    ],
+    "badges": [
+      "ICLR 2027"
+    ],
+    "media": {
+      "type": "image",
+      "src": "paper-logo/stepopd.jpg"
+    },
+    "links": [
+      {
+        "label": "Paper",
+        "href": "https://arxiv.org/pdf/2605.10194"
+      }
+    ],
+    "notesHtml": ["Collobrated with Alibaba, University of Wisconsin–Madison, Tsinghua University."]
+  },
+  {
+    "title": "From Bars to Trades: Unleashing the Potential of LLMs in Tick-Level Alpha Mining",
+    "authorsHtml": "Kun-Yang Yu, Pengxiao Song, Xiaoxi Jiang, Shi-Yu Tian, Ming Yang, Xiao-Wen Yang, Zi-Jian Cheng, <b>Lan-Zhe Guo</b>, Zhi Zhou, Yu-Feng Li, Xiang Li.",
+    "venueHtml": "In: Proceedings of the 14th International Conference on Learning Representations.",
+    "year": 2027,
+    "selected": true,
+    "topics": [
+      "digital-agent"
+    ],
+    "badges": [
+      "ICLR 2027"
+    ],
+    "media": {
+      "type": "image",
+      "src": "paper-logo/ICLR2027-CART.jpg"
+    },
+    "links": [
+      {
+        "label": "Paper",
+        "href": ""
+      }
+    ],
+    "notesHtml": ["Collobrated with Mengxi Investment."]
+  },
+  {
     "title": "KDASO: Knowledge-Data Dual-Driven Automated Skill Optimization for Liability Adjudication Tasks",
     "authorsHtml": "Zi-Jian Cheng, Weiming Wu, Jie Meng, Zhen Peng, Shan Huang, Qun Li, Guobing Wu, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
     "venueHtml": "In: Advances in Neural Information Processing Systems.",
@@ -109,6 +157,40 @@ window.PUBLICATIONS = [
     "notesHtml": [
       "Supported by CCF-DiDi GAIA Collaborative Research Funds. Successfully deployed into DiDi’s Driver-Passenger Liability Determination System."
     ]
+  },
+  {
+    "title": "DualWorldBench: Can Agents Plan Deliveries across Symbolic and Grounded Worlds?",
+    "authorsHtml": "Yang Chen, Bin Wen, Danyang Peng, Hong-Jie You, Zi-Qiao Shang, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
+    "venueHtml": "In: Advances in Neural Information Processing Systems.",
+    "year": 2026,
+    "selected": true,
+    "topics": [
+      "embodied-agent",
+      "nesy"
+    ],
+    "badges": [
+      "NeurIPS 2026",
+      "CCF-A"
+    ],
+    "media": {
+      "type": "image",
+      "src": "paper-logo/dualworld.jpg"
+    },
+    "links": [
+      {
+        "label": "Paper",
+        "href": "https://arxiv.org/abs/2611.04228"
+      },
+      {
+        "label": "Project Page",
+        "href": "https://dualworld.netlify.app/"
+      },
+      {
+        "label": "Code",
+        "href": "https://github.com/chenyang126/dualworldbench"
+      }
+    ],
+    "notesHtml": []
   },
     {
     "title": "CoCoBench: A Cooperative Coordination Benchmark for Embodied Multi-Agent Task Planning",
@@ -154,40 +236,6 @@ window.PUBLICATIONS = [
       {
         "label": "Paper",
         "href": "https://arxiv.org/pdf/2608.28279"
-      }
-    ],
-    "notesHtml": []
-  },
-  {
-    "title": "DualWorldBench: Can Agents Plan Deliveries across Symbolic and Grounded Worlds?",
-    "authorsHtml": "Yang Chen, Bin Wen, Danyang Peng, Hong-Jie You, Zi-Qiao Shang, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
-    "venueHtml": "In: Advances in Neural Information Processing Systems.",
-    "year": 2026,
-    "selected": true,
-    "topics": [
-      "embodied-agent",
-      "nesy"
-    ],
-    "badges": [
-      "NeurIPS 2026",
-      "CCF-A"
-    ],
-    "media": {
-      "type": "image",
-      "src": "paper-logo/dualworld.jpg"
-    },
-    "links": [
-      {
-        "label": "Paper",
-        "href": "https://arxiv.org/abs/2611.04228"
-      },
-      {
-        "label": "Project Page",
-        "href": "https://dualworld.netlify.app/"
-      },
-      {
-        "label": "Code",
-        "href": "https://github.com/chenyang126/dualworldbench"
       }
     ],
     "notesHtml": []
@@ -416,30 +464,6 @@ window.PUBLICATIONS = [
       }
     ],
     "notesHtml": []
-  },
-    {
-    "title": "STEPS: Selectie On-Policy Self-Distillation for Reasoning",
-    "authorsHtml": "Jiaxuan Wang, Xuan Ouyang, Zhiyu Chen, Yulan Hu, Zheng Pan, Xin Li, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
-    "venueHtml": "Preprint, Arxiv 2026.",
-    "year": 2026,
-    "selected": true,
-    "topics": [
-      "digital-agent"
-    ],
-    "badges": [
-      "Arxiv 2026"
-    ],
-    "media": {
-      "type": "image",
-      "src": "paper-logo/stepopd.jpg"
-    },
-    "links": [
-      {
-        "label": "Paper",
-        "href": "https://arxiv.org/pdf/2605.10194"
-      }
-    ],
-    "notesHtml": ["Collobrated with Alibaba, University of Wisconsin–Madison, Tsinghua University."]
   },
   {
     "title": "Roles with Rails: Contract-Preserving Role Evolution in Multi-Agent Structured Reasoning",
@@ -1389,14 +1413,14 @@ window.PUBLICATIONS = [
   {
     "title": "LawGPT: A Chinese Legal Knowledge-Enhanced Large Language Model",
     "authorsHtml": "Zhi Zhou, Kun-Yang Yu, Shi-Yu Tian, Xiao-Wen Yang, Jiang-Xin Shi, Peng-Xiao Song, Yi-Xuan Jin, <b>Lan-Zhe Guo<sup>✉</sup></b>, Yu-Feng Li<sup>✉</sup>.",
-    "venueHtml": "In: Proceedings of the 1st SCI-FM Workshop in ICLR 2025.",
+    "venueHtml": "In: Science China Information Science.",
     "year": 2025,
     "selected": true,
     "topics": [
       "digital-agent"
     ],
     "badges": [
-      "SCI-FM Workshop @ ICLR 2025"
+      "Science China Information Science"
     ],
     "media": {
       "type": "image",
@@ -1876,7 +1900,7 @@ window.PUBLICATIONS = [
     "authorsHtml": "<b>Lan-Zhe Guo</b>, Zhen-Yu Zhang, Yuan Jiang, Yu-Feng Li<sup>✉</sup>, Zhi-Hua Zhou.",
     "venueHtml": "In: Proceedings of the 37th International Conference on Machine Learning.",
     "year": 2020,
-    "selected": true,
+    "selected": false,
     "topics": [
       "wsl"
     ],
@@ -2191,14 +2215,13 @@ window.PUBLICATIONS = [
     "authorsHtml": "Yu-Feng Li*, <b>Lan-Zhe Guo*</b>, Zhi-Hua Zhou<sup>✉</sup>.",
     "venueHtml": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 43(1): 334-346, 2021.",
     "year": 2021,
-    "selected": true,
+    "selected": false,
     "topics": [
       "wsl"
     ],
     "badges": [
       "IEEE TPAMI 2021",
       "CCF-A",
-      "2024年度江苏省自然科学百篇优秀学术论文"
     ],
     "media": {
       "type": "image",
@@ -2210,9 +2233,7 @@ window.PUBLICATIONS = [
         "href": "https://ieeexplore.ieee.org/document/8735810"
       }
     ],
-    "notesHtml": [
-      "2024年度江苏省自然科学百篇优秀学术论文"
-    ]
+    "notesHtml": []
   },
   {
     "title": "Interactive Graph Construction for Graph-Based Semi-Supervised Learning",
@@ -2241,7 +2262,7 @@ window.PUBLICATIONS = [
   {
     "title": "Learning From Group Supervision: The Impact of Supervision Deficiency on Multi-Label Learning",
     "authorsHtml": "Miao Xu, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
-    "venueHtml": "<b>Science China Information Science</b>, 64(3): 1-13, 2021.",
+    "venueHtml": "Science China Information Science, 64(3): 1-13, 2021.",
     "year": 2021,
     "selected": false,
     "topics": [

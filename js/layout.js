@@ -13,10 +13,10 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=3957bb97', globalKey: 'PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=3957bb97', globalKey: 'PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=3957bb97', globalKey: 'PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=3957bb97', globalKey: 'PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=23f2a809', globalKey: 'PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=23f2a809', globalKey: 'PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=23f2a809', globalKey: 'PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=23f2a809', globalKey: 'PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=2a1cf838', globalKey: 'LAB_TEAM' },
@@ -256,23 +256,7 @@
     var primaryHref = (sortedLinks[0] && sortedLinks[0].href) ? window.resolveGroupAsset(sortedLinks[0].href) : '#';
     var venueLabel = (pub.badges && pub.badges[0]) ? pub.badges[0] : String(pub.year);
 
-    var awardBadges = (pub.badges || []).slice(1).filter(function (b) {
-      var low = b.trim().toLowerCase();
-      return low.indexOf('ccf-') === -1 && low.indexOf('caai-') === -1 && low !== 'oral';
-    });
-
-    var starSvg = '<svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>';
-
-    var awardsHtml = awardBadges.length
-      ? '<div class="pub-awards">' + awardBadges.map(function (a) {
-          return '<span class="award-pill">' + starSvg + a + '</span>';
-        }).join('') + '</div>'
-      : '';
-
     var notesHtml = (pub.notesHtml || []).map(function (n) {
-      if (n.indexOf('百篇优秀') !== -1 && awardBadges.some(function (b) { return b.indexOf('百篇') !== -1; })) {
-        return '';
-      }
       var clean = n.replace(/<\/?b>/gi, '').replace(/<\/?span[^>]*>/gi, '');
       return '<p class="pub-note">' + clean + '</p>';
     }).join('');
@@ -289,7 +273,6 @@
         '<div class="pub-info">' +
           '<p class="pub-authors">' + (pub.authorsHtml || '') + '</p>' +
           '<p class="pub-venue">' + venueLabel.replace(/^arxiv/i, 'arXiv') + '</p>' +
-          awardsHtml +
           notesHtml +
           '<div class="pub-links">' + linksHtml + '</div>' +
         '</div>' +
@@ -506,18 +489,11 @@
     });
 
     var pubsEl = document.getElementById('home-selected-pubs');
-    var pubs = (window.PUBLICATIONS || []).filter(function (p) { return p.selected; });
-    if (pubsEl && pubs.length) {
-      var years = Array.from(new Set(pubs.map(function (p) { return p.year; }))).sort(function (a, b) { return b - a; });
-      pubsEl.innerHTML = years.map(function (yr) {
-        var items = pubs.filter(function (p) { return p.year === yr; });
-        return (
-          '<div>' +
-            '<div class="pub-year-header"><h2>' + yr + '</h2><div class="pub-year-rule"></div></div>' +
-            '<ul class="pub-list">' + items.map(window.renderLabPubCard).join('') + '</ul>' +
-          '</div>'
-        );
-      }).join('');
+    if (pubsEl) {
+      pubsEl.innerHTML = (window.PUBLICATIONS || [])
+        .filter(function (p) { return p.selected; })
+        .sort(function (a, b) { return b.year - a.year; })
+        .map(window.renderLabPubCard).join('');
       var stopVideos = initPublicationVideos(pubsEl);
       if (stopVideos) cleanups.push(stopVideos);
     }
