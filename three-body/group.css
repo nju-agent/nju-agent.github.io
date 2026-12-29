@@ -90,7 +90,7 @@
   background:var(--bg-page) left top / max(100%,1812px) 100% no-repeat;
 }
 .dawn::before { background-image:var(--orbit-blue) }
-.dawn::after { background-image:var(--orbit-red) }
+.dawn.warm-sky::after { background-image:var(--orbit-red) }
 :root[data-sky=night] .dawn::before,:root[data-sky=night] .dawn::after { image-rendering:pixelated }
 .dawn::after,.site-header::before { opacity:0 }
 :root[data-era=chaotic] .dawn::after,:root[data-era=chaotic] .site-header::before { opacity:1 }
@@ -146,6 +146,7 @@
 :root[data-sky=night][data-era=chaotic] .red-coast { color:#200e1b }
 :root[data-sky=night] .coast-ray { opacity:.82 }
 .scene img { object-position:center }
+.scene img:not([src]) { visibility:hidden }
 .sky-plot {
   position:relative; min-width:0; height:clamp(225px,28vw,340px);
   margin-bottom:60px; touch-action:pan-y;

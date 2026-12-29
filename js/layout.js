@@ -13,10 +13,10 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=34abfc4f', globalKey: 'PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=34abfc4f', globalKey: 'PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=34abfc4f', globalKey: 'PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=34abfc4f', globalKey: 'PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=2a1cf838', globalKey: 'LAB_TEAM' },
@@ -269,11 +269,12 @@
       var poster = media.previewPoster || window.resolveGroupAsset(media.poster);
       return '<button class="pub-thumb pub-preview" type="button">' +
         '<video muted loop playsinline preload="none" aria-hidden="true"' +
-        (poster ? ' poster="' + poster + '"' : '') + ' src="' + preview + '"></video>' +
+        (poster ? ' data-poster="' + poster + '"' : '') + ' data-src="' + preview + '"></video>' +
         '<span aria-hidden="true"></span></button>';
     }
     if (src) {
-      return '<img class="pub-thumb" src="' + window.resolveGroupAsset(src) + '" loading="lazy" decoding="async" alt="">';
+      return '<img class="pub-thumb" data-src="' + window.resolveGroupAsset(src) +
+        '" sizes="(max-width: 660px) clamp(84px, 24vw, 124px), clamp(144px, 21vw, 226px)" decoding="async" alt="">';
     }
     var label = pub.title.split(':')[0];
     if (label.length > 24) label = pub.year;
@@ -316,44 +317,6 @@
   // ---------------------------------------------------------------------------
   // Page-Specific Initializers (each returns an optional cleanup function)
   // ---------------------------------------------------------------------------
-  function initPublicationVideos(root) {
-    var videos = root.querySelectorAll('.pub-preview video');
-    if (!videos.length) return null;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var v = entry.target;
-        if (!entry.isIntersecting) v.pause();
-        else if (v.dataset.paused !== 'true' && !reduced.matches) play(v);
-      });
-    }) : null;
-
-    function play(video) {
-      video.muted = true;
-      // A browser can block autoplay. The preview stays a working play button.
-      video.play().catch(function () {});
-    }
-    videos.forEach(function (v) {
-      var button = v.parentElement;
-      var name = button.closest('.pub-card').querySelector('.pub-title-link').textContent.split(':')[0];
-      function update() {
-        button.classList.toggle('is-playing', !v.paused);
-        button.setAttribute('aria-label', (v.paused ? 'Play ' : 'Pause ') + name + ' demo');
-      }
-      v.addEventListener('play', update);
-      v.addEventListener('pause', update);
-      button.addEventListener('click', function () {
-        v.dataset.paused = String(!v.paused);
-        if (v.paused) play(v);
-        else v.pause();
-      });
-      update();
-      if (observer) observer.observe(v);
-      else if (!reduced.matches) play(v);
-    });
-    return function () { if (observer) observer.disconnect(); };
-  }
-
   function initNewsScroll() {
     var list = document.getElementById('news-list');
     var track = document.querySelector('.news-track');
@@ -476,7 +439,7 @@
       style = document.createElement('link');
       style.id = 'dawn-css';
       style.rel = 'stylesheet';
-      style.href = window.resolveGroupAsset('three-body/group.css?v=25e5728b');
+      style.href = window.resolveGroupAsset('three-body/group.css?v=51b6f74d');
       document.head.appendChild(style);
     }
     style.disabled = false;
@@ -484,7 +447,7 @@
     ensureDataScript({ data: window.resolveGroupAsset('three-body/physics.js?v=dde55cb0'), globalKey: 'ThreeBody' })
       .then(function () {
         if (active && !window.ThreeBody.mount) {
-          return ensureDataScript({ data: window.resolveGroupAsset('three-body/observatory.js?v=60a92d99') });
+          return ensureDataScript({ data: window.resolveGroupAsset('three-body/observatory.js?v=f4e36183') });
         }
       })
       .then(function () {
@@ -514,8 +477,38 @@
       var tabs = deck.querySelectorAll('[data-world]');
       var world = 'digital';
       var current = {digital: 0, embodied: 0};
+      // Keep sizes in sync with the desktop preload in responsive-images.mjs.
+      var sizes = '(max-width: 1000px) min(90vw, 700px), min(44vw, 525px)';
+      var coverObserver, nextCover, nextTimer;
+      function coverUrl(project) {
+        return 'covers/trisolar/' + project.cover + '.webp';
+      }
 
-      function showProject(offset) {
+      function cancelPending() {
+        if (coverObserver) coverObserver.disconnect();
+        clearTimeout(nextTimer);
+      }
+      cleanups.push(cancelPending);
+
+      function loadCover(img, project, next) {
+        if (!img.isConnected) return;
+        img.fetchPriority = 'high';
+        img.addEventListener('load', function () {
+          if (!img.isConnected || navigator.connection?.saveData ||
+              navigator.connection?.effectiveType?.includes('2g')) return;
+          // Warm just one slide, after the current image has arrived.
+          nextTimer = setTimeout(function () {
+            if (!img.isConnected || document.hidden) return;
+            nextCover = new Image();
+            nextCover.fetchPriority = 'low';
+            window.PublicationMedia.loadImage(nextCover, coverUrl(next), sizes);
+          }, 1000);
+        }, { once: true });
+        window.PublicationMedia.loadImage(img, coverUrl(project), sizes);
+      }
+
+      function showProject(offset, initial) {
+        cancelPending();
         var choices = HERO_SLIDES.filter(function (s) { return s.world === world; });
         current[world] = (current[world] + offset + choices.length) % choices.length;
         var project = choices[current[world]];
@@ -523,13 +516,25 @@
           tab.setAttribute('aria-pressed', String(tab.dataset.world === world));
         });
         deck.querySelector('.deck-count').textContent = (current[world] + 1) + ' / ' + choices.length;
-        var src = 'covers/trisolar/' + project.cover + '.webp';
         var open = '<a target="_blank" rel="noopener" href="' + project.href + '">';
-        var media = open + '<img alt="' + project.name + '" src="' + src + '" fetchpriority="high"></a>';
+        var media = open + '<img alt="' + project.name + '" width="1248" height="624" decoding="async"></a>';
         slides.innerHTML = '<div class="scene">' + media + '</div>' +
           '<div class="scene-caption"><h2>' + open + project.name +
             ' <span aria-hidden="true">↗</span></a></h2><span>' + project.venue + '</span></div>' +
           '<p>' + project.question + '</p>';
+        var img = slides.querySelector('img');
+        var next = choices[(current[world] + 1) % choices.length];
+        if (initial && matchMedia('(max-width: 1000px)').matches && 'IntersectionObserver' in window) {
+          coverObserver = new IntersectionObserver(function (entries, observer) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) {
+              observer.disconnect();
+              loadCover(img, project, next);
+            }
+          }, { rootMargin: '240px 0px' });
+          coverObserver.observe(img);
+        } else {
+          loadCover(img, project, next);
+        }
       }
 
       tabs.forEach(function (tab) {
@@ -552,7 +557,7 @@
         if (Math.abs(dx) > Math.max(48, Math.abs(dy))) showProject(dx > 0 ? -1 : 1);
         start = null;
       }, {passive:true});
-      showProject(0);
+      showProject(0, true);
     }
 
     var stopNews = initNewsScroll();
@@ -568,8 +573,7 @@
         .filter(function (p) { return p.selected; })
         .sort(function (a, b) { return b.year - a.year; })
         .map(window.renderLabPubCard).join('');
-      var stopVideos = initPublicationVideos(pubsEl);
-      if (stopVideos) cleanups.push(stopVideos);
+      cleanups.push(window.PublicationMedia.observe(pubsEl));
     }
 
     return function () {
@@ -595,7 +599,7 @@
         '</section>'
       );
     }).join('');
-    return initPublicationVideos(container);
+    return window.PublicationMedia.observe(container);
   }
 
   function initProjectsPage() {
@@ -1045,7 +1049,10 @@
       showProgressDelayed();
     }
 
-    Promise.all([fetchPageData(route), ensureDataScript(route.cfg)])
+    // A visit starting on Team, Gallery, etc. has no publication renderer yet.
+    var mediaReady = route.cfg.globalKey === 'PUBLICATIONS' &&
+      ensureDataScript({ data: 'js/publication-media.js?v=6adf4981', globalKey: 'PublicationMedia' });
+    Promise.all([fetchPageData(route), ensureDataScript(route.cfg), mediaReady])
       .then(function (results) {
         if (token !== navSeq) return;
         finishProgress();

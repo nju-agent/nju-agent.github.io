@@ -143,6 +143,25 @@
     const tip = one('#star-data');
     const eraButtons = document.querySelectorAll('.orbit-controls [data-era]');
     const logo = one('.orbit-logo');
+    // Keep the second layer for the crossfade, but fetch it only after the first
+    // scene has loaded, or immediately if the visitor intends to switch eras.
+    const landscape = plot.closest('.dawn');
+    const prepareWarmSky = () => landscape.classList.add('warm-sky');
+    let warmTimer, warmIdle;
+    function scheduleWarmSky() {
+      if (navigator.connection?.saveData || navigator.connection?.effectiveType?.includes('2g')) return;
+      warmTimer = setTimeout(() => {
+        if (window.requestIdleCallback) warmIdle = requestIdleCallback(prepareWarmSky);
+        else prepareWarmSky();
+      }, 2200);
+    }
+    if (document.readyState === 'complete') scheduleWarmSky();
+    else listen(window, 'load', scheduleWarmSky);
+    for (const control of [logo, one('.orbit-controls [data-era=chaotic]')]) {
+      if (!control) continue;
+      listen(control, 'pointerenter', prepareWarmSky);
+      listen(control, 'focus', prepareWarmSky);
+    }
     // The team site's persistent header owns its switch across route changes.
     const managed = document.body.hasAttribute('data-orbit-managed');
     const theme = managed ? null : one('.sky-toggle');
@@ -168,6 +187,7 @@
     }
     function reset(mode) {
       era = mode;
+      if (era === 'chaotic') prepareWarmSky();
       // Small displacement from the equal-mass figure eight, or a spinning,
       // strongly perturbed initial state with more frequent close encounters.
       system = era === 'stable' ? new System(.320,.534,0,.008) : new System(.345,.5,.1,.09);
@@ -361,6 +381,8 @@
     // The group router may swap out <main> without unloading this document.
     return function unmount() {
       controller.abort();
+      clearTimeout(warmTimer);
+      if (warmIdle != null) cancelIdleCallback(warmIdle);
       sizing.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(anim);

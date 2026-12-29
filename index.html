@@ -6,11 +6,26 @@
   <meta name="theme-color" content="#f3f7fb">
   <title>Building Agent in Digital &amp; Physical World</title>
   <meta name="description" content="Building Agent in Digital &amp; Physical World — School of Intelligence Science and Technology, Nanjing University (Suzhou Campus).">
-  <script>try{if(localStorage.getItem("nju-agent-sky")==="night")document.documentElement.dataset.sky="night"}catch(_){}</script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      try { if (localStorage.getItem('nju-agent-sky') === 'night') root.dataset.sky = 'night'; } catch (_) {}
+      const mobile = matchMedia('(max-width: 760px)').matches;
+      const sky = document.createElement('link');
+      sky.rel = 'preload';
+      sky.as = 'image';
+      sky.fetchPriority = 'high';
+      sky.href = root.dataset.sky === 'night'
+        ? (mobile ? 'three-body/mist-night-mobile.webp?v=225f2950' : 'three-body/mist-night.webp?v=9b61cf84')
+        : (mobile ? 'three-body/mist-mobile.webp?v=18bead43' : 'three-body/mist.webp?v=8807bf27');
+      document.head.appendChild(sky);
+    })();
+  </script>
   <link rel="stylesheet" href="css/site.css?v=ac54a5e0">
-  <link rel="stylesheet" href="three-body/group.css?v=25e5728b" id="dawn-css">
+  <link rel="stylesheet" href="three-body/group.css?v=51b6f74d" id="dawn-css">
   <script defer src="three-body/physics.js?v=dde55cb0"></script>
-  <script defer src="three-body/observatory.js?v=60a92d99"></script>
+  <script defer src="three-body/observatory.js?v=f4e36183"></script>
+  <link id="deck-preload" rel="preload" as="image" media="(min-width: 1001px)" imagesrcset="covers/trisolar/thumbs/chinatravel-d80444271f61-480.webp 480w, covers/trisolar/thumbs/chinatravel-d80444271f61-800.webp 800w, covers/trisolar/chinatravel.webp?v=d80444271f61 1248w" imagesizes="(max-width: 1000px) min(90vw, 700px), min(44vw, 525px)" fetchpriority="high">
 </head>
 <body data-page="home" data-orbit-managed>
   <header id="site-header"></header>
@@ -211,7 +226,8 @@
     </section>
   </main>
   <footer id="site-footer"></footer>
-  <script src="data/publications.js?v=34abfc4f" defer></script>
-  <script src="js/layout.js?v=398fe354" defer></script>
+  <script src="js/publication-media.js?v=6adf4981" defer></script>
+  <script src="data/publications.js?v=30fed987" defer></script>
+  <script src="js/layout.js?v=504ad196" defer></script>
 </body>
 </html>
