@@ -3,64 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f7fb">
   <title>Building Agent in Digital &amp; Physical World</title>
   <meta name="description" content="Building Agent in Digital &amp; Physical World — School of Intelligence Science and Technology, Nanjing University (Suzhou Campus).">
-  <link rel="stylesheet" href="css/site.css?v=b0e48f4d">
+  <script>try{if(localStorage.getItem("nju-agent-sky")==="night")document.documentElement.dataset.sky="night"}catch(_){}</script>
+  <link rel="stylesheet" href="css/site.css?v=ac54a5e0">
+  <link rel="stylesheet" href="three-body/group.css?v=25e5728b" id="dawn-css">
+  <script defer src="three-body/physics.js?v=dde55cb0"></script>
+  <script defer src="three-body/observatory.js?v=60a92d99"></script>
 </head>
-<body data-page="home">
+<body data-page="home" data-orbit-managed>
   <header id="site-header"></header>
   <main>
-    <section class="container home-lead" aria-labelledby="vision">
+    <section class="container home-lead dawn" aria-labelledby="vision">
       <div class="mission">
-        <h1 id="vision">Building <span class="accent">Agent</span> in Digital &amp; <span class="keep-together">Physical World</span></h1>
+        <div class="mission-kicker">Research</div>
+        <h1 id="vision">Building <span class="accent">Agent</span> in <span class="worlds">Digital &amp; <span class="keep-together">Physical World</span></span></h1>
         <p>The long-term research goal of our team is to <strong>build AI Agents in both Digital and Physical worlds</strong>, with applications such as <strong>Robotics, Games, Science, Industry, Medicine, Finance, etc</strong>.</p>
-        <a class="home-link" href="team.html">Meet the team <span aria-hidden="true">→</span></a>
-      </div>
-
-      <div id="hero-deck" role="region" aria-label="Featured research">
-        <div class="deck-bar">
-          <div role="group" aria-label="Agent category" class="deck-settings">
-            <button type="button" data-world="digital" aria-pressed="true">Digital Agent</button>
-            <button type="button" data-world="embodied" aria-pressed="false">Embodied Agent</button>
-          </div>
-          <div class="deck-controls">
-            <span class="deck-count" aria-hidden="true"></span>
-            <button type="button" id="deck-prev" aria-label="Previous project">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <div class="mission-actions">
+          <a class="home-link" href="team.html">Meet the team <span aria-hidden="true">→</span></a>
+          <div class="orbit-controls" role="group" aria-label="Three-body simulation">
+            <button class="orbit-button" type="button" data-era="stable" aria-pressed="true" title="Stable Era" lang="zh">恒纪元</button>
+            <button class="orbit-button" type="button" data-era="chaotic" aria-pressed="false" title="Chaotic Era" lang="zh">乱纪元</button>
+            <button type="button" class="orbit-button orbit-play" aria-label="Pause motion" title="暂停">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-width="2.5"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
             </button>
-            <button type="button" id="deck-next" aria-label="Next project">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            <button type="button" class="orbit-button orbit-reset" aria-label="Restart simulation" title="重新开始">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></svg>
             </button>
           </div>
         </div>
-        <div id="deck-slides" aria-live="polite" aria-atomic="true"></div>
+      </div>
+
+      <!-- Red Coast tracks the first star in the live simulation. -->
+      <div class="coast-horizon" aria-hidden="true">
+        <svg class="red-coast" viewBox="0 0 240 120" focusable="false" fill="none">
+          <defs>
+            <linearGradient id="coast-ground" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="76" y2="117">
+              <stop stop-color="currentColor"/><stop offset=".29" stop-color="currentColor" stop-opacity=".85"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="coast-fog">
+              <stop stop-color="white" stop-opacity="0"/><stop offset=".29" stop-color="white"/>
+              <stop offset=".74" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="coast-fade"><rect width="240" height="120" fill="url(#coast-fog)"/></mask>
+            <path id="coast-pine" d="M0 0l-3 9 2-1-3 7 2-1-3 6h10l-3-6 2 1-3-7 2 1Z" fill="currentColor"/>
+          </defs>
+          <!-- The ridge dissolves into the atmosphere below the station. -->
+          <g mask="url(#coast-fade)" fill="url(#coast-ground)">
+            <path opacity=".5" d="M0 90 27 88 35 84 46 85 53 80 63 82 74 78 87 84 174 84 191 80 199 82 215 84 225 90 240 89V120H0Z"/>
+            <path d="M0 98 24 93 41 94 52 90 65 91 79 85 98 82 112 77 148 78 163 82 178 82 193 88 211 89 240 102V120H0Z"/>
+          </g>
+          <g>
+            <use href="#coast-pine" transform="translate(66 80) scale(.6)"/>
+            <use href="#coast-pine" transform="translate(72 73) scale(.9)"/>
+            <use href="#coast-pine" transform="translate(78 77) scale(.63)"/>
+            <use href="#coast-pine" transform="translate(83 69) scale(.91)"/>
+            <use href="#coast-pine" transform="translate(154 73) scale(.54)"/>
+            <use href="#coast-pine" transform="translate(169 65) scale(1.03)"/>
+            <use href="#coast-pine" transform="translate(176 70) scale(.86)"/>
+            <use href="#coast-pine" transform="translate(183 76) scale(.54)"/>
+            <use href="#coast-pine" transform="translate(188 72) scale(.91)"/>
+            <use href="#coast-pine" transform="translate(194 81) scale(.55)"/>
+          </g>
+          <path d="M84 84V74H94V70H106V73H116V70H143V75H160V83Z" fill="currentColor"/>
+          <path d="M88 78h14m17-3h21m5 4h14" stroke="#ffb244" stroke-dasharray="2.5 2" stroke-width="2"/>
+          <path d="M110 73 125 48 141 73M113 67h23m-20-6 17 9m0-9-17 9M125 49v21" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M156 75 161 41 166 82M161 48V33m-5 17h10m-8 7h7l-8 7 8 7" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="161" cy="33" r="6" fill="url(#coast-light)"/>
+          <g class="coast-pivot" transform="translate(125 49)"></g>
+        </svg>
+      </div>
+
+      <div class="sky-plot" role="group" aria-label="Three gravitating stars in normalized units">
+        <canvas aria-hidden="true"></canvas>
+        <button class="star-point" type="button" aria-label="Star A" aria-describedby="star-data"></button>
+        <button class="star-point" type="button" aria-label="Star B" aria-describedby="star-data"></button>
+        <button class="star-point" type="button" aria-label="Star C" aria-describedby="star-data"></button>
+        <div id="star-data" role="tooltip" hidden></div>
       </div>
     </section>
 
     <section id="research" class="lab-band">
       <div class="container">
-        <h2 class="lab-heading">Research Areas</h2>
-        <div class="area-grid">
-          <div class="area">
-            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4H8"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/><path d="M1 13h2M21 13h2"/></svg></div>
-            <h3>AI Agents</h3>
-            <p>Building agents that reason, plan, and act in digital and physical worlds, focusing on <span class="accent-text">Robotics</span> and <span class="accent-text">Games</span>.</p>
+        <div class="topics">
+          <h2 class="lab-heading">Research Areas</h2>
+          <div class="area-grid">
+            <div class="area">
+              <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4H8"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/><path d="M1 13h2M21 13h2"/></svg></div>
+              <h3>AI Agents</h3>
+              <p>Building agents that reason, plan, and act in digital and physical worlds, focusing on <span class="accent-text">Robotics</span> and <span class="accent-text">Games</span>.</p>
+            </div>
+            <div class="area">
+              <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+              <h3>World Model</h3>
+              <p>Building world models that help agents <span class="accent-text">understand and predict how the world changes</span> for better planning.</p>
+            </div>
+            <div class="area">
+              <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg></div>
+              <h3>Tabular Foundation Model</h3>
+              <p>Building foundation models for <span class="accent-text">structured data</span> (Tabular, Time-Series), paired with LLMs to construct agents.</p>
+            </div>
+            <div class="area">
+              <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54Z"/></svg></div>
+              <h3>Neuro-Symbolic Learning</h3>
+              <p>Exploit symbolic methods such as <span class="accent-text">code, rules, formal verification</span> to improve agent reliability.</p>
+            </div>
           </div>
-          <div class="area">
-            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-            <h3>World Model</h3>
-            <p>Building world models that help agents <span class="accent-text">understand and predict how the world changes</span> for better planning.</p>
+        </div>
+        <div id="hero-deck" role="region" aria-label="Featured research">
+          <div class="deck-bar">
+            <div role="group" aria-label="Agent category" class="deck-settings">
+              <button type="button" data-world="digital" aria-pressed="true">Digital Agent</button>
+              <button type="button" data-world="embodied" aria-pressed="false">Embodied Agent</button>
+            </div>
+            <div class="deck-controls">
+              <span class="deck-count" aria-hidden="true"></span>
+              <button type="button" id="deck-prev" aria-label="Previous project">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+              </button>
+              <button type="button" id="deck-next" aria-label="Next project">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="area">
-            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg></div>
-            <h3>Tabular Foundation Model</h3>
-            <p>Building foundation models for <span class="accent-text">structured data</span> (Tabular, Time Series), paired with LLMs to construct agents.</p>
-          </div>
-          <div class="area">
-            <div aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54Z"/></svg></div>
-            <h3>Neuro-Symbolic Learning</h3>
-            <p>Building <span class="accent-text">executable and verifiable formal systems</span> for the physical world to improve agent reliability.</p>
-          </div>
+          <div id="deck-slides" aria-live="polite" aria-atomic="true"></div>
         </div>
       </div>
     </section>
@@ -143,6 +212,6 @@
   </main>
   <footer id="site-footer"></footer>
   <script src="data/publications.js?v=34abfc4f" defer></script>
-  <script src="js/layout.js?v=b463f114" defer></script>
+  <script src="js/layout.js?v=398fe354" defer></script>
 </body>
 </html>

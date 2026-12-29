@@ -1,0 +1,238 @@
+/* NJU-Agent homepage. The group router enables this sheet on Home only. */
+:root {
+  --serif:"Times New Roman",Times,"Songti SC",serif;
+  --orbit-blue:url(mist.webp?v=8807bf27);
+  --orbit-red:url(vermilion.webp?v=176f6513);
+  --header-blue:linear-gradient(90deg,#f3f7fb 13%,#eaf2f9 55%,#c9dced);
+  --header-red:linear-gradient(90deg,#fbf7f2 13%,#f9eee5 55%,#f2cebc);
+}
+:root:not([data-sky=night]) {
+  --bg-page:#f3f7fb;
+  --bg-off:#eaf1f8;
+  --primary-50:#e4eef8;
+  --primary-100:#d8e7f6;
+  --primary-300:#8cbbdc;
+  --primary-500:#3579b4;
+  --primary-600:#18588e;
+  --primary-700:#123e67;
+  --slate-200:#d3dfea;
+  --slate-500:#52697d;
+  --slate-600:#314e68;
+  --slate-800:#2b4056;
+  --slate-900:#112d48;
+}
+:root[data-era=chaotic]:not([data-sky=night]) {
+  --bg-page:#fbf7f2;
+  --bg-off:#f6ede6;
+  --primary-50:#fae9df;
+  --primary-100:#f5dcd1;
+  --primary-300:#d29380;
+  --primary-500:#b7553e;
+  --primary-600:#993628;
+  --primary-700:#7a2d22;
+  --slate-200:#e7d7cd;
+  --slate-500:#725e59;
+  --slate-600:#554143;
+  --slate-800:#403a3c;
+  --slate-900:#39252a;
+}
+:root[data-sky=night] {
+  --orbit-blue:url(mist-night.webp?v=9b61cf84);
+  --orbit-red:url(vermilion-night.webp?v=28864e4b);
+  --header-blue:linear-gradient(90deg,#09111f 25%,#122842);
+  --header-red:linear-gradient(90deg,#1e1118 25%,#42212a);
+}
+:root[data-sky=night][data-era=chaotic] {
+  --bg-page:#1e1118;
+  --bg-off:#2c1b22;
+  --bg-white:#311e25;
+  --primary-50:#49272b;
+  --primary-100:#583237;
+  --primary-200:#77434a;
+  --primary-300:#a9665a;
+  --primary-500:#e89e89;
+  --primary-600:#ffad8d;
+  --primary-700:#ffd1bb;
+  --slate-100:#40252d;
+  --slate-200:#513039;
+  --slate-400:#b18b86;
+  --slate-500:#d8b8b1;
+  --slate-600:#e2c6c1;
+  --slate-700:#e7ceca;
+  --slate-800:#edd6d1;
+  --slate-900:#fff6ee;
+}
+.site-header {
+  background:var(--header-blue);
+  isolation:isolate;
+}
+.site-header::before,.dawn::before,.dawn::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+.site-header::before { background:var(--header-red) }
+.header-inner { min-height:68px }
+.brand-logo,.footer-logo { mix-blend-mode:multiply }
+.brand-divider { background-color:var(--primary-300) }
+.header-nav [data-nav-id=join], .lab-join > a { border-radius:6px }
+.nav-link { color:var(--slate-800) }
+.site-nav .nav-link.is-active { text-decoration-thickness:1.5px }
+:focus-visible { outline:2px solid var(--primary-500); outline-offset:3px }
+
+/* The backdrop has 50% extra sky on its right to extend beyond the text column. */
+.dawn {
+  position:relative; isolation:isolate;
+  grid-template-columns:49% minmax(0,1fr); gap:0;
+  min-height:clamp(385px,37.75vw,456px);
+  padding-block:0;
+}
+.dawn::before,.dawn::after {
+  right:min(0px,calc(50% - 50vw));
+  background:var(--bg-page) left top / max(100%,1812px) 100% no-repeat;
+}
+.dawn::before { background-image:var(--orbit-blue) }
+.dawn::after { background-image:var(--orbit-red) }
+:root[data-sky=night] .dawn::before,:root[data-sky=night] .dawn::after { image-rendering:pixelated }
+.dawn::after,.site-header::before { opacity:0 }
+:root[data-era=chaotic] .dawn::after,:root[data-era=chaotic] .site-header::before { opacity:1 }
+@media (max-width:1208px) {
+  .dawn::before,.dawn::after { background-size:150% 100% }
+}
+.mission { padding-block:42px 50px; z-index:1 }
+.mission-kicker {
+  color:var(--primary-600); display:flex; align-items:center; gap:10px;
+  font-size:12px; line-height:1.4; font-weight:650; letter-spacing:.17em; text-transform:uppercase;
+}
+.mission-kicker::before { content:""; width:26px; height:1.5px; background:currentColor }
+.mission h1 {
+  font:600 clamp(34px,4.5vw,56px)/1.04 var(--serif);
+  letter-spacing:-.047em; margin:17px 0 18px;
+}
+.mission .worlds { display:block }
+.mission p { max-width:95%; margin:0; font-size:clamp(15px,1.44vw,17px); line-height:1.58 }
+.mission p strong { color:var(--slate-900); font-weight:500 }
+.mission-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 22px; margin-top:21px }
+.mission .home-link { display:inline-flex; align-items:center; min-height:38px }
+.orbit-controls { display:flex; align-items:center; gap:3px }
+.orbit-button,.star-point {
+  display:inline-flex; align-items:center; justify-content:center; appearance:none;
+  border:0; background:none; padding:0; min-width:36px; height:38px;
+  color:var(--slate-600); border-radius:6px; touch-action:manipulation;
+}
+.orbit-button[data-era] { font-size:14px; font-weight:500; padding-inline:10px; gap:7px }
+.orbit-button[data-era]::before {
+  content:""; width:7px; height:7px; flex:none; border-radius:50%; background:#19639f;
+}
+.orbit-button[data-era=chaotic]::before { background:#db6536 }
+:root[data-sky=night] .orbit-button[data-era=stable]::before { background:#82baff }
+:root[data-sky=night] .orbit-button[data-era=chaotic]::before { background:#ff9064 }
+.orbit-button:is(:hover,:focus-visible,[aria-pressed=true]) {
+  background:var(--primary-50); color:var(--primary-700);
+}
+.orbit-button[aria-pressed=true] { font-weight:650 }
+.orbit-play:not([data-paused]) svg:last-child,.orbit-play[data-paused] svg:first-child { display:none }
+/* Place the antenna at the limb of the Earth. Its beam extends out of the SVG
+   behind the moving stars, with no extra hit target over the simulation. */
+.coast-horizon { position:absolute; inset:0; overflow:clip; pointer-events:none }
+.red-coast {
+  --base-width:clamp(176px,20vw,246px);
+  --dish-light:#e1f3ff; --dish-mid:#628bb2;
+  color:#102948;
+  position:absolute; right:0;
+  bottom:calc(11% - var(--base-width) * .18);
+  width:var(--base-width); height:auto; overflow:visible; pointer-events:none;
+}
+:root[data-sky=night] .red-coast { color:#071628; --dish-mid:#7499c9 }
+:root[data-era=chaotic] .red-coast { color:#381c27; --dish-mid:#bf745c; --dish-light:#ffe1bd }
+:root[data-sky=night][data-era=chaotic] .red-coast { color:#200e1b }
+:root[data-sky=night] .coast-ray { opacity:.82 }
+.scene img { object-position:center }
+.sky-plot {
+  position:relative; min-width:0; height:clamp(225px,28vw,340px);
+  margin-bottom:60px; touch-action:pan-y;
+}
+.sky-plot canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.star-point {
+  position:absolute; left:0; top:0; width:40px; height:40px;
+  border-radius:50%; cursor:crosshair; -webkit-tap-highlight-color:transparent;
+}
+.star-point:focus-visible { outline:2px solid #fff; outline-offset:2px }
+#star-data {
+  position:absolute; z-index:2; pointer-events:none; width:184px; border-radius:6px;
+  background:var(--bg-page); color:var(--slate-800); border:1px solid var(--slate-200);
+  box-shadow:0 6px 24px #0c204314;
+  padding:9px 12px; font:12px/1.55 var(--font-mono); white-space:pre;
+}
+
+/* Topics and the existing project carousel share one section on wide screens. */
+.lab-heading { font:600 clamp(27px,2.6vw,34px)/1.2 var(--serif); letter-spacing:-.035em }
+#research {
+  padding-block:26px 46px;
+  background:linear-gradient(var(--bg-page),transparent 64px),
+             radial-gradient(ellipse 80% 230px at 94% 0%,var(--bg-off),transparent),var(--bg-page);
+}
+#research .container {
+  display:grid; grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);
+  gap:clamp(36px,4.6vw,72px); align-items:start;
+}
+.topics .lab-heading { min-height:45px; border-bottom:1px solid var(--slate-200) }
+.area-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 28px; margin-top:25px }
+.area svg { width:26px; height:26px }
+.area h3 { font-size:clamp(16px,1.42vw,18px); margin:10px 0 7px }
+.area p { font-size:15px; line-height:1.57 }
+.scene { border-radius:8px }
+.scene-caption h2 { font:600 24px/1.18 var(--serif); letter-spacing:-.024em }
+#deck-slides p { font-size:15px }
+.news-block { padding-block:32px 24px; border-top:1px solid var(--slate-200) }
+.lab-papers .pub-title-link { font:600 21px/1.24 var(--serif); letter-spacing:-.012em }
+.lab-papers .pub-title-link:not([href]) { pointer-events:none }
+.lab-join,.lab-band { padding-block:48px }
+@media (max-width:1000px) {
+  #research .container { grid-template-columns:1fr; gap:30px }
+  .area-grid { gap:24px 38px }
+  #hero-deck { width:100%; max-width:700px; margin:auto }
+  .mission-actions { gap:4px 10px }
+  .mission .home-link { font-size:14px }
+  .orbit-button[data-era] { font-size:13px; padding-inline:8px }
+  .mission { padding-block:32px 38px }
+}
+@media (max-width:760px) {
+  :root { --orbit-blue:url(mist-mobile.webp?v=18bead43); --orbit-red:url(vermilion-mobile.webp?v=7c23bf87) }
+  :root[data-sky=night] { --orbit-blue:url(mist-night-mobile.webp?v=225f2950); --orbit-red:url(vermilion-night-mobile.webp?v=8db4af8d) }
+  .dawn { max-width:100%; grid-template-columns:minmax(0,1fr); min-height:0; --sky-height:clamp(239px,67vw,408px) }
+  .dawn::before,.dawn::after {
+    top:auto; width:100%; height:var(--sky-height);
+    background-size:100% 100%;
+  }
+  .mission { padding:27px 0 0 }
+  .mission h1 { font-size:clamp(27px,8.35vw,49px); margin:11px 0 13px }
+  .mission p { max-width:100%; font-size:15px }
+  .mission-actions { margin-top:12px; gap:2px 8px; justify-content:space-between }
+  .red-coast {
+    --base-width:clamp(126px,36vw,211px);
+    bottom:calc(var(--sky-height) * .146 - var(--base-width) * .18);
+  }
+  .orbit-controls { gap:0 }
+  .sky-plot { --stacked:1; height:calc(var(--sky-height) * .64); margin:calc(var(--sky-height) * .10) 0 calc(var(--sky-height) * .26) }
+  #research { padding-block:22px 30px }
+  .area-grid { gap:21px; margin-top:21px }
+  .area h3 { font-size:17px }
+  .area p { font-size:14.5px }
+  .lab-papers .pub-title-link { font-size:18px }
+  .lab-join,.lab-band { padding-block:36px }
+}
+@media (max-width:560px) {
+  .area-grid { grid-template-columns:1fr }
+  .area h3 { margin-top:0 }
+  .area svg { width:23px; height:23px }
+}
+@media (max-width:385px) {
+  .mission-actions { flex-direction:column; align-items:start }
+  .mission .home-link { min-height:32px }
+}
+@media (pointer:coarse) {
+  .orbit-button { min-height:44px; min-width:44px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Only the era backgrounds fade. Keep text legible when switching day/night. */
+  .site-header::before,.dawn::after { transition:opacity .65s ease }
+}

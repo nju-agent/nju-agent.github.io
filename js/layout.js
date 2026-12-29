@@ -110,11 +110,25 @@
         '<nav class="header-nav" aria-label="Primary">' +
           '<ul class="site-nav" id="primary-nav">' + linksHtml + '</ul>' +
           joinLink +
+          '<button class="sky-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="深空模式">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><path d="M18 3v5m-2.5-2.5h5"/></svg>' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+          '</button>' +
           '<button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-nav" aria-expanded="false">' +
             '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
           '</button>' +
         '</nav>' +
       '</div>';
+
+    // The header survives navigation even when the simulation is unmounted.
+    var sky = header.querySelector('.sky-toggle');
+    var root = document.documentElement;
+    sky.addEventListener('click', function () {
+      root.dataset.sky = root.dataset.sky === 'night' ? 'day' : 'night';
+      try { localStorage.setItem('nju-agent-sky', root.dataset.sky); } catch (_) {}
+      syncSky();
+      window.dispatchEvent(new Event('skychange'));
+    });
 
     var toggle = document.getElementById('nav-toggle');
     var nav = document.getElementById('primary-nav');
@@ -142,6 +156,21 @@
     window.addEventListener('resize', function () {
       if (nav.classList.contains('is-open') && !toggle.offsetWidth) setOpen(false);
     });
+  }
+
+  function syncSky() {
+    var night = document.documentElement.dataset.sky === 'night';
+    var sky = document.querySelector('.sky-toggle');
+    sky.setAttribute('aria-pressed', String(night));
+    sky.title = night ? '浅色模式' : '深空模式';
+    var color = document.querySelector('meta[name="theme-color"]');
+    if (!color) {
+      color = document.createElement('meta');
+      color.name = 'theme-color';
+      document.head.appendChild(color);
+    }
+    // On Home, the simulation also adjusts this color for the chaotic era.
+    color.content = night ? '#09111f' : document.body.dataset.page === 'home' ? '#f3f7fb' : '#ffffff';
   }
 
   function setActiveNav(activePage) {
@@ -252,8 +281,12 @@
   }
 
   window.renderLabPubCard = function (pub) {
-    var sortedLinks = sortPubLinks(pub.links);
-    var primaryHref = (sortedLinks[0] && sortedLinks[0].href) ? window.resolveGroupAsset(sortedLinks[0].href) : '#';
+    var sortedLinks = sortPubLinks(pub.links).filter(function (link) {
+      return link.href && link.href.trim() && link.href.trim() !== '#';
+    });
+    var title = sortedLinks.length
+      ? '<a class="pub-title-link" href="' + window.resolveGroupAsset(sortedLinks[0].href) + '" target="_blank" rel="noopener">' + pub.title + '</a>'
+      : '<span class="pub-title-link">' + pub.title + '</span>';
     var venueLabel = (pub.badges && pub.badges[0]) ? pub.badges[0] : String(pub.year);
 
     var notesHtml = (pub.notesHtml || []).map(function (n) {
@@ -269,12 +302,12 @@
     return (
       '<li class="pub-card">' +
         publicationThumbnail(pub) +
-        '<a class="pub-title-link" href="' + primaryHref + '" target="_blank" rel="noopener">' + pub.title + '</a>' +
+        title +
         '<div class="pub-info">' +
           '<p class="pub-authors">' + (pub.authorsHtml || '') + '</p>' +
           '<p class="pub-venue">' + venueLabel.replace(/^arxiv/i, 'arXiv') + '</p>' +
           notesHtml +
-          '<div class="pub-links">' + linksHtml + '</div>' +
+          (linksHtml ? '<div class="pub-links">' + linksHtml + '</div>' : '') +
         '</div>' +
       '</li>'
     );
@@ -432,8 +465,49 @@
     }
   ];
 
+  // The router swaps only <main>. A visit that started on another page also
+  // needs the homepage's stylesheet and simulation scripts.
+  function initHomeOrbit() {
+    var active = true;
+    var unmount;
+    document.body.setAttribute('data-orbit-managed', '');
+    var style = document.getElementById('dawn-css');
+    if (!style) {
+      style = document.createElement('link');
+      style.id = 'dawn-css';
+      style.rel = 'stylesheet';
+      style.href = window.resolveGroupAsset('three-body/group.css?v=25e5728b');
+      document.head.appendChild(style);
+    }
+    style.disabled = false;
+
+    ensureDataScript({ data: window.resolveGroupAsset('three-body/physics.js?v=dde55cb0'), globalKey: 'ThreeBody' })
+      .then(function () {
+        if (active && !window.ThreeBody.mount) {
+          return ensureDataScript({ data: window.resolveGroupAsset('three-body/observatory.js?v=60a92d99') });
+        }
+      })
+      .then(function () {
+        if (active) unmount = window.ThreeBody.mount();
+      })
+      .catch(function (error) {
+        if (!active) return;
+        document.querySelector('.orbit-controls').hidden = true;
+        document.querySelector('.sky-plot').hidden = true;
+        console.warn('Three-body animation unavailable', error);
+      });
+
+    return function () {
+      active = false;
+      if (unmount) unmount();
+      style.disabled = true;
+      delete document.documentElement.dataset.era;
+    };
+  }
+
   function initHomePage() {
     var cleanups = [];
+    if (document.querySelector('.dawn .sky-plot')) cleanups.push(initHomeOrbit());
     var deck = document.getElementById('hero-deck');
     if (deck) {
       var slides = document.getElementById('deck-slides');
@@ -449,7 +523,7 @@
           tab.setAttribute('aria-pressed', String(tab.dataset.world === world));
         });
         deck.querySelector('.deck-count').textContent = (current[world] + 1) + ' / ' + choices.length;
-        var src = 'covers/' + project.cover + '.svg';
+        var src = 'covers/trisolar/' + project.cover + '.webp';
         var open = '<a target="_blank" rel="noopener" href="' + project.href + '">';
         var media = open + '<img alt="' + project.name + '" src="' + src + '" fetchpriority="high"></a>';
         slides.innerHTML = '<div class="scene">' + media + '</div>' +
@@ -931,6 +1005,7 @@
   }
 
   function initActivePage(pageId) {
+    syncSky();
     var fn = PAGE_INITS[pageId];
     if (typeof fn === 'function') {
       currentCleanup = fn() || null;
@@ -948,8 +1023,10 @@
     var currentPage = document.body.getAttribute('data-page') || 'home';
     var isSamePage = route.cfg.page === currentPage;
     var hash = route.url.hash;
+    var token = ++navSeq;
 
     if (isSamePage) {
+      finishProgress();
       if (hash) {
         var anchor = document.getElementById(hash.slice(1));
         if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
@@ -963,12 +1040,6 @@
       return;
     }
 
-    var token = ++navSeq;
-    // Immediately stop active page timers/videos so navigation has full bandwidth
-    runCurrentCleanup();
-    var oldMain = document.querySelector('main');
-    releaseVideos(oldMain);
-
     var isReadyInMemory = PAGE_RESOLVED[route.key] && (!route.cfg.data || (route.cfg.globalKey && window[route.cfg.globalKey]));
     if (!isReadyInMemory) {
       showProgressDelayed();
@@ -981,6 +1052,7 @@
         var pageData = results[0];
 
         var applySwap = function () {
+          if (token !== navSeq) return;
           var curMain = document.querySelector('main');
           if (!curMain) {
             window.location.href = route.url.href;
@@ -989,6 +1061,9 @@
           var tpl = document.createElement('template');
           tpl.innerHTML = pageData.mainHtml;
           var nextMain = tpl.content.firstElementChild;
+          // Keep the current page styled and interactive until the swap commits.
+          runCurrentCleanup();
+          releaseVideos(curMain);
           curMain.replaceWith(nextMain);
 
           document.title = pageData.title;

@@ -8,6 +8,7 @@
   --bg-page: #fff;
   --bg-off: #f8fafc;
   --bg-white: #ffffff;
+  --on-primary: #ffffff;
 
   /* LAMDA Logo Indigo Scale (anchored on #5F60BA from images/LAMDA.png) */
   --primary-50: #f3f4fc;
@@ -42,6 +43,39 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Kept in the shared sheet so navigation and deep links retain the night palette. */
+:root[data-sky="night"] {
+  color-scheme: dark;
+  background-color: var(--bg-page);
+  --bg-page: #09111f;
+  --bg-off: #0e1a2c;
+  --bg-white: #101e31;
+  --on-primary: var(--bg-page);
+  --primary-50: #162947;
+  --primary-100: #1b3353;
+  --primary-200: #284365;
+  --primary-300: #567da9;
+  --primary-400: #729bd0;
+  --primary-500: #95bdff;
+  --primary-600: #8cbbff;
+  --primary-700: #c4deff;
+  --primary-800: #dceaff;
+  --slate-50: #132237;
+  --slate-100: #1a2a42;
+  --slate-200: #283951;
+  --slate-400: #8097b4;
+  --slate-500: #a3b4d0;
+  --slate-600: #b9c9e1;
+  --slate-700: #c4d3e9;
+  --slate-800: #ced9eb;
+  --slate-900: #f5f8ff;
+}
+
+:root[data-sky="night"] :is(.brand-logo, .footer-logo) {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
 }
 
 *, *::before, *::after {
@@ -297,7 +331,7 @@ button {
   padding: 0 17px;
   border-radius: 8px;
   background: var(--primary-600);
-  color: var(--bg-white);
+  color: var(--on-primary);
   font-weight: 600;
   transition: background var(--transition);
 }
@@ -305,6 +339,22 @@ button {
 .header-nav [data-nav-id="join"]:is(:hover, .is-active) {
   background: var(--primary-700);
 }
+
+.sky-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--slate-900);
+  background: transparent;
+  touch-action: manipulation;
+}
+.sky-toggle:is(:hover, :focus-visible) { background: var(--primary-50); }
+.sky-toggle[aria-pressed="false"] svg:last-child,
+.sky-toggle[aria-pressed="true"] svg:first-child { display: none; }
 
 .nav-toggle {
   display: none;
@@ -337,8 +387,15 @@ button {
   transform: translate(12px, 12px) rotate(-45deg) translate(-12px, -18px);
 }
 
-@media (min-width: 941px) and (max-width: 1050px) {
-  .header-nav, .site-nav { gap: clamp(12px, 10vw - 83px, 22px); }
+@media (min-width: 941px) {
+  .header-nav { gap: 16px; }
+}
+@media (min-width: 941px) and (max-width: 1080px) {
+  .brand-link { gap: 9px; }
+  .brand-logo { height: 32px; }
+  .header-nav { gap: 12px; }
+  .site-nav { gap: clamp(12px, 8vw - 64px, 22px); }
+  .nav-link { font-size: 0.875rem; }
 }
 
 @media (max-width: 940px) {
@@ -396,6 +453,14 @@ button {
     background: var(--primary-50);
     text-decoration: none;
   }
+}
+
+@media (max-width: 405px) {
+  .header-inner { gap: 4px; padding-inline: 16px; }
+  .header-nav { gap: 2px; }
+}
+@media (max-width: 345px) {
+  .header-nav [data-nav-id="join"] { padding-inline: 6px; }
 }
 
 /* ==========================================================================
@@ -540,7 +605,7 @@ html { scroll-padding-top:92px }
 .moments a:nth-child(2) img { object-position:center bottom }
 .lab-join { padding-block:62px; gap:16px 30px }
 .lab-join p { max-width:66ch; font-size:16px; margin:14px 0 0 }
-.lab-join > a { flex:none; padding:11px 22px; font-size:15px; font-weight:550; color:#fff; background:var(--primary-600); border-radius:8px }
+.lab-join > a { flex:none; padding:11px 22px; font-size:15px; font-weight:550; color:var(--on-primary); background:var(--primary-600); border-radius:8px }
 .lab-join > a:hover { background:var(--primary-700) }
 .lab-join span { margin-left:10px }
 
@@ -633,7 +698,7 @@ html { scroll-padding-top:92px }
 .pub-tab-btn.is-active {
   border-color: var(--primary-600);
   background: var(--primary-600);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .pub-year-sections {
@@ -984,7 +1049,7 @@ html { scroll-padding-top:92px }
 .project-btn--primary:hover {
   border-color: var(--primary-500);
   background: var(--primary-500);
-  color: var(--bg-white);
+  color: var(--on-primary);
   box-shadow: 0 6px 14px -3px rgba(95, 96, 186, 0.32);
 }
 
@@ -1354,13 +1419,18 @@ html { scroll-padding-top:92px }
    Now Join Us — Refined Spacing, Contrast & Background Layering (LAMDA Indigo)
    ========================================================================== */
 
+:root[data-sky="night"] body[data-page="join"] {
+  --join-rule: var(--slate-200);
+  --join-tint: var(--primary-50);
+}
+
 body[data-page="join"] {
   background-color: var(--bg-off);
 }
 
 .join-hero-v1 {
   padding: 48px 0 38px;
-  border-bottom: 1px solid #e6ebf2;
+  border-bottom: 1px solid var(--join-rule, #e6ebf2);
   background: var(--bg-white);
 }
 
@@ -1416,7 +1486,7 @@ body[data-page="join"] {
   gap: 6px;
   padding: 7px 15px;
   border-radius: 999px;
-  border: 1px solid #dfe6f0;
+  border: 1px solid var(--join-rule, #dfe6f0);
   background: var(--bg-white);
   color: var(--slate-600);
   font-size: 0.86rem;
@@ -1433,7 +1503,7 @@ body[data-page="join"] {
 .join-pill-btn.is-active {
   background: var(--primary-600);
   border-color: var(--primary-600);
-  color: #ffffff;
+  color: var(--on-primary);
   box-shadow: 0 4px 12px rgba(78, 79, 163, 0.18);
 }
 
@@ -1485,7 +1555,7 @@ body[data-page="join"] {
   padding: 28px 32px;
   border-radius: 16px;
   background: var(--bg-white);
-  border: 1px solid #e6ebf2;
+  border: 1px solid var(--join-rule, #e6ebf2);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
@@ -1511,13 +1581,13 @@ body[data-page="join"] {
 .join-dir-box {
   padding: 20px 22px;
   border-radius: 13px;
-  background: #f8fafc;
-  border: 1px solid #e8edf4;
+  background: var(--slate-50);
+  border: 1px solid var(--join-rule, #e8edf4);
   transition: border-color var(--transition), background-color var(--transition);
 }
 
 .join-dir-box:hover {
-  background: #f5f6fd;
+  background: var(--join-tint, #f5f6fd);
   border-color: var(--primary-200);
 }
 
@@ -1556,8 +1626,8 @@ body[data-page="join"] {
   margin: 16px 0 20px;
   padding: 18px 24px;
   border-radius: 13px;
-  background: #f6f7fc;
-  border: 1px solid #e4e6f5;
+  background: var(--join-tint, #f6f7fc);
+  border: 1px solid var(--join-rule, #e4e6f5);
   border-left: 3.5px solid var(--primary-500);
   list-style: none;
   display: grid;
@@ -1590,7 +1660,7 @@ body[data-page="join"] {
   padding: 24px 26px;
   border-radius: 15px;
   background: var(--bg-white);
-  border: 1px solid #e6ebf2;
+  border: 1px solid var(--join-rule, #e6ebf2);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
@@ -1643,13 +1713,13 @@ body[data-page="join"] {
 .req-col {
   padding: 24px 26px;
   border-radius: 13px;
-  background: #f8fafc;
-  border: 1px solid #e6ebf2;
+  background: var(--slate-50);
+  border: 1px solid var(--join-rule, #e6ebf2);
 }
 
 .req-col--preferred {
-  background: #f5f6fd;
-  border-color: #dfe2f5;
+  background: var(--join-tint, #f5f6fd);
+  border-color: var(--join-rule, #dfe2f5);
 }
 
 .req-col h3 {
@@ -1683,7 +1753,7 @@ body[data-page="join"] {
   padding: 28px 30px;
   border-radius: 16px;
   background: var(--bg-white);
-  border: 1px solid #e6ebf2;
+  border: 1px solid var(--join-rule, #e6ebf2);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
@@ -1712,8 +1782,8 @@ body[data-page="join"] {
   margin-top: 6px;
   padding: 15px 18px;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e8edf4;
+  background: var(--slate-50);
+  border: 1px solid var(--join-rule, #e8edf4);
   display: grid;
   gap: 11px;
 }
@@ -1747,7 +1817,7 @@ body[data-page="join"] {
 
 .join-btn--primary {
   background: var(--primary-600);
-  color: #ffffff !important;
+  color: var(--on-primary) !important;
   border: 1px solid var(--primary-600);
 }
 
@@ -1799,8 +1869,8 @@ body[data-page="join"] {
   gap: 12px;
   padding: 11px 15px;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e8edf4;
+  background: var(--slate-50);
+  border: 1px solid var(--join-rule, #e8edf4);
   color: var(--slate-800);
   transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
 }
@@ -1848,7 +1918,7 @@ body[data-page="join"] {
 
 body[data-page="join"] .site-footer {
   background: var(--bg-white);
-  border-top: 1px solid #e6ebf2;
+  border-top: 1px solid var(--join-rule, #e6ebf2);
 }
 
 /* ==========================================================================
