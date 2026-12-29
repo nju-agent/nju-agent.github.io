@@ -1,6 +1,38 @@
 // Both sites display this full list. Set "selected": true to feature a paper on both homepages.
 window.PUBLICATIONS = [
   {
+    "title": "TriViewBench: Diagnosing Cross-View Object Binding Failures in Multi-View Structural Reasoning",
+    "authorsHtml": "Yu-Yang Chen, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
+    "venueHtml": "In: Proceedings of the AAAI Conference on Artificial Intelligence, 2027.",
+    "year": 2027,
+    "selected": false,
+    "topics": [
+      "embodied-agent"
+    ],
+    "badges": [
+      "AAAI 2027"
+    ],
+    "media": {
+      "type": "image",
+      "src": "paper-logo/triviewbench.jpg"
+    },
+    "links": [
+      {
+        "label": "Paper",
+        "href": "https://arxiv.org/abs/2606.26029"
+      },
+      {
+        "label": "Project Page",
+        "href": "https://njuagent.github.io/TriViewBench/"
+      },
+      {
+        "label": "Code",
+        "href": "https://njuagent.github.io/TriViewBench/"
+      }
+    ],
+    "notesHtml": []
+  },
+  {
     "title": "HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness",
     "authorsHtml": "Yang Chen, Lirong Che, Zhenyu Huang, Wenbo Fu, Chuang Wang, Xu Cao, Daqi Liu, Yuzhe Yang, Jian Su, <b>Lan-Zhe Guo</b><sup>✉</sup>.",
     "venueHtml": "Preprint, Arxiv 2026.",
@@ -2285,6 +2317,7 @@ window.PUBLICATIONS = [
   }
 ];
 window.RESPONSIVE_IMAGES = {
+  "paper-logo/triviewbench.jpg": "paper-logo/thumbs/triviewbench-2c31ef6e4e24-240.webp 240w, paper-logo/thumbs/triviewbench-2c31ef6e4e24-480.webp 480w, paper-logo/thumbs/triviewbench-2c31ef6e4e24-720.webp 720w",
   "paper-logo/ICLR2027-CART.jpg": "paper-logo/thumbs/ICLR2027-CART-36f5da1e978d-240.webp 240w, paper-logo/thumbs/ICLR2027-CART-36f5da1e978d-480.webp 480w, paper-logo/thumbs/ICLR2027-CART-36f5da1e978d-720.webp 720w",
   "paper-logo/KDASO.jpg": "paper-logo/thumbs/KDASO-dad180694b88-240.webp 240w, paper-logo/thumbs/KDASO-dad180694b88-480.webp 480w, paper-logo/thumbs/KDASO-dad180694b88-720.webp 720w",
   "paper-logo/dualworld.jpg": "paper-logo/thumbs/dualworld-36273c5fdfd7-240.webp 240w, paper-logo/thumbs/dualworld-36273c5fdfd7-480.webp 480w, paper-logo/thumbs/dualworld-36273c5fdfd7-720.webp 720w",
@@ -2372,6 +2405,7 @@ window.RESPONSIVE_IMAGES = {
 window.PAPER_PREVIEWS = {
   "media/harnessvln.jpg": "data:image/webp;base64,UklGRp4CAABXRUJQVlA4IJICAABQDgCdASpQAC0APulapk6pJKMiLvbd+SAdCWMAw73/717s1uI47w6mWjppGmP8KgcP0Vzin2wYTRPZupNtGBeGE8QjX5plUMmwkylN5MvR4oV4SofhNLcDPthtp3/LzvjQ58kTkIz3pdM83YaNu5jxFuMZygLb+HT6PsAA+OXzXRFV5WNsYrD7J+eKNV1XulgIlDYYg9s23LjKkFH/+FVNBMys1IotfoHY6CZnRqVi+xLouAwJetMkHd6c5E6MkYVeYcQkShI2Q7OIjTfJ9140G3yQXRRsomuaQUiphgztqiUjWmmUo2WIiZ5DeMndzGf/HQ2jrQ4maLoTKLSOjMpeaqHtCVtoxxTSWIw/Q79jjgMLYCfg+dxwwDA5CqJTVThTMF/92ZSrxQy2JRYJeYlOXTx9DAEewSbRNQOt1+JVJWpFaa2z2uUuXG1Fha5wXIsh2lgKdQASzLu59gRmnDANBjunOfGrfMDUfTk7B21BMcYPylqIBYmlMEyZbEpFk2IhSSdf0Crec2TaUE7tWtxGAYJKSqY1LXjfjEBL4GRjWbMq0LIo2EBqBFJmBHhY2UT7uPAM5nBWKV4ehLdr6bTgi1BNcuc/96mxc9mLeOQvUB3ieu7oZuwZUkWbUrIqAP90ZheiK28qSygOLa9s/k3PQcgP52kngnUVIqmu+i0CKN2mO9/TVhBnhPAVy7JaJBxwhQLfCbFEbx9qs6jmXwSsb+JhIHzUcjhzo884HQFxKiZy2EuxA/V3h4wUt8y7RZJ77SKPx2/jY8gNwSXRGmHzhZO/flqo50axPElRN7NqOWxq4Tbbxq6F8OtS9Khpzpx6UKT/msXJV99EeHWSak64gmWMNvmHookxKWzlLf7bwAAA",
   "media/lookstep-demo.jpg": "data:image/webp;base64,UklGRsIBAABXRUJQVlA4ILYBAADwDACdASpQAC0APulsq1GpJaOipnVcqSAdCWcAyvQMmg3IGuD1z5G8Bc3E0IzuFaK2srzceCnrO4u8AA1WXqDYovc5aUGHjaIKc47dPsYgH6l6bAakMS0K8piiRF+g8NfBT+5jMWrZurEaOj42gYsAAM2FvPGnSUZKAJEIrklOo8je0SFhzeG3JIQdyWYOE8yvtpXmaty6kcf0XZTR6gH9tJXTWFrRqjcEMdWt1YV9y0kj7YhlRGQqI9CehZz2wkEA41rFOjIhsTW+xv0HL7Ss7dNVWLyS3kYu71blLgo4G/ft5VS9eUVqCAOMe40sB+mXnqxQT7mvmfdsYhI4PHWZYLDvd9SfE0u7Q+k8FkpvK1jjnQlWk9Qdavlf5Yggi9kIdo0cmnY7MPkkQ/6kKwmTh4rAt3uzS/RhGhQQq5YBpBAL4ox/0o21IGaGNUIs8lWXHvX4aqtdJQ3OKirvrG5IQ+Zn+86WB+te6rJaQthT3MdUzfufy678cce+Uj77pWYs3WPMPcL8z+ZZYkUK6RmR0ipGOfkdkffmVfoGoPK1uX4LaNkaxQvfLc90DRReVIBVtCzgAAA=",
+  "paper-logo/triviewbench.jpg": "data:image/webp;base64,UklGRiYDAABXRUJQVlA4IBoDAABQDwCdASpQAC4APulgp06pJSMiMRQLaSAdCWUAxCuwzwKxTNRvAPaHLAYW6dppQFveDdZQJmVUyVS6TNCK7CXZoFc3OO15jrSIGoZpkXlyHOpLNwvcKgfQj0kVB3hNXu8O3XZM0rCbvGnzJt6NFj1FyG2q7SsZ9+h+IG7QIYwRWTHSQAD+64IPkuLWovgh1OoO3A7u3AvKp/p6WACCGKzxhSJM5iIe3SjSBcq+ENsaFtZgV+ySTmzhwcDxFE7AWEUzWXniXVBfMa2GgKnYYztARQqY+ipm0EiZH9t4/wvWu7T/bDp9jbkNvaA4Uitr98f/4ZLXx7N2eOWbfPTqXwE88mq01tyj+YWCgElhy02qrOvKYZfFTIgSGy87wKg16+m01CNF2rHk/MZ+ccYbGJnFyxAgB2pDyxT6QgdvdxbZVV2hXIHcB7ac2MMZ9GQd2ecqsumytkVBjMbfh6UC6XQLidyKDVymxuXJ7jF03ziBkgluTAtoEAjnQUerjsPU5XmqzFrDYn9V7OIRtWWT8GhkHdIL+c3GzKtu/+XJhrzsRO+ZGGwi4i7tke0lvbXB0NELXIf2QIaHfHWfOgmhLs7CqCEViVs74CvX6++RJeXVASNVBrPZjM1oVKYdoesZYJCpccGBNqm8zdtWmbOLbcWlEB1gGCADUbd3CdZ3T8vP8QKHdxLeMuHgoRUud+hv+d90pDxRes39A3MsZVVYy1C1wOlRjsgZ5ohGdtqqpcoEmaeZEEGuJ+20hoYUD2aObrjDufZ9N4T590JV8rtDjDAwglWZKOfX0g5a62QXLc4NkkKkzERAjKdlXBXjA7vprRkmC1bzGMbdRudHh3SXxcVvblz2wHKcWl6KdieY5o/6S0eqcbpZrCmxEmLf/ZhYcAfcKidtKdW205i58z6i+Bwoaj5bB63juHjOOaDMUbOBsGXX3E+LMNinqiufPJKmWOI/EuSWmYLXL0GBc7IxktrqhQuYZbiWvahllyYrkZ2JbxP60j4bOFAlPpr4gm3Hmp2dJgLW4zpMmlPICRH+RK7URfGasZnVq6AAAA==",
   "paper-logo/ICLR2027-CART.jpg": "data:image/webp;base64,UklGRv4BAABXRUJQVlA4IPIBAAAwCwCdASpQACwAPulmqE6pJaOiLNVccSAdCWUAzU29Nn1lxODeIc0lRUrnnuJN5KzMmInllYDGaW8IPZa2AqrT9DvPIpL8P1xYDHWGMX/XUTh5R9zG2tS2k8mD2H2faAzhAAD+a0j/W/b06d430MjHbrAb9ZpR4nkcRd3uzMC6U0b66IOSS53EMgZSdqj27H6ZjioTg9D8MF4CQwRAOR/m4RqX1dEm+r9dNRB5TNG3EnMZ8ytOeCiWgYgf6KWLyQVApO9WCtm5nwOpWUQmw6mxo07x4IERyOiFfq0uVy8fgJmBagfVQyGrAfpmJsToTNN5JRnP/EwQJymqWAKzr5ynJPB8ijAI4h/K2wKJAVoePfRs1VZLdq9OLQO6lKzjizcrgfn9PVh8jY5XSpkrypjbF8ctU6XhSmDO+Hcp+BT8DnYNU9crvOqZzTxqtbZLE2+IGRwF7et7okXI8xYMVX6ddgokj+KkXfCETjIKj1818D7tCEMWCYzcA/X+bYkf4xnmHwTRKPrQQ6eiD4tDpcx7/fEoG39+RwXAZD3xQSmogAROgyk9Hau5OtX45RdkCHQwyyiOmokO/vvEzblXlIHBN6Kt0KUkw8JWYzAwZtUCU5pB0ynkXfoxfEBvUgnlQiYWcDX47bHvmUqwDDoRkkIAAAA=",
   "paper-logo/KDASO.jpg": "data:image/webp;base64,UklGRrgCAABXRUJQVlA4IKwCAACQDgCdASpQACkAPulgqU8pJSOiKrmcySAdCWUAx42xPgW3+zZ++sbJbzc8pritlwOGhh65jgvrA6b0AUjHrWnoYV0xzbZmGIJeLrljDbB/QBMzJmjr/w9V0tQB8fsOp/BkfHL4hjbaVqa/OV3hqFllIUU2L14++O5mtlAoAAD+4nyKgKfpz13y20Q1ltaKa/CN+Xnvkgbt7YjygUZ53LbPBe/hy1OXF7bebxuEaXWrGChpCNvWb/sFladnlmrYqP1LNZAUZ8j0jBEfcu/M/m9icuPhQ0Qccx8gjo4/e0P1nbe/gtQgrX9ZVj2oO81Ox95T5bQyPvuEleVlR0LN6dQ4lHu2EkZODcK7/UW+h91Q3pn/fmftPNEyvNx7tOe+2c0bvRrVUNa0eCjDARX5iEpjUGXVM15ija62aORvN3GD68n2zAsJTXqSV9/bHn7sYPHclsQbLF3bQDy945qVR2V7wCAO27SXfzrFZT/yJChaEaO+ImGpWv8faHy3KzfeY2i9rR4MwBf5rcDNw8PtVZuEQD3diybu2LagSJLfgGH73SZ7xjB6MWZUs/WEJ3JyZgSTfWC+FwivyA91OUvYT4zAp1ZzTCCLdADv4K4Sg1qEMbWcVTejRz9BXWz3OX5dmTg0QFNz2xxOxXpHGFOFhqV39ubD7s2LRzCDSpr6L8/XWK9QIwp55MyP2oXROo9A9SKHtTBv/kEnRZCB5Y0DXhd6K7mLDmUFCAA6g2hdhB5RQ+IFCF5qfQwHcJetqydPv/Vd3lZTtOWI9tKysHfFGL1e7QPAw4m5HFlpvvPZnXf7m7ocZ9i66iY6LsG9mMfwexzOxOuOA0BSI/AkOTifFzeoLl5ej4W/8Ionr6nVtVB9K7OGhOstSeMxiWimWBPbzARUMNxkxLbXeIk/UAA=",
   "paper-logo/dualworld.jpg": "data:image/webp;base64,UklGRh4CAABXRUJQVlA4IBICAADwCwCdASpQAB8APuFapk0opSOiMzgMARAcCWUAypNf08/0y1fDSk6WWzplWpSv2uaMATodGgqe9PXjbkbw92/AIgWe9XYdsOWkg1c9RGqVcWrYTYM9CmdIi3O7V7NV315c9doh2Rn84AD+9hobPeN7cjZW4/ydFe8hRR2avUVQgM2BrYFJDGUlo9bm0bF6Rv9xMyYF93vNwjFHKGYZLbqssEVFV2wYB2kSUj2yLiuKH7K2WCvEFArg8OpNMUl3vaumGNZOMYT8S4q8gYIcAYUqyfrWqj40iY/pEj/NRrIb5EAAIu7fSC0iWDrTVxSV2naddWeQUjJmYROiEOvxlGjq6Rpw7j7mAY15fTf5TP/+MhKJUpT3UcUfEOAkSjSIAYr7xDub2hRLlXMFfB6oj3XWUKcbZINLWbecJVVRq2dhwoFdRY2Xw50xmvmmgL8UeWpuydSqcxPQrpD2Hjndwrm/s/4JUpQsbEkzU9lvlg8KhWXVgKTpwjURbm1emt6/jsviK0uQTGVDjYZom+4PsV+9gY6cdaBVzbOOpTffur5SPtfcdOwetbD898/G2GdSIE+EHrF3Xzv+OQBiVYLGss3pm18+nQEdNW9uFnSk3NAblOKZuYzS8Pg9gMCe0XN37PA8NFGuWkFNaL4S6lwvcwDAvUkh7AncGeOnA/YFyoiMiLh0LZsSEJiAW/roh0ISMrAAAA==",
