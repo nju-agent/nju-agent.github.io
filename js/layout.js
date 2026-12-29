@@ -13,10 +13,10 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=b2724249', globalKey: 'PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=b2724249', globalKey: 'PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=b2724249', globalKey: 'PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=b2724249', globalKey: 'PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=2a1cf838', globalKey: 'LAB_TEAM' },
@@ -260,6 +260,8 @@
     return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
   }
 
+  var paperSizes = '(max-width: 660px) clamp(84px, 24vw, 124px), clamp(144px, 21vw, 226px)';
+
   // Publication previews are lightweight, silent copies. Keep the originals in the shared catalog.
   function publicationThumbnail(pub) {
     var media = pub.media || {};
@@ -274,7 +276,7 @@
     }
     if (src) {
       return '<img class="pub-thumb" data-src="' + window.resolveGroupAsset(src) +
-        '" sizes="(max-width: 660px) clamp(84px, 24vw, 124px), clamp(144px, 21vw, 226px)" decoding="async" alt="">';
+        '" sizes="' + paperSizes + '" decoding="async" alt="">';
     }
     var label = pub.title.split(':')[0];
     if (label.length > 24) label = pub.year;
@@ -573,7 +575,12 @@
         .filter(function (p) { return p.selected; })
         .sort(function (a, b) { return b.year - a.year; })
         .map(window.renderLabPubCard).join('');
-      cleanups.push(window.PublicationMedia.observe(pubsEl));
+      cleanups.push(window.PublicationMedia.observe(pubsEl, { selected: true }));
+      var links = document.querySelectorAll('a[data-nav-id="publications"], .home-link[href="publications.html"]');
+      cleanups.push(window.PublicationMedia.onIntent(links, function () {
+        var list = (window.PUBLICATIONS || []).slice().sort(function (a, b) { return b.year - a.year; });
+        window.PublicationMedia.prefetch(list, paperSizes, window.resolveGroupAsset);
+      }));
     }
 
     return function () {
@@ -1051,7 +1058,7 @@
 
     // A visit starting on Team, Gallery, etc. has no publication renderer yet.
     var mediaReady = route.cfg.globalKey === 'PUBLICATIONS' &&
-      ensureDataScript({ data: 'js/publication-media.js?v=e751fefc', globalKey: 'PublicationMedia' });
+      ensureDataScript({ data: 'js/publication-media.js?v=ffd61059', globalKey: 'PublicationMedia' });
     Promise.all([fetchPageData(route), ensureDataScript(route.cfg), mediaReady])
       .then(function (results) {
         if (token !== navSeq) return;

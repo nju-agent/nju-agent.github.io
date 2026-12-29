@@ -6,9 +6,9 @@ window.PublicationMedia = (function () {
     return window.RESPONSIVE_IMAGES?.[src.split('?')[0]];
   }
 
-  function previewFor(element) {
-    const path = element.dataset.poster || element.dataset.src;
-    return window.PAPER_PREVIEWS?.[path.split('?')[0]];
+  function saveData() {
+    const connection = navigator.connection;
+    return connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType);
   }
 
   function loadImage(image, src, sizes) {
@@ -25,38 +25,48 @@ window.PublicationMedia = (function () {
     image.src = src;
   }
 
-  function loadPreview(element, signal) {
-    if (element.tagName === 'IMG') {
-      // Keep a decoded preview in the row until a real candidate is ready.
-      // If both the WebP and its original fail, leave the preview in place.
-      const image = element.hasAttribute('src') ? element.cloneNode(false) : element;
-      if (image !== element) {
-        image.removeAttribute('src');
-        image.addEventListener('load', async () => {
-          try { await image.decode?.(); } catch (_) { return; }
-          if (!signal.aborted) element.replaceWith(image);
-        }, { once: true, signal });
+  // Use the same srcset and sizes as the destination so the request is reused.
+  function onIntent(links, callback) {
+    const controller = new AbortController();
+    const stop = () => controller.abort();
+    function start() {
+      stop();
+      if (!saveData()) callback();
+    }
+    for (const link of links) {
+      for (const event of ['pointerenter', 'focus', 'touchstart']) {
+        link.addEventListener(event, start, { passive: true, signal: controller.signal });
       }
-      loadImage(image, element.dataset.src, element.sizes);
-    } else if (element.dataset.poster) {
-      const src = element.dataset.poster;
-      const candidates = variants(src);
-      let poster = src;
-      if (candidates) {
-        // Video posters have no srcset. Use the smallest adequate rendition.
-        const choices = candidates.split(', ').map(item => item.split(' '));
-        const width = element.clientWidth * window.devicePixelRatio;
-        const best = choices.find(([, w]) => parseInt(w, 10) >= width);
-        poster = (best || choices[choices.length - 1])[0];
-      }
+    }
+    return stop;
+  }
+
+  function prefetch(papers, sizes, resolve = src => src) {
+    const count = matchMedia('(max-width: 760px)').matches ? 2 : 4;
+    const images = papers.filter(p => p.media?.src && p.media.type !== 'video');
+    for (const paper of images.slice(0, count)) {
       const image = new Image();
-      image.onload = () => { if (!signal.aborted) element.poster = poster; };
-      image.src = poster;
+      image.fetchPriority = 'low';
+      loadImage(image, resolve(paper.media.src), sizes);
     }
   }
 
-  function observe(container) {
-    const media = container.querySelectorAll('img[data-src], video[data-src]');
+  function prepareImage(image, signal) {
+    // Reserve the final layout even if both the WebP and its fallback fail.
+    image.style.opacity = '0';
+    image.loading = 'lazy';
+    image.fetchPriority = 'low';
+    image.addEventListener('load', async () => {
+      try { await image.decode?.(); } catch (_) {
+        // A resize can supersede the current request while it is decoding.
+        if (!image.complete || !image.naturalWidth) return;
+      }
+      if (!signal.aborted) image.style.removeProperty('opacity');
+    }, { signal });
+  }
+
+  function observe(container, { selected = false } = {}) {
+    const media = Array.from(container.querySelectorAll('img[data-src], video[data-src]'));
     if (!media.length) return () => {};
     const videos = container.querySelectorAll('video[data-src]');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -79,33 +89,40 @@ window.PublicationMedia = (function () {
       }
     }
 
-    // Paint all rows as soon as the list exists, including after a filter change.
-    media.forEach(element => {
-      const preview = previewFor(element);
-      if (!preview) return;
-      if (element.tagName === 'IMG') element.src = preview;
-      else element.poster = preview;
-    });
-
-    // Keep full-size requests out of the homepage's initial load. Once near
-    // the list, allow roughly one extra screen of lead time for fast scrolling.
-    let section, upcoming, playback;
+    const limited = saveData();
+    const mobile = matchMedia('(max-width: 760px)').matches;
+    const posters = new Map();
+    function request(element, priority) {
+      if (element.tagName === 'IMG') {
+        element.fetchPriority = priority;
+        if (!element.hasAttribute('src')) loadImage(element, element.dataset.src, element.sizes);
+        element.loading = 'eager';
+      } else if (element.dataset.poster && !posters.has(element)) {
+        const poster = new Image();
+        posters.set(element, poster);
+        poster.fetchPriority = priority;
+        poster.addEventListener('load', () => { element.poster = poster.currentSrc; }, options);
+        loadImage(poster, element.dataset.poster, element.clientWidth + 'px');
+      }
+    }
+    // Let native lazy loading discover the real URLs as soon as the list exists.
+    // On metered connections only attach the URL when the row is close.
+    const images = media.filter(element => element.tagName === 'IMG');
+    for (const image of images) {
+      prepareImage(image, controller.signal);
+      if (!limited) loadImage(image, image.dataset.src, image.sizes);
+    }
+    let upcoming, playback;
     if ('IntersectionObserver' in window) {
       upcoming = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting || controller.signal.aborted) continue;
           upcoming.unobserve(entry.target);
-          entry.target.fetchPriority = entry.boundingClientRect.bottom > 0 &&
-            entry.boundingClientRect.top < innerHeight ? 'high' : 'auto';
-          loadPreview(entry.target, controller.signal);
+          const inView = entry.boundingClientRect.bottom > 0 && entry.boundingClientRect.top < innerHeight;
+          request(entry.target, inView ? 'high' : 'auto');
         }
-      }, { rootMargin: '1050px 0px' });
-      section = new IntersectionObserver(entries => {
-        if (controller.signal.aborted || !entries.some(e => e.isIntersecting)) return;
-        section.disconnect();
-        media.forEach(element => upcoming.observe(element));
-      }, { rootMargin: '480px 0px' });
-      section.observe(container);
+      }, { rootMargin: limited ? '300px 0px' : '1400px 0px' });
+      media.forEach(element => upcoming.observe(element));
       if (videos.length) playback = new IntersectionObserver(entries => {
         if (controller.signal.aborted) return;
         for (const {target, isIntersecting} of entries) {
@@ -114,7 +131,40 @@ window.PublicationMedia = (function () {
           update(target);
         }
       });
-    } else media.forEach(element => loadPreview(element, controller.signal));
+    } else media.forEach(element => request(element, 'auto'));
+
+    // Warm the start of the list after the hero, then trickle in the rest of
+    // Selected on desktop. Never queue the full archive or video files here.
+    let timer, stopIntent;
+    if (!limited && window.RESPONSIVE_IMAGES) {
+      let cursor = 0;
+      function batch(count) {
+        while (cursor < media.length && count > 0) {
+          const item = media[cursor++];
+          if (item.tagName === 'IMG') {
+            count--;
+            if (item.loading === 'eager') continue;
+          }
+          request(item, 'low');
+        }
+      }
+      function next() {
+        if (!document.hidden && images.filter(img => img.loading === 'eager' && !img.complete).length < 4) {
+          batch(4);
+        }
+        if (cursor < media.length) timer = setTimeout(next, 1200);
+      }
+      function start() {
+        if (cursor) return;
+        batch(mobile ? 4 : 10);
+        if (selected && !mobile && cursor < media.length) timer = setTimeout(next, 1200);
+      }
+      if (document.readyState === 'complete') start();
+      else {
+        window.addEventListener('load', start, { ...options, once: true });
+        stopIntent = onIntent(document.querySelectorAll('a[href="#publications"]'), start);
+      }
+    }
     videos.forEach(video => {
       const button = video.closest('button');
       if (button) {
@@ -141,7 +191,8 @@ window.PublicationMedia = (function () {
     document.addEventListener('visibilitychange', () => videos.forEach(update), options);
     return () => {
       controller.abort();
-      section?.disconnect();
+      clearTimeout(timer);
+      stopIntent?.();
       upcoming?.disconnect();
       playback?.disconnect();
       videos.forEach(video => {
@@ -153,5 +204,5 @@ window.PublicationMedia = (function () {
       });
     };
   }
-  return { observe, loadImage };
+  return { observe, loadImage, onIntent, prefetch };
 })();
