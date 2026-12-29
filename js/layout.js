@@ -123,9 +123,22 @@
     // The header survives navigation even when the simulation is unmounted.
     var sky = header.querySelector('.sky-toggle');
     var root = document.documentElement;
+    if (!root.dataset.era) root.dataset.era = 'stable';
+    window.addEventListener('erachange', function () {
+      try { sessionStorage.setItem('nju-agent-era', root.dataset.era); } catch (_) {}
+    });
     sky.addEventListener('click', function () {
       root.dataset.sky = root.dataset.sky === 'night' ? 'day' : 'night';
       try { localStorage.setItem('nju-agent-sky', root.dataset.sky); } catch (_) {}
+      syncSky();
+      window.dispatchEvent(new Event('skychange'));
+    });
+
+    // Blog posts use full navigation. A restored document may have older settings.
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return;
+      try { root.dataset.sky = localStorage.getItem('nju-agent-sky') === 'night' ? 'night' : 'day'; } catch (_) {}
+      try { root.dataset.era = sessionStorage.getItem('nju-agent-era') === 'chaotic' ? 'chaotic' : 'stable'; } catch (_) {}
       syncSky();
       window.dispatchEvent(new Event('skychange'));
     });
@@ -169,8 +182,7 @@
       color.name = 'theme-color';
       document.head.appendChild(color);
     }
-    // On Home, the simulation also adjusts this color for the chaotic era.
-    color.content = night ? '#09111f' : document.body.dataset.page === 'home' ? '#f3f7fb' : '#ffffff';
+    color.content = getComputedStyle(document.documentElement).getPropertyValue('--bg-page').trim();
   }
 
   function setActiveNav(activePage) {
@@ -430,26 +442,32 @@
     }
   ];
 
-  // The router swaps only <main>. A visit that started on another page also
-  // needs the homepage's stylesheet and simulation scripts.
+  // On a deep link, wait for the scene layout before swapping in Home.
+  var sceneStyleReady;
+  function ensureSceneStyle() {
+    if (sceneStyleReady) return sceneStyleReady;
+    if (document.getElementById('dawn-css')) return Promise.resolve();
+    sceneStyleReady = new Promise(function (resolve, reject) {
+      var style = document.createElement('link');
+      style.id = 'dawn-css';
+      style.rel = 'stylesheet';
+      style.href = window.resolveGroupAsset('three-body/group.css?v=5f832949');
+      style.onload = resolve;
+      style.onerror = reject;
+      document.head.appendChild(style);
+    });
+    return sceneStyleReady;
+  }
+
   function initHomeOrbit() {
     var active = true;
     var unmount;
     document.body.setAttribute('data-orbit-managed', '');
-    var style = document.getElementById('dawn-css');
-    if (!style) {
-      style = document.createElement('link');
-      style.id = 'dawn-css';
-      style.rel = 'stylesheet';
-      style.href = window.resolveGroupAsset('three-body/group.css?v=51b6f74d');
-      document.head.appendChild(style);
-    }
-    style.disabled = false;
 
     ensureDataScript({ data: window.resolveGroupAsset('three-body/physics.js?v=dde55cb0'), globalKey: 'ThreeBody' })
       .then(function () {
         if (active && !window.ThreeBody.mount) {
-          return ensureDataScript({ data: window.resolveGroupAsset('three-body/observatory.js?v=f4e36183') });
+          return ensureDataScript({ data: window.resolveGroupAsset('three-body/observatory.js?v=cd1ff974') });
         }
       })
       .then(function () {
@@ -465,8 +483,6 @@
     return function () {
       active = false;
       if (unmount) unmount();
-      style.disabled = true;
-      delete document.documentElement.dataset.era;
     };
   }
 
@@ -1059,7 +1075,8 @@
     // A visit starting on Team, Gallery, etc. has no publication renderer yet.
     var mediaReady = route.cfg.globalKey === 'PUBLICATIONS' &&
       ensureDataScript({ data: 'js/publication-media.js?v=ffd61059', globalKey: 'PublicationMedia' });
-    Promise.all([fetchPageData(route), ensureDataScript(route.cfg), mediaReady])
+    var sceneReady = route.cfg.page === 'home' && ensureSceneStyle();
+    Promise.all([fetchPageData(route), ensureDataScript(route.cfg), mediaReady, sceneReady])
       .then(function (results) {
         if (token !== navSeq) return;
         finishProgress();
@@ -1091,16 +1108,10 @@
 
           initActivePage(pageData.page);
 
-          if (hash) {
-            var target = document.getElementById(hash.slice(1));
-            if (target) {
-              target.scrollIntoView({ behavior: 'auto' });
-            } else {
-              window.scrollTo(0, 0);
-            }
-          } else {
-            window.scrollTo(0, 0);
-          }
+          // Avoid animating the new page through the previous page's scroll offset.
+          var target = hash && document.getElementById(hash.slice(1));
+          if (target) target.scrollIntoView({ behavior: 'instant' });
+          else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         };
 
         var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

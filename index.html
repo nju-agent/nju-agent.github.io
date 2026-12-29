@@ -10,21 +10,29 @@
     (function () {
       const root = document.documentElement;
       try { if (localStorage.getItem('nju-agent-sky') === 'night') root.dataset.sky = 'night'; } catch (_) {}
+      try { if (sessionStorage.getItem('nju-agent-era') === 'chaotic') root.dataset.era = 'chaotic'; } catch (_) {}
       const mobile = matchMedia('(max-width: 760px)').matches;
+      const night = root.dataset.sky === 'night';
       const sky = document.createElement('link');
       sky.rel = 'preload';
       sky.as = 'image';
       sky.fetchPriority = 'high';
-      sky.href = root.dataset.sky === 'night'
-        ? (mobile ? 'three-body/mist-night-mobile.webp?v=225f2950' : 'three-body/mist-night.webp?v=9b61cf84')
-        : (mobile ? 'three-body/mist-mobile.webp?v=18bead43' : 'three-body/mist.webp?v=8807bf27');
+      if (root.dataset.era === 'chaotic') {
+        sky.href = night
+          ? (mobile ? 'three-body/vermilion-night-mobile.webp?v=8db4af8d' : 'three-body/vermilion-night.webp?v=28864e4b')
+          : (mobile ? 'three-body/vermilion-mobile.webp?v=7c23bf87' : 'three-body/vermilion.webp?v=176f6513');
+      } else {
+        sky.href = night
+          ? (mobile ? 'three-body/mist-night-mobile.webp?v=225f2950' : 'three-body/mist-night.webp?v=9b61cf84')
+          : (mobile ? 'three-body/mist-mobile.webp?v=18bead43' : 'three-body/mist.webp?v=8807bf27');
+      }
       document.head.appendChild(sky);
     })();
   </script>
-  <link rel="stylesheet" href="css/site.css?v=ac54a5e0">
-  <link rel="stylesheet" href="three-body/group.css?v=51b6f74d" id="dawn-css">
+  <link rel="stylesheet" href="css/site.css?v=cfc30356">
+  <link rel="stylesheet" href="three-body/group.css?v=5f832949" id="dawn-css">
   <script defer src="three-body/physics.js?v=dde55cb0"></script>
-  <script defer src="three-body/observatory.js?v=f4e36183"></script>
+  <script defer src="three-body/observatory.js?v=cd1ff974"></script>
   <link id="deck-preload" rel="preload" as="image" media="(min-width: 1001px)" imagesrcset="covers/trisolar/thumbs/chinatravel-d80444271f61-480.webp 480w, covers/trisolar/thumbs/chinatravel-d80444271f61-800.webp 800w, covers/trisolar/chinatravel.webp?v=d80444271f61 1248w" imagesizes="(max-width: 1000px) min(90vw, 700px), min(44vw, 525px)" fetchpriority="high">
 </head>
 <body data-page="home" data-orbit-managed>
@@ -228,6 +236,6 @@
   <footer id="site-footer"></footer>
   <script src="js/publication-media.js?v=ffd61059" defer></script>
   <script src="data/publications.js?v=ef28d8fe" defer></script>
-  <script src="js/layout.js?v=9f390f9b" defer></script>
+  <script src="js/layout.js?v=ac620cc3" defer></script>
 </body>
 </html>

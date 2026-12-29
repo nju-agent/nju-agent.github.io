@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Join Us — NJU-Agent · Nanjing University</title>
-  <script>try{if(localStorage.getItem("nju-agent-sky")==="night")document.documentElement.dataset.sky="night"}catch(_){}</script>
-  <link rel="stylesheet" href="css/site.css?v=ac54a5e0">
+  <script>
+    try { if (localStorage.getItem('nju-agent-sky') === 'night') document.documentElement.dataset.sky = 'night'; } catch (_) {}
+    try { if (sessionStorage.getItem('nju-agent-era') === 'chaotic') document.documentElement.dataset.era = 'chaotic'; } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="css/site.css?v=cfc30356">
 </head>
 <body data-page="join">
   <header id="site-header"></header>
 
   <main>
     <section class="join-hero-v1">
-      <div class="container" style="max-width: 980px;">
+      <div class="container">
         <p class="join-kicker"><i class="join-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></i> Join Us · 长期招收博士生 / 硕士生 / 本科科研实习生</p>
         <h1 class="join-hero-title">加入我们 · 招生说明</h1>
         <p class="join-hero-lead">
@@ -21,7 +24,7 @@
       </div>
     </section>
 
-    <div class="container" style="max-width: 980px;">
+    <div class="container">
       <!-- 1. 我们是谁 -->
       <section class="join-section" id="who-we-are">
         <h2 class="join-section-title"><span class="join-num">01</span> 我们是谁？</h2>
@@ -258,6 +261,6 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="js/layout.js?v=9f390f9b" defer></script>
+  <script src="js/layout.js?v=ac620cc3" defer></script>
 </body>
 </html>

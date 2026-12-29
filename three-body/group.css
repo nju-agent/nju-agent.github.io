@@ -1,82 +1,12 @@
-/* NJU-Agent homepage. The group router enables this sheet on Home only. */
+/* NJU-Agent home scene. Navigation, colors and paper styles live in site.css. */
 :root {
-  --serif:"Times New Roman",Times,"Songti SC",serif;
   --orbit-blue:url(mist.webp?v=8807bf27);
   --orbit-red:url(vermilion.webp?v=176f6513);
-  --header-blue:linear-gradient(90deg,#f3f7fb 13%,#eaf2f9 55%,#c9dced);
-  --header-red:linear-gradient(90deg,#fbf7f2 13%,#f9eee5 55%,#f2cebc);
-}
-:root:not([data-sky=night]) {
-  --bg-page:#f3f7fb;
-  --bg-off:#eaf1f8;
-  --primary-50:#e4eef8;
-  --primary-100:#d8e7f6;
-  --primary-300:#8cbbdc;
-  --primary-500:#3579b4;
-  --primary-600:#18588e;
-  --primary-700:#123e67;
-  --slate-200:#d3dfea;
-  --slate-500:#52697d;
-  --slate-600:#314e68;
-  --slate-800:#2b4056;
-  --slate-900:#112d48;
-}
-:root[data-era=chaotic]:not([data-sky=night]) {
-  --bg-page:#fbf7f2;
-  --bg-off:#f6ede6;
-  --primary-50:#fae9df;
-  --primary-100:#f5dcd1;
-  --primary-300:#d29380;
-  --primary-500:#b7553e;
-  --primary-600:#993628;
-  --primary-700:#7a2d22;
-  --slate-200:#e7d7cd;
-  --slate-500:#725e59;
-  --slate-600:#554143;
-  --slate-800:#403a3c;
-  --slate-900:#39252a;
 }
 :root[data-sky=night] {
   --orbit-blue:url(mist-night.webp?v=9b61cf84);
   --orbit-red:url(vermilion-night.webp?v=28864e4b);
-  --header-blue:linear-gradient(90deg,#09111f 25%,#122842);
-  --header-red:linear-gradient(90deg,#1e1118 25%,#42212a);
 }
-:root[data-sky=night][data-era=chaotic] {
-  --bg-page:#1e1118;
-  --bg-off:#2c1b22;
-  --bg-white:#311e25;
-  --primary-50:#49272b;
-  --primary-100:#583237;
-  --primary-200:#77434a;
-  --primary-300:#a9665a;
-  --primary-500:#e89e89;
-  --primary-600:#ffad8d;
-  --primary-700:#ffd1bb;
-  --slate-100:#40252d;
-  --slate-200:#513039;
-  --slate-400:#b18b86;
-  --slate-500:#d8b8b1;
-  --slate-600:#e2c6c1;
-  --slate-700:#e7ceca;
-  --slate-800:#edd6d1;
-  --slate-900:#fff6ee;
-}
-.site-header {
-  background:var(--header-blue);
-  isolation:isolate;
-}
-.site-header::before,.dawn::before,.dawn::after {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-}
-.site-header::before { background:var(--header-red) }
-.header-inner { min-height:68px }
-.brand-logo,.footer-logo { mix-blend-mode:multiply }
-.brand-divider { background-color:var(--primary-300) }
-.header-nav [data-nav-id=join], .lab-join > a { border-radius:6px }
-.nav-link { color:var(--slate-800) }
-.site-nav .nav-link.is-active { text-decoration-thickness:1.5px }
-:focus-visible { outline:2px solid var(--primary-500); outline-offset:3px }
 
 /* The backdrop has 50% extra sky on its right to extend beyond the text column. */
 .dawn {
@@ -86,14 +16,15 @@
   padding-block:0;
 }
 .dawn::before,.dawn::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
   right:min(0px,calc(50% - 50vw));
   background:var(--bg-page) left top / max(100%,1812px) 100% no-repeat;
 }
 .dawn::before { background-image:var(--orbit-blue) }
-.dawn.warm-sky::after { background-image:var(--orbit-red) }
+.dawn.warm-sky::after,:root[data-era=chaotic] .dawn::after { background-image:var(--orbit-red) }
 :root[data-sky=night] .dawn::before,:root[data-sky=night] .dawn::after { image-rendering:pixelated }
-.dawn::after,.site-header::before { opacity:0 }
-:root[data-era=chaotic] .dawn::after,:root[data-era=chaotic] .site-header::before { opacity:1 }
+.dawn::after { opacity:0 }
+:root[data-era=chaotic] .dawn::after { opacity:1 }
 @media (max-width:1208px) {
   .dawn::before,.dawn::after { background-size:150% 100% }
 }
@@ -184,8 +115,6 @@
 .scene-caption h2 { font:600 24px/1.18 var(--serif); letter-spacing:-.024em }
 #deck-slides p { font-size:15px }
 .news-block { padding-block:32px 24px; border-top:1px solid var(--slate-200) }
-.lab-papers .pub-title-link { font:600 21px/1.24 var(--serif); letter-spacing:-.012em }
-.lab-papers .pub-title-link:not([href]) { pointer-events:none }
 .lab-join,.lab-band { padding-block:48px }
 @media (max-width:1000px) {
   #research .container { grid-template-columns:1fr; gap:30px }
@@ -218,7 +147,6 @@
   .area-grid { gap:21px; margin-top:21px }
   .area h3 { font-size:17px }
   .area p { font-size:14.5px }
-  .lab-papers .pub-title-link { font-size:18px }
   .lab-join,.lab-band { padding-block:36px }
 }
 @media (max-width:560px) {
@@ -235,5 +163,5 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   /* Only the era backgrounds fade. Keep text legible when switching day/night. */
-  .site-header::before,.dawn::after { transition:opacity .65s ease }
+  .dawn::after { transition:opacity .65s ease }
 }

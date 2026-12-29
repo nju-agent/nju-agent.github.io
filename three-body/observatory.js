@@ -171,7 +171,8 @@
     const pen = trace.getContext('2d');
     const night = () => root.dataset.sky === 'night';
     const timeScale = .32; // model time per second of visible animation
-    let system, history, sample, maxSamples, era = 'stable';
+    let system, history, sample, maxSamples;
+    let era = managed && root.dataset.era === 'chaotic' ? 'chaotic' : 'stable';
     let width, height, zoom, screenScale, tilt, stacked, selected = -1;
     let paused = reduce.matches, visible = false, anim = 0, last = null, remainder = 0, elapsed = 0;
     let inspectBy = '', needsTrace = true;
@@ -199,7 +200,10 @@
       for(let i=0;i<warmup;i++) advance();
       for (const button of eraButtons) button.setAttribute('aria-pressed',String(button.dataset.era===era));
       if(logo) logo.dataset.era=era;
-      root.dataset.era=era;
+      if (root.dataset.era !== era) {
+        root.dataset.era=era;
+        if (managed) window.dispatchEvent(new Event('erachange'));
+      }
       sprites=era==='chaotic'?warmStars:coolStars;
       applyTheme();
       inspect(-1);
@@ -360,7 +364,11 @@
       needsTrace=true;
     }
     if(logo) listen(logo, 'click',()=>reset(era==='stable'?'chaotic':'stable'));
-    if(managed) listen(window, 'skychange',()=>{applyTheme(); redraw()});
+    if(managed) listen(window, 'skychange',()=>{
+      if (root.dataset.era !== era) reset(root.dataset.era);
+      else applyTheme();
+      redraw();
+    });
     if(theme) listen(theme, 'click',()=>{
       root.dataset.sky=night()?'day':'night';
       try{localStorage.setItem('guolz-sky',root.dataset.sky)}catch(_){}
@@ -386,6 +394,8 @@
       sizing.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(anim);
+      // The team site's persistent theme belongs to the entire document.
+      if (managed) return;
       delete root.dataset.era;
       if(hadMeta) meta.content=previousColor;
       else meta.remove();
