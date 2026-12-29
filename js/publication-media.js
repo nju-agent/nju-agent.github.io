@@ -6,6 +6,11 @@ window.PublicationMedia = (function () {
     return window.RESPONSIVE_IMAGES?.[src.split('?')[0]];
   }
 
+  function previewFor(element) {
+    const path = element.dataset.poster || element.dataset.src;
+    return window.PAPER_PREVIEWS?.[path.split('?')[0]];
+  }
+
   function loadImage(image, src, sizes) {
     const candidates = variants(src);
     if (candidates) {
@@ -20,21 +25,33 @@ window.PublicationMedia = (function () {
     image.src = src;
   }
 
-  function loadPreview(element) {
+  function loadPreview(element, signal) {
     if (element.tagName === 'IMG') {
-      loadImage(element, element.dataset.src, element.sizes);
+      // Keep a decoded preview in the row until a real candidate is ready.
+      // If both the WebP and its original fail, leave the preview in place.
+      const image = element.hasAttribute('src') ? element.cloneNode(false) : element;
+      if (image !== element) {
+        image.removeAttribute('src');
+        image.addEventListener('load', async () => {
+          try { await image.decode?.(); } catch (_) { return; }
+          if (!signal.aborted) element.replaceWith(image);
+        }, { once: true, signal });
+      }
+      loadImage(image, element.dataset.src, element.sizes);
     } else if (element.dataset.poster) {
       const src = element.dataset.poster;
       const candidates = variants(src);
-      if (!candidates) {
-        element.poster = src;
-        return;
+      let poster = src;
+      if (candidates) {
+        // Video posters have no srcset. Use the smallest adequate rendition.
+        const choices = candidates.split(', ').map(item => item.split(' '));
+        const width = element.clientWidth * window.devicePixelRatio;
+        const best = choices.find(([, w]) => parseInt(w, 10) >= width);
+        poster = (best || choices[choices.length - 1])[0];
       }
-      // Video posters have no srcset. Use the smallest adequate rendition.
-      const choices = candidates.split(', ').map(item => item.split(' '));
-      const width = element.clientWidth * window.devicePixelRatio;
-      const best = choices.find(([, w]) => parseInt(w, 10) >= width);
-      element.poster = (best || choices[choices.length - 1])[0];
+      const image = new Image();
+      image.onload = () => { if (!signal.aborted) element.poster = poster; };
+      image.src = poster;
     }
   }
 
@@ -62,16 +79,33 @@ window.PublicationMedia = (function () {
       }
     }
 
-    // Load the poster slightly ahead of scrolling. Only visible videos may play.
-    let upcoming, playback;
+    // Paint all rows as soon as the list exists, including after a filter change.
+    media.forEach(element => {
+      const preview = previewFor(element);
+      if (!preview) return;
+      if (element.tagName === 'IMG') element.src = preview;
+      else element.poster = preview;
+    });
+
+    // Keep full-size requests out of the homepage's initial load. Once near
+    // the list, allow roughly one extra screen of lead time for fast scrolling.
+    let section, upcoming, playback;
     if ('IntersectionObserver' in window) {
       upcoming = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting || controller.signal.aborted) continue;
           upcoming.unobserve(entry.target);
-          loadPreview(entry.target);
+          entry.target.fetchPriority = entry.boundingClientRect.bottom > 0 &&
+            entry.boundingClientRect.top < innerHeight ? 'high' : 'auto';
+          loadPreview(entry.target, controller.signal);
         }
-      }, { rootMargin: '320px 0px' });
+      }, { rootMargin: '1050px 0px' });
+      section = new IntersectionObserver(entries => {
+        if (controller.signal.aborted || !entries.some(e => e.isIntersecting)) return;
+        section.disconnect();
+        media.forEach(element => upcoming.observe(element));
+      }, { rootMargin: '480px 0px' });
+      section.observe(container);
       if (videos.length) playback = new IntersectionObserver(entries => {
         if (controller.signal.aborted) return;
         for (const {target, isIntersecting} of entries) {
@@ -80,8 +114,7 @@ window.PublicationMedia = (function () {
           update(target);
         }
       });
-    }
-    media.forEach(element => upcoming ? upcoming.observe(element) : loadPreview(element));
+    } else media.forEach(element => loadPreview(element, controller.signal));
     videos.forEach(video => {
       const button = video.closest('button');
       if (button) {
@@ -108,6 +141,7 @@ window.PublicationMedia = (function () {
     document.addEventListener('visibilitychange', () => videos.forEach(update), options);
     return () => {
       controller.abort();
+      section?.disconnect();
       upcoming?.disconnect();
       playback?.disconnect();
       videos.forEach(video => {

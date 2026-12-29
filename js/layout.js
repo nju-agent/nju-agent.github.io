@@ -13,10 +13,10 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=30fed987', globalKey: 'PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=51e29e05', globalKey: 'PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=51e29e05', globalKey: 'PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=51e29e05', globalKey: 'PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=51e29e05', globalKey: 'PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=2a1cf838', globalKey: 'LAB_TEAM' },
@@ -1051,7 +1051,7 @@
 
     // A visit starting on Team, Gallery, etc. has no publication renderer yet.
     var mediaReady = route.cfg.globalKey === 'PUBLICATIONS' &&
-      ensureDataScript({ data: 'js/publication-media.js?v=6adf4981', globalKey: 'PublicationMedia' });
+      ensureDataScript({ data: 'js/publication-media.js?v=e751fefc', globalKey: 'PublicationMedia' });
     Promise.all([fetchPageData(route), ensureDataScript(route.cfg), mediaReady])
       .then(function (results) {
         if (token !== navSeq) return;
