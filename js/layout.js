@@ -564,18 +564,21 @@
         embodied: HERO_SLIDES.filter(function (s) { return s.world === 'embodied'; })
       };
       var observer, nearby = !('IntersectionObserver' in window);
-      var revision = 0, warming = 0, ready = false;
+      var revision = 0, warming = 0, ready = false, retryTimer;
 
       function limited() {
         return navigator.connection?.saveData || navigator.connection?.effectiveType?.includes('2g');
       }
 
       // Reuse the actual responsive image, including any request already in flight.
-      function coverFor(project, priority) {
+      function coverFor(project, priority, reload) {
         var cached = covers.get(project);
         // A failed background request should not prevent a later manual retry.
-        if (cached && (!cached.img.complete || cached.img.naturalWidth)) {
-          if (priority === 'high') cached.img.fetchPriority = priority;
+        if (!reload && cached && (!cached.img.complete || cached.img.naturalWidth)) {
+          if (priority === 'high') {
+            cached.img.fetchPriority = priority;
+            cached.img.loading = 'eager';
+          }
           return cached;
         }
         var img = new Image(1248, 624);
@@ -583,7 +586,10 @@
         img.decoding = 'async';
         img.fetchPriority = priority;
         if (priority === 'auto' && limited()) img.loading = 'lazy';
-        window.PublicationMedia.loadImage(img, 'covers/trisolar/' + project.cover + '.webp', sizes);
+        var src = 'covers/trisolar/' + project.cover + '.webp';
+        // An explicit retry must not be coalesced with a stalled request.
+        if (reload) img.src = src + '?retry=' + Date.now();
+        else window.PublicationMedia.loadImage(img, src, sizes);
         var loaded = new Promise(function (resolve) {
           img.onload = img.onerror = function () {
             // loadImage may have started an original-file retry on error.
@@ -602,7 +608,7 @@
         if (!ready || !nearby || document.hidden || document.readyState !== 'complete' || limited()) return;
         var list = groups[world], i = current[world];
         var other = world === 'digital' ? 'embodied' : 'digital';
-        var order = [groups[other][current[other]], list[(i + 1) % list.length],
+        var order = [list[(i + 1) % list.length], groups[other][current[other]],
           list[(i + list.length - 1) % list.length]].concat(list, groups[other]);
         for (var project of order) {
           if (warming >= 2) break;
@@ -628,6 +634,7 @@
       navigator.connection?.addEventListener?.('change', warmCovers);
       cleanups.push(function () {
         revision++;
+        clearTimeout(retryTimer);
         ready = nearby = false;
         if (observer) observer.disconnect();
         window.removeEventListener('load', warmCovers);
@@ -645,9 +652,9 @@
         slides.querySelector('.scene a').appendChild(img);
       }
 
-      function showProject(offset, initial) {
+      function showProject(offset, initial, reload) {
         var request = ++revision;
-        ready = false;
+        clearTimeout(retryTimer);
         var choices = groups[world];
         current[world] = (current[world] + offset + choices.length) % choices.length;
         var project = choices[current[world]];
@@ -656,16 +663,34 @@
         });
         deck.querySelector('.deck-count').textContent = (current[world] + 1) + ' / ' + choices.length;
         var belowFold = initial && matchMedia('(max-width: 1000px)').matches;
-        var cover = coverFor(project, belowFold ? 'auto' : 'high');
-        if (initial) renderProject(project, cover.img);
-        slides.setAttribute('aria-busy', 'true');
-        // Keep the previous image and its own links until the new image can paint.
+        var cover = coverFor(project, belowFold ? 'auto' : 'high', reload);
+        // Commit the whole selection in the click handler. A slow image must
+        // never leave the previous project's title, picture or links in place.
+        renderProject(project, cover.img);
+        var scene = slides.querySelector('.scene');
+        if (!cover.img.complete || !cover.img.naturalWidth) {
+          scene.querySelector('a').setAttribute('aria-busy', 'true');
+          scene.insertAdjacentHTML('beforeend', '<div class="scene-status">' +
+            '<strong aria-hidden="true">' + project.name + '</strong><span>Loading cover…</span></div>');
+          if (cover.img.loading !== 'lazy') retryTimer = setTimeout(offerRetry, 10000);
+        }
+
+        function offerRetry() {
+          var status = scene.querySelector('.scene-status');
+          if (!status || request !== revision || status.querySelector('button')) return;
+          var retry = document.createElement('button');
+          retry.type = 'button';
+          retry.textContent = 'Retry image';
+          retry.addEventListener('click', function () { showProject(0, false, true); });
+          status.querySelector('span').replaceWith(retry);
+        }
+
         cover.loaded.then(function () {
-          if (request === revision && cover.img.decode) return cover.img.decode().catch(function () {});
-        }).then(function () {
           if (request !== revision) return;
-          if (!initial) renderProject(project, cover.img);
-          slides.removeAttribute('aria-busy');
+          clearTimeout(retryTimer);
+          scene.querySelector('a').removeAttribute('aria-busy');
+          if (cover.img.naturalWidth) scene.querySelector('.scene-status')?.remove();
+          else offerRetry();
           ready = true;
           warmCovers();
         });
