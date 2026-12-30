@@ -134,6 +134,7 @@ html {
 }
 
 body {
+  isolation: isolate;
   margin: 0;
   min-height: 100vh;
   display: flex;
@@ -144,6 +145,66 @@ body {
   line-height: 1.65;
   color: var(--slate-800);
   background-color: var(--bg-page);
+}
+
+/* The chart stays behind the paper, with stronger light at the two horizons. */
+.starfield {
+  --haze: #76b6ef52;
+  --halo: #aaa4f53b;
+  --edge: max(0px, 50% - 624px);
+  --quiet: max(14%, 50% - 507px);
+  --zenith: #0008;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  color: #3479af;
+  opacity: .8;
+  background:
+    radial-gradient(ellipse 43% 55% at 104% 22%, var(--haze), transparent),
+    radial-gradient(ellipse 40% 46% at 82% 0%, var(--halo), transparent),
+    radial-gradient(ellipse 36% 52% at -3% 80%, var(--haze), transparent),
+    radial-gradient(ellipse 30% 48% at 1% 112%, var(--halo), transparent);
+  mask-image:
+    linear-gradient(to right, black var(--edge), #0002 var(--quiet),
+                    #0002 calc(100% - var(--quiet)), black calc(100% - var(--edge))),
+    linear-gradient(to bottom, var(--zenith), transparent 28%);
+}
+
+.star-core { fill: #fff }
+.sky-east { transform-origin: 100% 14% }
+.sky-west { transform-origin: 0 87% }
+:root[data-era="chaotic"] .starfield {
+  --haze: #ee896555;
+  --halo: #efa65547;
+  color: #b45135;
+}
+:root[data-sky="night"] .starfield {
+  --haze: #2972b582;
+  --halo: #6650ab59;
+  color: #a6daff;
+  opacity: 1;
+}
+:root[data-sky="night"][data-era="chaotic"] .starfield {
+  --haze: #b23e3780;
+  --halo: #ab477455;
+  color: #ffd1ae;
+}
+@media (max-width: 1350px) {
+  .sky-east { transform: translateX(46px) scale(.75) }
+  .sky-west { transform: translateX(-30px) scale(.75) }
+}
+@media (max-width: 760px) {
+  .starfield { --quiet: 10%; --zenith: #0005; opacity: .7 }
+  :root[data-sky="night"] .starfield { opacity: .8 }
+  .sky-east { transform: translateX(29px) scale(.48) }
+  .sky-west { transform: translateX(-21px) scale(.48) }
+}
+@media print, (forced-colors: active) {
+  .starfield { display: none }
 }
 
 main {
@@ -527,7 +588,7 @@ button {
 
 .site-footer {
   margin-top: 56px;
-  background: var(--bg-off);
+  background: color-mix(in srgb, var(--bg-off) 72%, transparent);
   border-top: 1px solid var(--slate-200);
   padding: 36px 0 28px;
 }
@@ -629,7 +690,7 @@ html { scroll-padding-top:92px }
 .scene-caption h2 a { color:var(--slate-900) }
 .scene-caption h2 span { font-size:.78em; font-weight:450 }
 #deck-slides p { margin:0; font-size:16px; color:var(--slate-600); line-height:1.55; min-height:3.1em; text-wrap:pretty }
-.lab-band { background:var(--bg-off); padding-block:54px }
+.lab-band { background:color-mix(in srgb, var(--bg-off) 60%, transparent); padding-block:54px }
 .lab-heading { margin:0; font:680 clamp(25px,2.4vw,32px)/1.2 var(--font-heading); letter-spacing:-.037em; color:var(--slate-900) }
 .area-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-top:36px }
 .area svg { width:28px; height:28px; display:block; stroke-width:1.6; color:var(--primary-600) }

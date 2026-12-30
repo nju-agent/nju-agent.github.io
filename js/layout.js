@@ -82,6 +82,67 @@
   // ---------------------------------------------------------------------------
   // Shared Header & Footer (rendered once, preserved across ClientRouter swaps)
   // ---------------------------------------------------------------------------
+  // Keep one static sky outside <main>. The same seed also aligns the stars
+  // on direct visits and article pages. Group points by magnitude in four paths.
+  function renderStarfield() {
+    var seed = 1982;
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    function stars(count, size, opacity) {
+      var points = '';
+      for (var i = 0; i < count; i++) {
+        points += 'M' + Math.floor(random() * 853) + ' ' + Math.floor(random() * 677) + 'h.01';
+      }
+      return '<path stroke="currentColor" stroke-linecap="round" stroke-width="' + size +
+        '" opacity="' + opacity + '" d="' + points + '"/>';
+    }
+
+    document.body.insertAdjacentHTML('afterbegin', `
+      <svg class="starfield" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="star-halo">
+            <stop stop-color="currentColor" stop-opacity=".38"/>
+            <stop offset=".32" stop-color="currentColor" stop-opacity=".12"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </radialGradient>
+          <g id="star-glint" fill="currentColor">
+            <circle r="13" fill="url(#star-halo)"/>
+            <path d="M0-8Q.6-.8 6 0Q.6.8 0 8Q-.6.8-6 0Q-.6-.8 0-8"/>
+            <circle r="1.4" class="star-core"/>
+          </g>
+          <pattern id="star-dust" patternUnits="userSpaceOnUse" width="853" height="677">
+            ${stars(310, 1, .44)}
+            ${stars(122, 1.5, .55)}
+            ${stars(54, 2, .68)}
+            ${stars(15, 2.5, .82)}
+          </pattern>
+          <g id="orbit-chart">
+            <g stroke="currentColor" fill="none" stroke-width=".85">
+              <ellipse rx="430" ry="115" opacity=".46"/>
+              <ellipse rx="447" ry="125" stroke-dasharray="1 6" opacity=".48"/>
+              <ellipse rx="516" ry="64" transform="rotate(14)" opacity=".24"/>
+              <circle cx="-140" cy="108.7" r="7.5" opacity=".5"/>
+            </g>
+            <circle cx="-140" cy="108.7" r="3.2" fill="currentColor"/>
+            <circle cx="-140" cy="108.7" r="24" fill="url(#star-halo)"/>
+            <circle cx="-68" cy="113.6" r="2" fill="currentColor"/>
+          </g>
+          <g id="sky-east" transform="rotate(-23)"><use href="#orbit-chart"/></g>
+          <g id="sky-west" transform="rotate(153) scale(.85)"><use href="#orbit-chart"/></g>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#star-dust)"/>
+        <use href="#star-glint" x="3.6%" y="19%"/>
+        <use href="#star-glint" x="96.7%" y="74%" opacity=".86"/>
+        <use href="#star-glint" x="8.3%" y="49%" opacity=".6"/>
+        <use href="#star-glint" x="83%" y="11%" opacity=".68"/>
+        <use href="#star-glint" x="14%" y="92%" opacity=".72"/>
+        <use class="sky-east" href="#sky-east" x="100%" y="14%"/>
+        <use class="sky-west" href="#sky-west" y="87%"/>
+      </svg>`);
+  }
+
   function renderHeader(activePage) {
     var header = document.getElementById('site-header');
     if (!header) return;
@@ -451,7 +512,7 @@
       var style = document.createElement('link');
       style.id = 'dawn-css';
       style.rel = 'stylesheet';
-      style.href = window.resolveGroupAsset('three-body/group.css?v=5f832949');
+      style.href = window.resolveGroupAsset('three-body/group.css?v=3859ca9e');
       style.onload = resolve;
       style.onerror = reject;
       document.head.appendChild(style);
@@ -1219,6 +1280,7 @@
       document.head.appendChild(iconLink);
     }
 
+    renderStarfield();
     renderHeader(activePage);
     renderFooter();
     initActivePage(activePage);

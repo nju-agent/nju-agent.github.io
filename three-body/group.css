@@ -19,6 +19,8 @@
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
   right:min(0px,calc(50% - 50vw));
   background:var(--bg-page) left top / max(100%,1812px) 100% no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 42%),linear-gradient(to top,transparent,#000 6%);
+  mask-composite:intersect;
 }
 .dawn::before { background-image:var(--orbit-blue) }
 .dawn.warm-sky::after,:root[data-era=chaotic] .dawn::after { background-image:var(--orbit-red) }
@@ -99,8 +101,7 @@
 .lab-heading { font:600 clamp(27px,2.6vw,34px)/1.2 var(--serif); letter-spacing:-.035em }
 #research {
   padding-block:26px 46px;
-  background:linear-gradient(var(--bg-page),transparent 64px),
-             radial-gradient(ellipse 80% 230px at 94% 0%,var(--bg-off),transparent),var(--bg-page);
+  background:radial-gradient(ellipse 80% 230px at 94% 0%,color-mix(in srgb,var(--bg-off) 60%,transparent),transparent);
 }
 #research .container {
   display:grid; grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);
@@ -132,6 +133,7 @@
   .dawn::before,.dawn::after {
     top:auto; width:100%; height:var(--sky-height);
     background-size:100% 100%;
+    mask-image:linear-gradient(transparent,#000 16%,#000 93%,transparent);
   }
   .mission { padding:27px 0 0 }
   .mission h1 { font-size:clamp(27px,8.35vw,49px); margin:11px 0 13px }
