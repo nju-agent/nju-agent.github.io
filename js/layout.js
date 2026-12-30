@@ -624,12 +624,15 @@
       }
       window.addEventListener('load', warmCovers, { once: true });
       document.addEventListener('visibilitychange', warmCovers);
+      // A temporary drop to 2G can pause the queue while the deck stays visible.
+      navigator.connection?.addEventListener?.('change', warmCovers);
       cleanups.push(function () {
         revision++;
         ready = nearby = false;
         if (observer) observer.disconnect();
         window.removeEventListener('load', warmCovers);
         document.removeEventListener('visibilitychange', warmCovers);
+        navigator.connection?.removeEventListener?.('change', warmCovers);
         covers.clear();
       });
 
