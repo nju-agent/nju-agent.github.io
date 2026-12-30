@@ -167,6 +167,8 @@
     const theme = managed ? null : one('.sky-toggle');
     const play = one('.orbit-play');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const sky = one('.starfield');
+    const shouldPause = () => reduce.matches || !!sky?.hasAttribute('data-paused');
     const trace = document.createElement('canvas');
     const pen = trace.getContext('2d');
     const night = () => root.dataset.sky === 'night';
@@ -174,7 +176,7 @@
     let system, history, sample, maxSamples;
     let era = managed && root.dataset.era === 'chaotic' ? 'chaotic' : 'stable';
     let width, height, zoom, screenScale, tilt, stacked, selected = -1;
-    let paused = reduce.matches, visible = false, anim = 0, last = null, remainder = 0, elapsed = 0;
+    let paused = shouldPause(), visible = false, anim = 0, last = null, remainder = 0, elapsed = 0;
     let inspectBy = '', needsTrace = true;
     let sprites;
     function record() {
@@ -348,10 +350,14 @@
     listen(document, 'pointerdown',e=>{if(selected>=0&&!e.target.closest('.star-point'))inspect(-1)});
     listen(document, 'keydown',e=>{if(e.key==='Escape' && selected>=0)inspect(-1)});
     listen(document, 'visibilitychange',schedule);
-    listen(play, 'click',()=>{paused=!paused;schedule()});
+    listen(play, 'click',()=>{
+      paused=!paused;
+      sky?.toggleAttribute('data-paused', paused);
+      schedule();
+    });
     listen(one('.orbit-reset'), 'click',()=>reset(era));
     for(const b of eraButtons)listen(b, 'click',()=>{if(era!==b.dataset.era)reset(b.dataset.era)});
-    const motionChange=()=>{paused=reduce.matches; schedule()};
+    const motionChange=()=>{paused=shouldPause(); schedule()};
     listen(reduce, 'change',motionChange);
     function applyTheme(){
       if(antenna) antenna.resize();
