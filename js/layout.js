@@ -1,3 +1,64 @@
+// Keep one static sky outside <main>. The same seed also aligns the stars
+// on direct visits and article pages. Group points by magnitude in four paths.
+(function renderStarfield() {
+  'use strict';
+  var seed = 1982;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  function stars(count, size, opacity) {
+    var points = '';
+    for (var i = 0; i < count; i++) {
+      points += 'M' + Math.floor(random() * 853) + ' ' + Math.floor(random() * 677) + 'h.01';
+    }
+    return '<path stroke="currentColor" stroke-linecap="round" stroke-width="' + size +
+      '" opacity="' + opacity + '" d="' + points + '"/>';
+  }
+
+  document.body.insertAdjacentHTML('afterbegin', `
+    <svg class="starfield" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="star-halo">
+          <stop stop-color="currentColor" stop-opacity=".38"/>
+          <stop offset=".32" stop-color="currentColor" stop-opacity=".12"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+        </radialGradient>
+        <g id="star-glint" fill="currentColor">
+          <circle r="13" fill="url(#star-halo)"/>
+          <path d="M0-8Q.6-.8 6 0Q.6.8 0 8Q-.6.8-6 0Q-.6-.8 0-8"/>
+          <circle r="1.4" class="star-core"/>
+        </g>
+        <pattern id="star-dust" patternUnits="userSpaceOnUse" width="853" height="677">
+          ${stars(310, 1, .44)}
+          ${stars(122, 1.5, .55)}
+          ${stars(54, 2, .68)}
+          ${stars(15, 2.5, .82)}
+        </pattern>
+        <g id="orbit-chart">
+          <g stroke="currentColor" fill="none" stroke-width=".85">
+            <ellipse rx="430" ry="115" opacity=".46"/>
+            <ellipse rx="447" ry="125" stroke-dasharray="1 6" opacity=".48"/>
+            <ellipse rx="516" ry="64" transform="rotate(14)" opacity=".24"/>
+            <circle cx="-140" cy="108.7" r="7.5" opacity=".5"/>
+          </g>
+          <circle cx="-140" cy="108.7" r="3.2" fill="currentColor"/>
+          <circle cx="-140" cy="108.7" r="24" fill="url(#star-halo)"/>
+          <circle cx="-68" cy="113.6" r="2" fill="currentColor"/>
+        </g>
+        <g id="sky-east" transform="rotate(-23)"><use href="#orbit-chart"/></g>
+        <g id="sky-west" transform="rotate(153) scale(.85)"><use href="#orbit-chart"/></g>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#star-dust)"/>
+      <use class="glint-left" href="#star-glint" y="19%"/>
+      <use class="glint-right" href="#star-glint" x="100%" y="74%" opacity=".86"/>
+      <use class="glint-middle" href="#star-glint" y="49%" opacity=".6"/>
+      <use href="#star-glint" x="83%" y="11%" opacity=".68"/>
+      <use href="#star-glint" x="14%" y="92%" opacity=".72"/>
+      <use class="sky-east" href="#sky-east" x="100%" y="14%"/>
+      <use class="sky-west" href="#sky-west" y="87%"/>
+    </svg>`);
+})();
 // Minimalist Shared Header, Footer, Page Initializers & Lightweight ClientRouter
 // for NJU-Agent, Nanjing University
 (function () {
@@ -13,10 +74,10 @@
   ];
 
   var ROUTES = {
-    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
-    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
-    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
-    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=ef28d8fe', globalKey: 'PUBLICATIONS' },
+    '': { page: 'home', file: 'index.html', data: 'data/publications.js?v=92f8d973', globalKey: 'PUBLICATIONS' },
+    'index.html': { page: 'home', file: 'index.html', data: 'data/publications.js?v=92f8d973', globalKey: 'PUBLICATIONS' },
+    'publications.html': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=92f8d973', globalKey: 'PUBLICATIONS' },
+    'publications': { page: 'publications', file: 'publications.html', data: 'data/publications.js?v=92f8d973', globalKey: 'PUBLICATIONS' },
     'projects.html': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'projects': { page: 'projects', file: 'projects.html', data: 'data/projects.js?v=cbd28ded', globalKey: 'LAB_PROJECTS' },
     'team.html': { page: 'team', file: 'team.html', data: 'data/team.js?v=2a1cf838', globalKey: 'LAB_TEAM' },
@@ -82,67 +143,6 @@
   // ---------------------------------------------------------------------------
   // Shared Header & Footer (rendered once, preserved across ClientRouter swaps)
   // ---------------------------------------------------------------------------
-  // Keep one static sky outside <main>. The same seed also aligns the stars
-  // on direct visits and article pages. Group points by magnitude in four paths.
-  function renderStarfield() {
-    var seed = 1982;
-    function random() {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    }
-    function stars(count, size, opacity) {
-      var points = '';
-      for (var i = 0; i < count; i++) {
-        points += 'M' + Math.floor(random() * 853) + ' ' + Math.floor(random() * 677) + 'h.01';
-      }
-      return '<path stroke="currentColor" stroke-linecap="round" stroke-width="' + size +
-        '" opacity="' + opacity + '" d="' + points + '"/>';
-    }
-
-    document.body.insertAdjacentHTML('afterbegin', `
-      <svg class="starfield" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="star-halo">
-            <stop stop-color="currentColor" stop-opacity=".38"/>
-            <stop offset=".32" stop-color="currentColor" stop-opacity=".12"/>
-            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-          </radialGradient>
-          <g id="star-glint" fill="currentColor">
-            <circle r="13" fill="url(#star-halo)"/>
-            <path d="M0-8Q.6-.8 6 0Q.6.8 0 8Q-.6.8-6 0Q-.6-.8 0-8"/>
-            <circle r="1.4" class="star-core"/>
-          </g>
-          <pattern id="star-dust" patternUnits="userSpaceOnUse" width="853" height="677">
-            ${stars(310, 1, .44)}
-            ${stars(122, 1.5, .55)}
-            ${stars(54, 2, .68)}
-            ${stars(15, 2.5, .82)}
-          </pattern>
-          <g id="orbit-chart">
-            <g stroke="currentColor" fill="none" stroke-width=".85">
-              <ellipse rx="430" ry="115" opacity=".46"/>
-              <ellipse rx="447" ry="125" stroke-dasharray="1 6" opacity=".48"/>
-              <ellipse rx="516" ry="64" transform="rotate(14)" opacity=".24"/>
-              <circle cx="-140" cy="108.7" r="7.5" opacity=".5"/>
-            </g>
-            <circle cx="-140" cy="108.7" r="3.2" fill="currentColor"/>
-            <circle cx="-140" cy="108.7" r="24" fill="url(#star-halo)"/>
-            <circle cx="-68" cy="113.6" r="2" fill="currentColor"/>
-          </g>
-          <g id="sky-east" transform="rotate(-23)"><use href="#orbit-chart"/></g>
-          <g id="sky-west" transform="rotate(153) scale(.85)"><use href="#orbit-chart"/></g>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#star-dust)"/>
-        <use href="#star-glint" x="3.6%" y="19%"/>
-        <use href="#star-glint" x="96.7%" y="74%" opacity=".86"/>
-        <use href="#star-glint" x="8.3%" y="49%" opacity=".6"/>
-        <use href="#star-glint" x="83%" y="11%" opacity=".68"/>
-        <use href="#star-glint" x="14%" y="92%" opacity=".72"/>
-        <use class="sky-east" href="#sky-east" x="100%" y="14%"/>
-        <use class="sky-west" href="#sky-west" y="87%"/>
-      </svg>`);
-  }
-
   function renderHeader(activePage) {
     var header = document.getElementById('site-header');
     if (!header) return;
@@ -558,62 +558,114 @@
       var current = {digital: 0, embodied: 0};
       // Keep sizes in sync with the desktop preload in responsive-images.mjs.
       var sizes = '(max-width: 1000px) min(90vw, 700px), min(44vw, 525px)';
-      var coverObserver, nextCover, nextTimer;
-      function coverUrl(project) {
-        return 'covers/trisolar/' + project.cover + '.webp';
+      var covers = new Map();
+      var groups = {
+        digital: HERO_SLIDES.filter(function (s) { return s.world === 'digital'; }),
+        embodied: HERO_SLIDES.filter(function (s) { return s.world === 'embodied'; })
+      };
+      var observer, nearby = !('IntersectionObserver' in window);
+      var revision = 0, warming = 0, ready = false;
+
+      function limited() {
+        return navigator.connection?.saveData || navigator.connection?.effectiveType?.includes('2g');
       }
 
-      function cancelPending() {
-        if (coverObserver) coverObserver.disconnect();
-        clearTimeout(nextTimer);
+      // Reuse the actual responsive image, including any request already in flight.
+      function coverFor(project, priority) {
+        var cached = covers.get(project);
+        // A failed background request should not prevent a later manual retry.
+        if (cached && (!cached.img.complete || cached.img.naturalWidth)) {
+          if (priority === 'high') cached.img.fetchPriority = priority;
+          return cached;
+        }
+        var img = new Image(1248, 624);
+        img.alt = project.name;
+        img.decoding = 'async';
+        img.fetchPriority = priority;
+        if (priority === 'auto' && limited()) img.loading = 'lazy';
+        window.PublicationMedia.loadImage(img, 'covers/trisolar/' + project.cover + '.webp', sizes);
+        var loaded = new Promise(function (resolve) {
+          img.onload = img.onerror = function () {
+            // loadImage may have started an original-file retry on error.
+            if (!img.complete) return;
+            img.onload = img.onerror = null;
+            resolve();
+          };
+        });
+        var cover = { img: img, loaded: loaded };
+        covers.set(project, cover);
+        return cover;
       }
-      cleanups.push(cancelPending);
 
-      function loadCover(img, project, next) {
-        if (!img.isConnected) return;
-        img.fetchPriority = 'high';
-        img.addEventListener('load', function () {
-          if (!img.isConnected || navigator.connection?.saveData ||
-              navigator.connection?.effectiveType?.includes('2g')) return;
-          // Warm just one slide, after the current image has arrived.
-          nextTimer = setTimeout(function () {
-            if (!img.isConnected || document.hidden) return;
-            nextCover = new Image();
-            nextCover.fetchPriority = 'low';
-            window.PublicationMedia.loadImage(nextCover, coverUrl(next), sizes);
-          }, 1000);
-        }, { once: true });
-        window.PublicationMedia.loadImage(img, coverUrl(project), sizes);
+      // Keep the first paint and the current selection ahead of speculative work.
+      function warmCovers() {
+        if (!ready || !nearby || document.hidden || document.readyState !== 'complete' || limited()) return;
+        var list = groups[world], i = current[world];
+        var other = world === 'digital' ? 'embodied' : 'digital';
+        var order = [groups[other][current[other]], list[(i + 1) % list.length],
+          list[(i + list.length - 1) % list.length]].concat(list, groups[other]);
+        for (var project of order) {
+          if (warming >= 2) break;
+          if (covers.has(project)) continue;
+          warming++;
+          coverFor(project, 'low').loaded.then(function () {
+            warming--;
+            warmCovers();
+          });
+        }
+      }
+
+      if (!nearby) {
+        observer = new IntersectionObserver(function (entries) {
+          nearby = entries[entries.length - 1].isIntersecting;
+          warmCovers();
+        }, { rootMargin: '600px 0px' });
+        observer.observe(deck);
+      }
+      window.addEventListener('load', warmCovers, { once: true });
+      document.addEventListener('visibilitychange', warmCovers);
+      cleanups.push(function () {
+        revision++;
+        ready = nearby = false;
+        if (observer) observer.disconnect();
+        window.removeEventListener('load', warmCovers);
+        document.removeEventListener('visibilitychange', warmCovers);
+        covers.clear();
+      });
+
+      function renderProject(project, img) {
+        var open = '<a target="_blank" rel="noopener" href="' + project.href + '">';
+        slides.innerHTML = '<div class="scene">' + open + '</a></div>' +
+          '<div class="scene-caption"><h2>' + open + project.name +
+            ' <span aria-hidden="true">↗</span></a></h2><span>' + project.venue + '</span></div>' +
+          '<p>' + project.question + '</p>';
+        slides.querySelector('.scene a').appendChild(img);
       }
 
       function showProject(offset, initial) {
-        cancelPending();
-        var choices = HERO_SLIDES.filter(function (s) { return s.world === world; });
+        var request = ++revision;
+        ready = false;
+        var choices = groups[world];
         current[world] = (current[world] + offset + choices.length) % choices.length;
         var project = choices[current[world]];
         tabs.forEach(function (tab) {
           tab.setAttribute('aria-pressed', String(tab.dataset.world === world));
         });
         deck.querySelector('.deck-count').textContent = (current[world] + 1) + ' / ' + choices.length;
-        var open = '<a target="_blank" rel="noopener" href="' + project.href + '">';
-        var media = open + '<img alt="' + project.name + '" width="1248" height="624" decoding="async"></a>';
-        slides.innerHTML = '<div class="scene">' + media + '</div>' +
-          '<div class="scene-caption"><h2>' + open + project.name +
-            ' <span aria-hidden="true">↗</span></a></h2><span>' + project.venue + '</span></div>' +
-          '<p>' + project.question + '</p>';
-        var img = slides.querySelector('img');
-        var next = choices[(current[world] + 1) % choices.length];
-        if (initial && matchMedia('(max-width: 1000px)').matches && 'IntersectionObserver' in window) {
-          coverObserver = new IntersectionObserver(function (entries, observer) {
-            if (entries.some(function (entry) { return entry.isIntersecting; })) {
-              observer.disconnect();
-              loadCover(img, project, next);
-            }
-          }, { rootMargin: '240px 0px' });
-          coverObserver.observe(img);
-        } else {
-          loadCover(img, project, next);
-        }
+        var belowFold = initial && matchMedia('(max-width: 1000px)').matches;
+        var cover = coverFor(project, belowFold ? 'auto' : 'high');
+        if (initial) renderProject(project, cover.img);
+        slides.setAttribute('aria-busy', 'true');
+        // Keep the previous image and its own links until the new image can paint.
+        cover.loaded.then(function () {
+          if (request === revision && cover.img.decode) return cover.img.decode().catch(function () {});
+        }).then(function () {
+          if (request !== revision) return;
+          if (!initial) renderProject(project, cover.img);
+          slides.removeAttribute('aria-busy');
+          ready = true;
+          warmCovers();
+        });
       }
 
       tabs.forEach(function (tab) {
@@ -1280,7 +1332,6 @@
       document.head.appendChild(iconLink);
     }
 
-    renderStarfield();
     renderHeader(activePage);
     renderFooter();
     initActivePage(activePage);
